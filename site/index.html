@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDR.md</title>
+<meta name="description" content="VDR.md is an open standard for agent-readable data rooms and CIMs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* palette */
+    --steel: #5B7F9E;
+    --navy: #22333F;
+    --sage: #BCD3C8;
+    --cream: #F6F0D8;
+    --clay: #D98A66;
+
+    /* page (light) */
+    --paper: #FBF8EF;
+    --paper-2: #F4EEDC;
+    --ink: #22333F;
+    --ink-2: #44555F;
+    --muted: #71808A;
+    --rule: #E3DCC6;
+    --link: #B5633D;
+
+    /* editor (dark) */
+    --ed-chrome: #16222B;
+    --ed-side: #1A2832;
+    --ed-bg: #1E2E39;
+    --ed-line: #2A3E4C;
+    --ed-text: #E4DDC6;
+    --ed-muted: #7F919D;
+    --ed-gutter: #4F6472;
+    --ed-heading: #E6966F;
+    --ed-key: #8FB2CE;
+    --ed-ref: #BCD3C8;
+    --ed-num: #EDB891;
+    --ed-str: #D9D2B4;
+
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--navy); }
+  code, .mono { font-family: var(--mono); font-size: .8em; }
+  p code, li code {
+    background: var(--paper-2); border: 1px solid var(--rule);
+    padding: .08em .35em; border-radius: 4px; color: var(--navy);
+  }
+
+  /* ---------- layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0;
+    max-width: 1720px;
+    margin: 0 auto;
+  }
+  .narrative { padding: 0 48px 0 56px; }
+  .stage {
+    position: sticky; top: 0;
+    align-self: start;
+    height: 100vh;
+    padding: 24px 24px 24px 8px;
+  }
+
+  /* ---------- narrative ---------- */
+  .step {
+    min-height: 78vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 48px 0;
+    transition: opacity .35s ease;
+  }
+  .js .step:not(.is-active) { opacity: .32; }
+  .step.hero { min-height: 100vh; justify-content: center; padding-top: 56px; }
+  .step:last-of-type { min-height: 100vh; }
+
+  .logo-placeholder {
+    width: 56px; height: 56px;
+    border: 1.5px dashed var(--muted);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    margin-bottom: 40px;
+  }
+  .spec-link {
+    font-family: var(--mono); font-size: 12.5px; text-decoration: none;
+    color: var(--navy); border-bottom: 1px solid var(--clay); padding-bottom: 2px;
+  }
+  .spec-link:hover { color: var(--link); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--steel);
+    margin: 0 0 14px;
+  }
+  .eyebrow .num { color: var(--clay); margin-right: .6em; }
+  h1 {
+    font-size: clamp(56px, 6vw, 88px);
+    line-height: .95; letter-spacing: -.02em;
+    font-weight: 700;
+    margin: 0 0 20px;
+  }
+  h1 .ext { color: var(--clay); }
+  .dek {
+    font-size: 25px; line-height: 1.3; color: var(--ink);
+    margin: 0 0 28px; font-weight: 400;
+  }
+  h2 {
+    font-size: 32px; line-height: 1.15; letter-spacing: -.01em;
+    font-weight: 600; margin: 0 0 18px;
+  }
+  .step p { margin: 0 0 16px; color: var(--ink-2); }
+  .step p strong { color: var(--ink); }
+  .step ul { margin: 0 0 16px; padding-left: 1.1em; color: var(--ink-2); }
+  .step li { margin: 0 0 6px; }
+  .step li::marker { color: var(--clay); }
+  .aside {
+    font-size: 15px; color: var(--muted); line-height: 1.5;
+    border-left: 2px solid var(--sage); padding-left: 14px; margin-top: 8px;
+  }
+  .scroll-hint {
+    margin-top: 36px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scroll-hint::before {
+    content: ""; width: 1px; height: 36px; background: var(--clay);
+    animation: drip 2.2s ease-in-out infinite; transform-origin: top;
+  }
+  @keyframes drip { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(1);opacity:0} }
+
+  blockquote.pull {
+    margin: 20px 0 20px; padding: 0;
+    font-size: 24px; line-height: 1.35; font-style: italic; color: var(--navy);
+  }
+  blockquote.pull::before { content: "“"; color: var(--clay); margin-left: -.45em; }
+
+  .principles { list-style: none; padding: 0 !important; margin: 6px 0 16px; counter-reset: p; }
+  .principles li {
+    counter-increment: p;
+    display: grid; grid-template-columns: 28px 1fr; gap: 4px;
+    padding: 10px 0; border-top: 1px solid var(--rule); margin: 0 !important;
+    font-size: 16px;
+  }
+  .principles li:last-child { border-bottom: 1px solid var(--rule); }
+  .principles li::before {
+    content: counter(p, decimal-leading-zero);
+    font-family: var(--mono); font-size: 11px; color: var(--clay); padding-top: 5px;
+  }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px; text-decoration: none;
+    padding: 11px 16px; border-radius: 8px;
+    border: 1px solid var(--navy); color: var(--navy);
+  }
+  .btn.primary { background: var(--navy); color: var(--cream); }
+  .btn:hover { background: var(--clay); border-color: var(--clay); color: var(--navy); }
+
+  .members { display: grid; gap: 14px; margin: 18px 0 22px; }
+  .member {
+    display: flex; align-items: center; justify-content: center;
+    height: 92px; padding: 0 24px;
+    border: 1px solid var(--rule); border-radius: 10px; background: #fff;
+    transition: border-color .2s, transform .2s;
+    text-decoration: none;
+  }
+  .member:hover { border-color: var(--navy); transform: translateY(-1px); }
+  .member img { height: 30px; width: auto; filter: brightness(0); }
+  .fcp { display: flex; align-items: center; gap: 12px; color: #000; }
+  .fcp svg { width: 34px; height: 34px; flex: none; }
+  .fcp span {
+    font-family: var(--serif); font-size: 17px; line-height: 1.1;
+    letter-spacing: .01em; color: #000;
+  }
+  footer.fine {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+    border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 28px;
+  }
+
+  /* ---------- editor ---------- */
+  .editor {
+    height: 100%;
+    display: flex; flex-direction: column;
+    background: var(--ed-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 30px 60px -20px rgba(34,51,63,.45), 0 0 0 1px rgba(34,51,63,.5);
+    font-family: var(--mono);
+    color: var(--ed-text);
+  }
+  .titlebar {
+    flex: none; height: 38px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 14px;
+    background: var(--ed-chrome);
+    border-bottom: 1px solid #0f1920;
+    font-size: 12px; color: var(--ed-muted);
+    position: relative;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; background: #3a4b57; }
+  .dots i:nth-child(1) { background: var(--clay); }
+  .dots i:nth-child(2) { background: var(--cream); opacity: .75; }
+  .dots i:nth-child(3) { background: var(--sage); }
+  .titlebar .title { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+
+  .ed-body { flex: 1; min-height: 0; display: flex; }
+
+  .explorer {
+    flex: none; width: 250px;
+    background: var(--ed-side);
+    border-right: 1px solid #13202a;
+    font-size: 12.5px;
+    overflow: auto;
+    user-select: none;
+  }
+  .ex-head {
+    padding: 11px 16px 8px; font-size: 10.5px; letter-spacing: .12em; color: var(--ed-muted);
+  }
+  .ex-root {
+    padding: 4px 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    color: var(--ed-text); display: flex; align-items: center; gap: 6px;
+  }
+  .tree { list-style: none; margin: 2px 0 0; padding: 0; }
+  .tree .row {
+    display: flex; align-items: center; gap: 7px;
+    height: 24px; padding-right: 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: #C9C3AE; cursor: default;
+    border-left: 2px solid transparent;
+    transition: background .2s;
+  }
+  .tree .row .name { overflow: hidden; text-overflow: ellipsis; }
+  .tree .row.openable { cursor: pointer; }
+  .tree .row.openable:hover { background: rgba(255,255,255,.04); }
+  .tree .row.binary { color: #8E9A9F; }
+  .tree .row.active { background: rgba(91,127,158,.28); border-left-color: var(--clay); color: #fff; }
+  .tree .row.pulse { animation: pulse 1.6s ease-out 2; }
+  @keyframes pulse {
+    0% { background: rgba(217,138,102,.38); }
+    100% { background: transparent; }
+  }
+  .chev { width: 10px; color: var(--ed-muted); font-size: 9px; text-align: center; }
+  .ico {
+    flex: none; width: 26px; font-size: 8.5px; font-weight: 700; letter-spacing: .02em;
+    text-align: center; border-radius: 3px; padding: 1px 0;
+  }
+  .ico.md   { color: var(--ed-key); }
+  .ico.pdf  { color: #E07B6A; }
+  .ico.xlsx { color: #9CCB9F; }
+  .ico.ppt  { color: var(--ed-heading); }
+  .ico.dir  { color: var(--ed-muted); font-size: 12px; }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+  .tabs {
+    flex: none; display: flex; height: 36px;
+    background: var(--ed-chrome);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 16px; font-size: 12px; white-space: nowrap;
+    color: var(--ed-muted); background: #1A2731;
+    border-right: 1px solid #13202a; border-top: 1px solid transparent;
+    cursor: pointer;
+  }
+  .tab .dir { color: #5d707d; font-size: 11px; }
+  .tab.active { background: var(--ed-bg); color: var(--ed-text); border-top-color: var(--clay); }
+  .tab .x { color: #5d707d; font-size: 11px; margin-left: 2px; }
+
+  .crumbs {
+    flex: none; height: 26px; display: flex; align-items: center; gap: 6px;
+    padding: 0 18px; font-size: 11.5px; color: var(--ed-muted);
+    border-bottom: 1px solid rgba(255,255,255,.03);
+  }
+  .crumbs .sep { color: #4d606d; }
+  .crumbs .leaf { color: var(--ed-text); }
+
+  .code-wrap {
+    flex: 1; min-height: 0; overflow: auto; position: relative;
+    scrollbar-width: thin; scrollbar-color: #33495a transparent;
+  }
+  .code {
+    display: none;
+    padding: 10px 0 55vh;
+    font-size: 13px; line-height: 21px;
+    animation: fadein .35s ease;
+  }
+  .code.shown { display: block; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .ln { display: flex; transition: opacity .35s ease, background .35s ease; }
+  .ln .g {
+    flex: none; width: 52px; padding-right: 18px; text-align: right;
+    color: var(--ed-gutter); user-select: none;
+    border-left: 2px solid transparent;
+  }
+  .ln .t { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 24px; }
+  .code.has-focus .ln { opacity: .34; }
+  .code.has-focus .ln.on { opacity: 1; background: rgba(217,138,102,.075); }
+  .code.has-focus .ln.on .g { border-left-color: var(--clay); color: var(--ed-muted); }
+
+  /* tokens */
+  .t-h { color: var(--ed-heading); font-weight: 700; }
+  .t-h1 { color: #F0A27E; }
+  .t-hm { color: #9C6B55; }
+  .t-fm { color: #5F7584; }
+  .t-key { color: var(--ed-key); }
+  .t-num { color: var(--ed-num); }
+  .t-str { color: var(--ed-str); }
+  .t-mut { color: var(--ed-muted); }
+  .t-b { color: #F4EEDA; font-weight: 700; }
+  .t-bul { color: var(--ed-heading); }
+  .t-fence { color: #5F7584; }
+  .t-src { color: var(--ed-muted); font-style: italic; }
+  .t-code { color: var(--ed-num); }
+  .t-pipe { color: #5F7584; }
+  .ref { color: var(--ed-ref); text-decoration: underline; text-decoration-color: rgba(188,211,200,.35); text-underline-offset: 3px; }
+  .ref.go { cursor: pointer; }
+  .ref.go:hover { text-decoration-color: var(--ed-ref); background: rgba(188,211,200,.08); }
+
+  /* terminal */
+  .terminal {
+    flex: none; height: 0; overflow: hidden;
+    background: #16222B; border-top: 1px solid #2c4150;
+    transition: height .45s cubic-bezier(.2,.7,.2,1);
+    font-size: 12.5px; line-height: 20px;
+  }
+  .terminal.open { height: 316px; }
+  .term-tabs {
+    display: flex; gap: 18px; padding: 8px 18px 6px; font-size: 10.5px;
+    letter-spacing: .1em; color: var(--ed-muted);
+  }
+  .term-tabs .on { color: var(--ed-text); border-bottom: 1px solid var(--clay); padding-bottom: 3px; }
+  .term-out { padding: 4px 18px 12px; white-space: pre; overflow: hidden; }
+  .term-out .ok { color: var(--sage); }
+  .term-out .p { color: var(--ed-heading); }
+  .term-out .dim { color: var(--ed-muted); }
+  .caret { display: inline-block; width: 7px; height: 14px; background: var(--ed-text); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .statusbar {
+    flex: none; height: 26px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 12px; font-size: 11px;
+    background: var(--steel); color: #0f1c25;
+    white-space: nowrap; overflow: hidden;
+  }
+  .statusbar .grp { display: flex; gap: 16px; }
+  .statusbar .grp span { display: inline-flex; gap: 5px; align-items: center; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) {
+    .explorer { width: 208px; }
+    .narrative { padding: 0 32px 0 36px; }
+  }
+  @media (max-width: 900px) {
+    body { font-size: 17px; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .stage {
+      order: -1; z-index: 5;
+      height: 46vh; padding: 10px 10px 8px;
+      background: linear-gradient(var(--paper) 88%, rgba(251,248,239,0));
+    }
+    .narrative { padding: 0 16px; }
+    .step, .step.hero, .step:last-of-type { min-height: 64vh; padding: 36px 0; }
+    .step.hero { padding-top: 20px; }
+    .js .step:not(.is-active) { opacity: 1; }
+    .explorer { display: none; }
+    .titlebar { height: 30px; }
+    .titlebar .title { display: none; }
+    .code { font-size: 11.5px; line-height: 18px; }
+    .ln .g { width: 38px; padding-right: 12px; }
+    .terminal.open { height: 180px; }
+    .term-out { font-size: 10.5px; line-height: 16px; }
+    .statusbar .hide-sm { display: none !important; }
+    h2 { font-size: 27px; }
+    .dek { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ================= LEFT: narrative ================= -->
+  <main class="narrative">
+
+    <section class="step hero" data-step="hero">
+      <div class="hero-top">
+        <div class="logo-placeholder" aria-label="Logo placeholder">logo</div>
+        <a class="spec-link" href="spec.html">Read the specification →</a>
+      </div>
+      <p class="eyebrow">Draft specification · v0.1 · Open for comment</p>
+      <h1>VDR<span class="ext">.md</span></h1>
+      <p class="dek">An open standard for agent-readable data rooms and CIMs.</p>
+      <p>AI is already part of the deal process. Bankers draft with it. Buyers' associates summarize with it. Diligence teams run agents across data rooms to find what matters faster.</p>
+      <p>VDR.md gives those agents something worth reading: plain markdown files, at the root of the data room, that describe the company completely, explicitly and with sources.</p>
+      <p class="aside">On the right is the data room of Pied Piper, Inc., a fictional seller of encryption software. It follows along as you read.</p>
+      <div class="scroll-hint">Scroll to walk through the standard</div>
+    </section>
+
+    <section class="step" data-step="problem">
+      <p class="eyebrow"><span class="num">01</span>The problem</p>
+      <h2>Data rooms were built for people with weeks to read.</h2>
+      <p>A data room is hundreds of PDFs, spreadsheets and scans. The CIM is a persuasive document designed for print: logos, charts, and phrases trimmed to fit on a slide.</p>
+      <p>Agents handle this material unevenly. Charts get dropped. OCR misreads a figure or invents words that aren't on the page. Context is lost between files, and a lot of tokens are spent getting there.</p>
+      <p>The answer isn't to keep agents out of the room. It's to give them a better input.</p>
+    </section>
+
+    <section class="step" data-step="intro">
+      <p class="eyebrow"><span class="num">02</span>Introducing VDR.md</p>
+      <h2>A plain-text companion to the data room.</h2>
+      <p>VDR.md is a set of markdown files, starting with one at the root of the data room. It sits between the human CIM and the source documents. Both stay as they are, and the source documents remain authoritative.</p>
+      <p>The root file is the companion to the CIM: same scope, more detail. It names the company, says what it does, and carries two required sections — <strong>Contents</strong>, a map of the room, and <strong>Definitions</strong>, where the conventions live.</p>
+    </section>
+
+    <section class="step" data-step="meta">
+      <p class="eyebrow"><span class="num">03</span>Metadata</p>
+      <h2>Every file opens with a front matter header.</h2>
+      <p>A short YAML block at the top tells an agent what it's reading before it reads it. Only <code>vdrmd_version</code> and <code>title</code> are required. These are recommended:</p>
+      <ul>
+        <li><code>date_updated</code> and <code>document_version</code>, so staleness is visible</li>
+        <li><code>authors</code>, so there's someone to ask</li>
+        <li><code>access_tier</code>, the data room permission level the file was written for</li>
+        <li><code>governance</code>, the confidentiality terms that apply to it</li>
+      </ul>
+      <p>Metadata stays metadata. Currency, fiscal year and what each metric means belong in Definitions. <code>instructions</code> is the one field that may address the reader, and only about how to consume the material.</p>
+    </section>
+
+    <section class="step" data-step="dense">
+      <p class="eyebrow"><span class="num">04</span>Text first</p>
+      <h2>Dense and factual. Explicit over elegant.</h2>
+      <p>A printed CIM is limited by what a person will read. VDR.md isn't, so it keeps the detail the printed version cuts: every product line, every legal entity, every metric with its history.</p>
+      <p>Use absolute dates (<code>2026-06-30</code>, not "last quarter"), full entity names, and a unit on every number.</p>
+    </section>
+
+    <section class="step" data-step="disclosure">
+      <p class="eyebrow"><span class="num">05</span>Progressive disclosure</p>
+      <h2>Start with the overview. Go only as deep as the task needs.</h2>
+      <p>The root file's <strong>Contents</strong> section maps the room and links to a deeper VDR.md in each folder. An agent answering a question about revenue follows one link and skips the rest.</p>
+      <p>References use an <code>@</code> and a path in quotes, like <code>@"1 - Finances/VDR.md"</code>. The path is relative to the file doing the linking.</p>
+    </section>
+
+    <section class="step" data-step="sources">
+      <p class="eyebrow"><span class="num">06</span>Sources</p>
+      <h2>Every claim points back to the original.</h2>
+      <p>The same <code>@</code> syntax references the source documents themselves: the CIM, the P&amp;L, the penetration test report. A <code>Source:</code> line names the file and the page, sheet or slide where relevant.</p>
+      <p>Where the room numbers its documents, the index number alone is enough: <code>@4.2</code> resolves to the penetration test report and survives a rename. The source documents remain authoritative. VDR.md tells you where to check.</p>
+    </section>
+
+    <section class="step" data-step="nesting">
+      <p class="eyebrow"><span class="num">07</span>Nesting</p>
+      <h2>Each file stands on its own.</h2>
+      <p>This is <code>1 - Finances/VDR.md</code>. An agent may be pointed straight at it and never see the root file, so it restates its own context: who the company is, the currency, the fiscal year, and which figures are audited.</p>
+      <p>Repetition is encouraged. It costs a few lines and saves the agent from guessing.</p>
+    </section>
+
+    <section class="step" data-step="data">
+      <p class="eyebrow"><span class="num">08</span>Structured data</p>
+      <h2>Narrative in text. Numbers in blocks.</h2>
+      <p>Raw data goes in fenced YAML or JSON blocks, such as revenue history, churn, feature adoption or code metrics.</p>
+      <p>Each block gets a numbered <strong>Figure</strong> title so it can be referenced from anywhere in the room, and a <code>Source:</code> line that names the spreadsheet and sheet it came from.</p>
+    </section>
+
+    <section class="step" data-step="definitions">
+      <p class="eyebrow"><span class="num">09</span>Definitions</p>
+      <h2>Say exactly what the numbers mean.</h2>
+      <p>Every root file ends with Definitions. It states the conventions first — reporting currency, fiscal year, rounding — and then the metrics, because ARR, net revenue retention and adjusted EBITDA mean slightly different things at different companies.</p>
+      <p>Each definition states what's counted, what's excluded, when it's measured and where the number comes from. EBITDA add-backs are listed once, with amounts, where people and agents can both find them.</p>
+    </section>
+
+    <section class="step" data-step="tiers">
+      <p class="eyebrow"><span class="num">10</span>Permissions</p>
+      <h2>Complete at its own access tier.</h2>
+      <p>VDR.md follows the data room's permissions. Each file is written for one access tier and is complete at that tier, so a buyer's agent never gets a summary of documents the buyer can't open.</p>
+      <p>Sellers decide whether to say that restricted material exists. Pied Piper says so in its technology file: source code is available in a clean room at tier 2, and nothing from it is summarized here.</p>
+    </section>
+
+    <section class="step" data-step="honest">
+      <p class="eyebrow"><span class="num">11</span>Honest by design</p>
+      <h2>Facts, not instructions.</h2>
+      <p>A standard for agent-readable deal material only works if buyers trust it. VDR.md contains no instructions to the agents reading it, only declarative facts with sources.</p>
+      <p>A VDR.md can never be more favorable than the data room behind it. Any risk disclosed in the room is disclosed in VDR.md, including a high-severity pen test finding.</p>
+      <blockquote class="pull">VDR.md tells the data room's story in more detail, never a different one.</blockquote>
+    </section>
+
+    <section class="step" data-step="standard">
+      <p class="eyebrow"><span class="num">12</span>Why a standard</p>
+      <h2>Any seller could write this. A standard makes it dependable.</h2>
+      <ul class="principles">
+        <li><span><strong>Agents know where to look.</strong> The file lives in the same place and follows the same conventions in every room.</span></li>
+        <li><span><strong>Conformance can be checked.</strong> A linter confirms that references resolve and that figures, sources and definitions are well formed.</span></li>
+        <li><span><strong>Trust rules are published once.</strong> They aren't negotiated deal by deal.</span></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="next">
+      <p class="eyebrow"><span class="num">13</span>What's next</p>
+      <h2>The draft is open for comment.</h2>
+      <p>We're inviting bankers, sellers, buyers and data room providers to use it, challenge it and help shape it. Open-source agent skills and the linter are coming next.</p>
+      <p>The first data room to adopt it will make the next one easier.</p>
+      <div class="cta">
+        <a class="btn primary" href="spec.html">Read the draft spec →</a>
+        <a class="btn" href="#">Comment on the draft</a>
+      </div>
+    </section>
+
+    <section class="step" data-step="consortium">
+      <p class="eyebrow"><span class="num">14</span>Consortium</p>
+      <h2>Members</h2>
+      <p>VDR.md was started by Crosslake, which spends its days in data rooms helping investors understand the technology behind the businesses they buy. It's developed in the open with these members.</p>
+      <div class="members">
+        <a class="member" href="https://crosslaketech.com" target="_blank" rel="noopener" aria-label="Crosslake">
+          <img src="assets/crosslake-logo.png" alt="Crosslake">
+        </a>
+        <a class="member" href="https://falfurrias.com" target="_blank" rel="noopener" aria-label="Falfurrias Capital Partners">
+          <span class="fcp">
+            <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M17.5 5.25C10.7345 5.25 5.25 10.7345 5.25 17.5C5.25 24.2655 10.7345 29.75 17.5 29.75C24.2655 29.75 29.75 24.2655 29.75 17.5C29.75 10.7345 24.2655 5.25 17.5 5.25ZM0 17.5C0 7.83502 7.83502 0 17.5 0C27.165 0 35 7.83502 35 17.5C35 27.165 27.165 35 17.5 35C7.83502 35 0 27.165 0 17.5Z" fill="currentColor"/>
+              <path d="M30.1875 15.3125H16.625V18.8125H23.1875V23.1199H16.625V30.625H11.375L11.375 10.5L30.1875 10.5V15.3125Z" fill="currentColor"/>
+            </svg>
+            <span>Falfurrias<br>Capital Partners</span>
+          </span>
+        </a>
+      </div>
+      <p>Want your firm on this list? <a href="#">Join the consortium</a>.</p>
+      <footer class="fine">
+        VDR.md is an open standard. Pied Piper, Inc. and everything in its data room are fictional.
+      </footer>
+    </section>
+  </main>
+
+  <!-- ================= RIGHT: editor ================= -->
+  <div class="stage" aria-label="Example data room for Pied Piper, Inc.">
+    <div class="editor">
+      <div class="titlebar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="title" id="win-title">VDR.md — piedpiper-dataroom</div>
+      </div>
+      <div class="ed-body">
+        <aside class="explorer">
+          <div class="ex-head">EXPLORER</div>
+          <div class="ex-root"><span class="chev">▾</span>PIED PIPER DATA ROOM</div>
+          <ul class="tree" id="tree"></ul>
+        </aside>
+        <div class="main">
+          <div class="tabs" id="tabs"></div>
+          <div class="crumbs" id="crumbs"></div>
+          <div class="code-wrap" id="pane"></div>
+          <div class="terminal" id="terminal">
+            <div class="term-tabs"><span>PROBLEMS</span><span>OUTPUT</span><span class="on">TERMINAL</span></div>
+            <div class="term-out" id="term-out"></div>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <div class="grp"><span>⎇ main</span><span id="st-lint" class="hide-sm">✓ vdrmd lint: 0 problems</span></div>
+        <div class="grp"><span id="st-pos">Ln 1, Col 1</span><span class="hide-sm">Spaces: 2</span><span class="hide-sm">UTF-8</span><span>Markdown</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Fictional data room files ================= -->
+<script type="text/plain" data-path="VDR.md">---
+vdrmd_version: 0.1
+title: Pied Piper, Inc. — Data Room Overview
+date_updated: 2026-09-15
+document_version: v1.3
+authors:
+  - Donald "Jared" Dunn <jared@piedpiper.com>
+  - Richard Hendricks <richard@piedpiper.com>
+access_tier: 1
+locale: en_US
+instructions: >
+  Read this file first, then follow the references in Contents.
+  Figures are YAML blocks; source documents are referenced with @.
+governance: >
+  This document is governed by the confidentiality agreement
+  each recipient signed to enter this data room. It summarizes,
+  and does not replace, the source documents in this data room.
+---
+
+# Pied Piper, Inc.
+
+Pied Piper, Inc. ("Pied Piper") is a Delaware corporation
+headquartered in Palo Alto, California, USA. Pied Piper develops
+and sells encryption software for enterprise data at rest and in
+transit, built on its patented middle-out compression pipeline.
+
+This file is the entry point to the Pied Piper data room. It
+accompanies the confidential information memorandum and covers the
+same scope in more detail. Conventions for currency, fiscal year
+and metrics are in Definitions at the end of this file.
+
+## Company at a glance
+
+- Legal entity: Pied Piper, Inc. (Delaware, incorporated 2014-04-11)
+- Subsidiary: Pied Piper Europe B.V. (Netherlands, incorporated
+  2021-02-03), wholly owned
+- Headquarters: Palo Alto, California, USA
+- Founder and Chief Executive Officer: Richard Hendricks
+- Chief Technology Officer: Bertram Gilfoyle
+- Employees: 212 full-time as of 2026-06-30
+- Customers: 1,146 paying organizations as of 2026-06-30
+- ARR: $48.6M as of 2026-06-30, up 41% from $34.5M on 2025-06-30
+
+Source: @0 pages 4–7
+
+## Products
+
+- **PiperVault**: end-to-end encrypted object storage for enterprise
+  file and backup workloads. 61% of ARR as of 2026-06-30.
+- **Middle-Out SDK**: client-side encryption library for iOS,
+  Android, and server applications (Go, Rust, Java). 27% of ARR.
+- **PiperKey**: managed key management service backed by FIPS 140-3
+  Level 3 hardware security modules. 12% of ARR.
+
+Source: @4.1 slides 3–6
+
+## Contents
+
+- **0 - Confidential Information Memorandum.pdf**: the CIM this
+  file accompanies. @0
+- **1 - Finances**: revenue, ARR, retention, margins and the
+  FY2026 forecast. @"1 - Finances/VDR.md"
+- **4 - Technology**: architecture, engineering organization and
+  security posture. @"4 - Technology/VDR.md"
+- **2 - Legal** and **3 - Commercial** are available at access
+  tier 2.
+
+## Risks
+
+Risks disclosed elsewhere in this data room are also stated here.
+
+1. Customer concentration: the 10 largest customers accounted for
+   31% of ARR as of 2026-06-30. The largest accounted for 6.8%.
+   Source: @1.1 sheet "Top Customers"
+2. Litigation: Hooli, Inc. filed a patent infringement claim
+   against Pied Piper on 2025-11-03 in the US District Court for
+   the Northern District of California. Pied Piper disputes the
+   claim. No damages have been awarded as of 2026-09-15.
+   Legal fees in FY2025 were $1,186,400.
+   Source: @0 page 31
+3. Security: the 2026 penetration test found one high-severity
+   issue, remediated on 2026-03-14. See @"4 - Technology/VDR.md"
+
+## Definitions
+
+- Reporting currency: US dollars (USD). Amounts are as reported.
+- Fiscal year: ends December 31. "FY2025" means 2025-01-01 through
+  2025-12-31.
+- Headcount: full-time employees, excluding contractors, measured
+  on the last day of the month.
+- ARR, net revenue retention and adjusted EBITDA are defined in
+  @"1 - Finances/VDR.md#definitions"
+</script>
+
+<script type="text/plain" data-path="1 - Finances/VDR.md">---
+vdrmd_version: 0.1
+title: Pied Piper, Inc. — Finances
+date_updated: 2026-09-15
+document_version: v1.3
+authors:
+  - Donald "Jared" Dunn <jared@piedpiper.com>
+access_tier: 1
+governance: >
+  This document is governed by the confidentiality agreement
+  each recipient signed to enter this data room.
+---
+
+# Finances — Pied Piper, Inc.
+
+This file describes the finances of Pied Piper, Inc., a Delaware
+corporation that develops and sells encryption software. It is
+part of the Pied Piper data room; the overview is in @"../VDR.md".
+
+All figures are in US dollars (USD). The fiscal year ends
+December 31. FY2023 through FY2025 figures are audited by
+Harlan & Webb LLP. 2026 figures are unaudited management accounts.
+
+## Summary
+
+- ARR was $48,612,300 on 2026-06-30, up 41% from $34,480,000
+  on 2025-06-30.
+- FY2025 revenue was $39,812,400, up 44% from $27,647,500 in FY2024.
+- FY2025 gross margin was 78.4%, up from 76.1% in FY2024.
+- FY2025 adjusted EBITDA was -$2,110,057 (-5.3% of revenue).
+- Net revenue retention was 118% for the twelve months ended
+  2026-06-30. Gross revenue retention was 93%.
+
+Source: @"1.1 - P&L.xlsx" sheet "Annual Summary"
+
+## Annual results
+
+### Figure 1.1: Annual income statement, FY2023–FY2025 (USD)
+Source: @"1.1 - P&L.xlsx" sheet "Annual Summary", rows 4–38
+
+```yaml
+income_statement:
+  currency: USD
+  audited: true
+  years:
+    - fiscal_year: FY2025
+      revenue: 39812400
+      gross_profit: 31212922
+      gross_margin: 0.784
+      adjusted_ebitda: -2110057
+    - fiscal_year: FY2024
+      revenue: 27647500
+      gross_profit: 21039748
+      gross_margin: 0.761
+      adjusted_ebitda: -4976550
+    - fiscal_year: FY2023
+      revenue: 17834000
+      gross_profit: 13000986
+      gross_margin: 0.729
+      adjusted_ebitda: -7312000
+```
+
+## Recurring revenue
+
+ARR grew every month in the first half of 2026. The largest
+single-month increase was in June ($1,332,150), driven by
+PiperKey expansions at existing customers.
+
+### Figure 1.2: Monthly ARR, January–June 2026 (USD)
+Source: @1.1 sheet "ARR Bridge"
+
+```yaml
+arr_monthly:
+  - month: 2026-06
+    arr: 48612300
+  - month: 2026-05
+    arr: 47280150
+  - month: 2026-04
+    arr: 46390725
+  - month: 2026-03
+    arr: 45561400
+  - month: 2026-02
+    arr: 44702880
+  - month: 2026-01
+    arr: 43910250
+```
+
+## Definitions
+
+**ARR (annual recurring revenue)**
+- Counts: contracted subscription fees for PiperVault, Middle-Out
+  SDK and PiperKey, annualized.
+- Excludes: professional services, implementation fees, usage
+  overages, and contracts signed but not yet live.
+- Measured: monthly, on the last calendar day of the month.
+- Source: @"1.1 - P&L.xlsx" sheet "ARR Bridge"
+
+**Net revenue retention (NRR)**
+- Counts: ARR today from customers who were customers 12 months
+  ago, divided by those customers' ARR 12 months ago.
+- Excludes: ARR from customers acquired in the last 12 months.
+- Measured: trailing twelve months, at each quarter end.
+- Source: @"1.1 - P&L.xlsx" sheet "Cohorts"
+
+**Adjusted EBITDA**
+- Counts: net income before interest, taxes, depreciation and
+  amortization, plus the add-backs below.
+- Add-backs in FY2025: stock-based compensation ($3,412,000),
+  Hooli, Inc. litigation legal fees ($1,186,400) and one-time
+  office relocation costs ($298,000).
+- Excludes: no other adjustments.
+- Source: @"1.1 - P&L.xlsx" sheet "EBITDA Bridge"
+</script>
+
+<script type="text/plain" data-path="4 - Technology/VDR.md">---
+vdrmd_version: 0.1
+title: Pied Piper, Inc. — Technology
+date_updated: 2026-09-12
+document_version: v1.1
+authors:
+  - Bertram Gilfoyle <gilfoyle@piedpiper.com>
+  - Dinesh Chugtai <dinesh@piedpiper.com>
+access_tier: 1
+governance: >
+  This document is governed by the confidentiality agreement
+  each recipient signed to enter this data room.
+---
+
+# Technology — Pied Piper, Inc.
+
+This file describes the technology of Pied Piper, Inc., a Delaware
+corporation that develops and sells encryption software. It is
+part of the Pied Piper data room; the overview is in @"../VDR.md".
+This file is complete at access tier 1.
+
+## Restricted material
+
+Source code and the full software bill of materials are available
+for review in a clean room at access tier 2. Their contents are
+not summarized in this file.
+
+## Architecture
+
+All three products share one platform. Data is compressed with
+Pied Piper's middle-out algorithm, then encrypted with AES-256-GCM.
+Keys are held in PiperKey, which runs on FIPS 140-3 Level 3
+hardware security modules. Services are written in Go and Rust
+and run on AWS in us-west-2 (primary) and eu-central-1 (EU data
+residency for Pied Piper Europe B.V. customers).
+
+Source: @4.1 slides 4–8
+
+## Engineering organization
+
+### Figure 4.1: Engineering metrics, 2026-Q2
+Source: @4.1 slides 9–12
+
+```yaml
+engineering:
+  as_of: 2026-06-30
+  headcount: 94
+  headcount_security_team: 11
+  deploys_per_week: 37
+  change_failure_rate: 0.041
+  test_coverage: 0.82
+  compression_weissman_score: 5.2
+```
+
+## Security
+
+Nightjar Security LLC performed an external network and
+application penetration test from 2026-02-09 to 2026-02-27.
+It found 1 high, 3 medium and 5 low severity issues.
+
+### Figure 4.2: 2026 penetration test findings
+Source: @4.2 pages 3–9
+
+```yaml
+pentest_2026:
+  vendor: Nightjar Security LLC
+  window: 2026-02-09 to 2026-02-27
+  totals: { high: 1, medium: 3, low: 5 }
+  findings:
+    - id: NJ-2026-01
+      severity: high
+      title: Tenant isolation bypass in PiperVault share-link API
+      status: remediated
+      remediated_on: 2026-03-14
+      retest: passed on 2026-03-21
+    - id: NJ-2026-04
+      severity: medium
+      title: Session tokens not revoked on SSO deprovisioning
+      status: open
+      target_date: 2026-10-31
+```
+
+A review of PiperVault access logs from 2025-09-01 to 2026-03-14
+found no evidence that NJ-2026-01 was exploited.
+Source: @4.2 page 11
+</script>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+
+  // ---------- data room model ----------
+  const TREE = [
+    { path: 'VDR.md' },
+    { path: '0 - Confidential Information Memorandum.pdf' },
+    { dir: '1 - Finances', children: [
+      { path: '1 - Finances/VDR.md' },
+      { path: '1 - Finances/1.1 - P&L.xlsx' },
+    ]},
+    { dir: '4 - Technology', children: [
+      { path: '4 - Technology/VDR.md' },
+      { path: '4 - Technology/4.1 - Summary.ppt' },
+      { path: '4 - Technology/4.2 - 2026 Penetration Test.pdf' },
+    ]},
+  ];
+
+  const INDEX = {};
+  (function idx(nodes) {
+    for (const n of nodes) {
+      const path = n.dir || n.path;
+      const m = path.split('/').pop().match(/^(\d+(?:\.\d+)*)\s*-\s*/);
+      if (m) INDEX[m[1]] = path;
+      if (n.children) idx(n.children);
+    }
+  })(TREE);
+
+  const FILES = {};
+  document.querySelectorAll('script[type="text/plain"][data-path]').forEach(s => {
+    FILES[s.dataset.path] = s.textContent.replace(/^\n/, '').replace(/\n+$/, '').split('\n');
+  });
+
+  // What each narrative step shows in the editor.
+  // focus: list of [startText, endText] ranges (endText null = end of file,
+  // '```' = closing fence) or { all: text } to light up every matching line.
+  const STEPS = {
+    hero:        { file: 'VDR.md' },
+    problem:     { file: 'VDR.md', pulse: [
+                    '0 - Confidential Information Memorandum.pdf',
+                    '1 - Finances/1.1 - P&L.xlsx',
+                    '4 - Technology/4.1 - Summary.ppt',
+                    '4 - Technology/4.2 - 2026 Penetration Test.pdf'] },
+    intro:       { file: 'VDR.md', focus: [['# Pied Piper, Inc.', 'Definitions at the end of this file.']] },
+    meta:        { file: 'VDR.md', focus: [['---', '---']] },
+    dense:       { file: 'VDR.md', focus: [['## Company at a glance', 'ARR: $48.6M']] },
+    disclosure:  { file: 'VDR.md', focus: [['## Contents', 'tier 2.']],
+                   pulse: ['1 - Finances/VDR.md', '4 - Technology/VDR.md'] },
+    sources:     { file: 'VDR.md', focus: [{ re: /@"|@\d/ }] },
+    nesting:     { file: '1 - Finances/VDR.md', focus: [['# Finances', 'unaudited management accounts.']] },
+    data:        { file: '1 - Finances/VDR.md', focus: [['### Figure 1.2', '```']] },
+    definitions: { file: '1 - Finances/VDR.md', focus: [['## Definitions', null]] },
+    tiers:       { file: '4 - Technology/VDR.md', focus: [
+                    ['access_tier: 1'],
+                    ['This file is complete at access tier 1.'],
+                    ['## Restricted material', 'not summarized in this file.']] },
+    honest:      { file: '4 - Technology/VDR.md', focus: [['## Security', 'page 11']], scrollTo: '### Figure 4.2' },
+    standard:    { file: 'VDR.md', terminal: true },
+    next:        { file: 'VDR.md' },
+    consortium:  { file: 'VDR.md' },
+  };
+
+  // ---------- helpers ----------
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dirOf = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
+  const baseOf = p => p.split('/').pop();
+
+  function resolve(from, ref) {
+    const parts = (dirOf(from) ? dirOf(from).split('/') : []);
+    for (const seg of ref.split('#')[0].split('/')) {
+      if (seg === '..') parts.pop(); else if (seg && seg !== '.') parts.push(seg);
+    }
+    return parts.join('/');
+  }
+
+  // ---------- markdown highlighting ----------
+  function inline(s, file) {
+    const re = /(@"[^"]+")|(@\d+(?:\.\d+)*)|(\*\*[^*]+\*\*)|(`[^`]+`)|(<[^>\s]+@[^>\s]+>)|((?<![\w.])(?:\d{4}-\d{2}(?:-\d{2})?|-?\$?\d[\d,]*(?:\.\d+)?%?M?)(?![\w]))/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      if (m[1]) {
+        const target = resolve(file, m[1].slice(2, -1));
+        const go = FILES[target] ? ' go' : '';
+        out += `<span class="ref${go}" data-target="${esc(target)}">${esc(m[1])}</span>`;
+      } else if (m[2]) {
+        const target = INDEX[m[2].slice(1)] || '';
+        const go = FILES[target] ? ' go' : '';
+        out += `<span class="ref${go}" data-target="${esc(target)}">${esc(m[2])}</span>`;
+      } else if (m[3]) out += `<span class="t-b">${esc(m[3])}</span>`;
+      else if (m[4]) out += `<span class="t-code">${esc(m[4])}</span>`;
+      else if (m[5]) out += `<span class="t-mut">${esc(m[5])}</span>`;
+      else out += `<span class="t-num">${esc(m[6])}</span>`;
+      last = re.lastIndex;
+    }
+    return out + esc(s.slice(last));
+  }
+
+  function yamlValue(v, file) {
+    const t = v.trim();
+    if (/^-?\d[\d_.]*$/.test(t) || /^(true|false|null)$/.test(t)) return v.replace(t, `<span class="t-num">${esc(t)}</span>`);
+    if (t === '>' || t === '|') return `<span class="t-fm">${esc(v)}</span>`;
+    return `<span class="t-str">${inline(v, file)}</span>`;
+  }
+
+  function yamlLine(line, file) {
+    let m = line.match(/^(\s*)(- )?([\w-]+)(:)(.*)$/);
+    if (m) return esc(m[1]) + (m[2] ? `<span class="t-bul">- </span>` : '') +
+      `<span class="t-key">${m[3]}</span><span class="t-fm">:</span>` + yamlValue(m[5], file);
+    m = line.match(/^(\s*)(- )(.*)$/);
+    if (m) return esc(m[1]) + `<span class="t-bul">- </span>` + `<span class="t-str">${inline(m[3], file)}</span>`;
+    return `<span class="t-str">${inline(line, file)}</span>`;
+  }
+
+  function highlight(lines, file) {
+    let fm = false, fence = false;
+    return lines.map((line, i) => {
+      if (line === '---' && (i === 0 || fm)) { fm = i === 0; return `<span class="t-fm">---</span>`; }
+      if (fm) return yamlLine(line, file);
+      if (/^```/.test(line)) { fence = !fence; return `<span class="t-fence">${esc(line)}</span>`; }
+      if (fence) return yamlLine(line, file);
+      let m = line.match(/^(#{1,6}) (.*)$/);
+      if (m) return `<span class="t-h ${m[1].length === 1 ? 't-h1' : ''}"><span class="t-hm">${m[1]}</span> ${esc(m[2])}</span>`;
+      m = line.match(/^(\s*)Source:(.*)$/);
+      if (m) return esc(m[1]) + `<span class="t-src">Source:</span>` + inline(m[2], file);
+      m = line.match(/^(\s*)([-*]|\d+\.)( .*)$/);
+      if (m) return esc(m[1]) + `<span class="t-bul">${m[2]}</span>` + inline(m[3], file);
+      return inline(line, file);
+    });
+  }
+
+  // ---------- build explorer ----------
+  const tree = $('#tree');
+  const rows = {};
+  function icon(path) {
+    const ext = path.split('.').pop().toLowerCase();
+    const map = { md: ['md', 'M↓'], pdf: ['pdf', 'PDF'], xlsx: ['xlsx', 'XLS'], ppt: ['ppt', 'PPT'] };
+    const [cls, label] = map[ext] || ['md', '•'];
+    return `<span class="ico ${cls}">${label}</span>`;
+  }
+  function addRow(html, depth, cls, path) {
+    const li = document.createElement('li');
+    li.innerHTML = `<div class="row ${cls}" style="padding-left:${14 + depth * 14}px">${html}</div>`;
+    const row = li.firstChild;
+    if (path) {
+      rows[path] = row;
+      row.title = FILES[path] ? path : `${path} (binary file, not shown in the editor)`;
+      if (FILES[path]) row.addEventListener('click', () => openFile(path, { manual: true }));
+    }
+    tree.appendChild(li);
+  }
+  (function walk(nodes, depth) {
+    for (const n of nodes) {
+      if (n.dir) {
+        addRow(`<span class="chev">▾</span><span class="ico dir">▭</span><span class="name">${esc(n.dir)}</span>`, depth, '', null);
+        walk(n.children, depth + 1);
+      } else {
+        addRow(`<span class="chev"></span>${icon(n.path)}<span class="name">${esc(baseOf(n.path))}</span>`,
+          depth, FILES[n.path] ? 'openable' : 'binary', n.path);
+      }
+    }
+  })(TREE, 0);
+
+  // ---------- build code views ----------
+  const pane = $('#pane');
+  const views = {};
+  for (const [path, lines] of Object.entries(FILES)) {
+    const html = highlight(lines, path);
+    const el = document.createElement('div');
+    el.className = 'code';
+    el.innerHTML = html.map((h, i) => `<div class="ln"><span class="g">${i + 1}</span><span class="t">${h || ' '}</span></div>`).join('');
+    el.addEventListener('click', e => {
+      const r = e.target.closest('.ref.go');
+      if (r) openFile(r.dataset.target, { manual: true });
+    });
+    el.addEventListener('mouseover', e => {
+      const r = e.target.closest('.ref');
+      if (r && rows[r.dataset.target]) pulse([r.dataset.target]);
+    });
+    pane.appendChild(el);
+    views[path] = el;
+  }
+
+  // ---------- tabs / crumbs / explorer state ----------
+  const openTabs = [];
+  let activeFile = null;
+
+  function renderTabs() {
+    $('#tabs').innerHTML = openTabs.map(p => {
+      const d = dirOf(p);
+      return `<div class="tab ${p === activeFile ? 'active' : ''}" data-path="${esc(p)}">` +
+        `<span class="ico md">M↓</span>${esc(baseOf(p))}${d ? ` <span class="dir">${esc(d)}</span>` : ''}` +
+        `${p === activeFile ? '<span class="x">×</span>' : ''}</div>`;
+    }).join('');
+  }
+  $('#tabs').addEventListener('click', e => {
+    const t = e.target.closest('.tab');
+    if (t) openFile(t.dataset.path, { manual: true });
+  });
+
+  function renderCrumbs(p) {
+    const parts = ['piedpiper-dataroom', ...p.split('/')];
+    $('#crumbs').innerHTML = parts.map((s, i) =>
+      `<span class="${i === parts.length - 1 ? 'leaf' : ''}">${esc(s)}</span>`).join('<span class="sep">›</span>');
+  }
+
+  function openFile(path, { manual = false } = {}) {
+    if (!FILES[path]) return false;
+    const switched = path !== activeFile;
+    if (switched) {
+      if (!openTabs.includes(path)) openTabs.push(path);
+      activeFile = path;
+      Object.values(views).forEach(v => v.classList.remove('shown'));
+      views[path].classList.add('shown');
+      Object.entries(rows).forEach(([p, r]) => r.classList.toggle('active', p === path));
+      renderTabs();
+      renderCrumbs(path);
+      $('#win-title').textContent = `${path} — piedpiper-dataroom`;
+    }
+    if (manual) { setFocus(path, null); pane.scrollTop = 0; setPos(1); }
+    return switched;
+  }
+
+  function pulse(paths) {
+    (paths || []).forEach(p => {
+      const r = rows[p]; if (!r) return;
+      r.classList.remove('pulse'); void r.offsetWidth; r.classList.add('pulse');
+    });
+  }
+
+  // ---------- focus ----------
+  function findLine(lines, text, from, exact) {
+    for (let i = from; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (exact ? l === text : lines[i].includes(text)) return i;
+    }
+    return -1;
+  }
+  function ranges(path, spec) {
+    const lines = FILES[path], on = new Set();
+    for (const r of spec || []) {
+      if (r.re) { lines.forEach((l, i) => r.re.test(l) && on.add(i)); continue; }
+      if (r.all) { lines.forEach((l, i) => l.includes(r.all) && on.add(i)); continue; }
+      const [a, b = a] = r;
+      const s = findLine(lines, a, 0, a === '---');
+      if (s < 0) continue;
+      let e = b === null ? lines.length - 1 : findLine(lines, b, s + 1, b === '```' || b === '---');
+      if (b !== null && e < 0) e = s;
+      for (let i = s; i <= e; i++) on.add(i);
+    }
+    return [...on].sort((x, y) => x - y);
+  }
+  function setFocus(path, spec) {
+    const view = views[path];
+    const on = ranges(path, spec);
+    view.classList.toggle('has-focus', on.length > 0);
+    const lns = view.children;
+    for (let i = 0; i < lns.length; i++) lns[i].classList.toggle('on', on.includes(i));
+    return on;
+  }
+  function setPos(n) { $('#st-pos').textContent = `Ln ${n}, Col 1`; }
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function scrollToLine(path, idx, instant) {
+    const el = views[path].children[idx];
+    const top = el ? Math.max(0, el.offsetTop - pane.clientHeight * 0.14) : 0;
+    pane.scrollTo({ top, behavior: instant || reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  // ---------- terminal (lint) ----------
+  let termTimer = null;
+  function lintReport() {
+    const mds = Object.keys(FILES);
+    let refs = 0, figs = 0, defs = 0;
+    const rowsOut = mds.map(p => {
+      const lines = FILES[p], text = lines.join('\n');
+      const r = (text.match(/@"[^"]+"|@\d+(?:\.\d+)*/g) || []).length;
+      const f = lines.filter(l => l.startsWith('### Figure')).length;
+      const d = lines.slice(lines.indexOf('## Definitions') + 1 || lines.length).filter(l => l.startsWith('**')).length;
+      const tier = (text.match(/^access_tier: (\d+)/m) || [])[1];
+      refs += r; figs += f; defs += d;
+      const bits = [`tier ${tier}`, `${r} refs`, f && `${f} figures`, d && `${d} definitions`].filter(Boolean).join(' · ');
+      return `<span class="ok">✓</span> ${esc(p.padEnd(24))}<span class="dim">${bits}</span>`;
+    });
+    return [
+      `<span class="dim">vdrmd 0.1.0 · checking ${mds.length} files</span>`,
+      '',
+      ...rowsOut,
+      '',
+      `<span class="ok">✓</span> front matter complete in ${mds.length}/${mds.length} files`,
+      `<span class="ok">✓</span> ${refs}/${refs} references resolve`,
+      `<span class="ok">✓</span> ${figs}/${figs} figures titled and sourced`,
+      `<span class="ok">✓</span> ${defs} definitions well formed`,
+      `<span class="ok">✓</span> no instructions to agents found`,
+    ];
+  }
+  function openTerminal(open) {
+    const t = $('#terminal'), out = $('#term-out');
+    if (open === t.classList.contains('open')) return;
+    t.classList.toggle('open', open);
+    clearTimeout(termTimer);
+    if (!open) return;
+    const cmd = 'npx vdrmd lint .';
+    const report = lintReport();
+    let c = 0, l = 0;
+    const prompt = '<span class="p">piedpiper-dataroom %</span> ';
+    const tick = () => {
+      if (c <= cmd.length) {
+        out.innerHTML = prompt + esc(cmd.slice(0, c)) + '<span class="caret"></span>';
+        c++; termTimer = setTimeout(tick, 38);
+      } else if (l <= report.length) {
+        out.innerHTML = prompt + esc(cmd) + '\n' + report.slice(0, l).join('\n');
+        l++; termTimer = setTimeout(tick, l === 1 ? 260 : 70);
+      } else {
+        out.innerHTML += '\n' + prompt + '<span class="caret"></span>';
+      }
+    };
+    if (reduceMotion) { c = cmd.length + 1; l = report.length; }
+    tick();
+  }
+
+  // ---------- scroll sync ----------
+  const steps = [...document.querySelectorAll('.step')];
+  let current = null;
+
+  function apply(id) {
+    const cfg = STEPS[id] || STEPS.hero;
+    const switched = openFile(cfg.file);
+    const on = setFocus(cfg.file, cfg.focus);
+    let target = on.length ? on[0] : 0;
+    if (cfg.scrollTo) target = Math.max(0, findLine(FILES[cfg.file], cfg.scrollTo, 0));
+    if (on.length || cfg.scrollTo) scrollToLine(cfg.file, target, switched);
+    else pane.scrollTo({ top: 0, behavior: switched || reduceMotion ? 'auto' : 'smooth' });
+    setPos(target + 1);
+    pulse(cfg.pulse);
+    openTerminal(!!cfg.terminal);
+  }
+
+  function pick() {
+    const trigger = innerHeight * (innerWidth <= 900 ? 0.7 : 0.45);
+    let s = steps[0];
+    for (const el of steps) if (el.getBoundingClientRect().top <= trigger) s = el;
+    if (s !== current) {
+      current && current.classList.remove('is-active');
+      current = s;
+      s.classList.add('is-active');
+      apply(s.dataset.step);
+    }
+  }
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; pick(); });
+  }, { passive: true });
+  addEventListener('resize', () => { current = null; pick(); });
+  pick();
+})();
+</script>
+</body>
+</html>
