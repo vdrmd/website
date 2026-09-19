@@ -7,41 +7,60 @@
 <meta name="description" content="VDR.md is an open standard for agent-readable data rooms and CIMs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
+  /* ============================================================
+     VDR.md design system
+     Palette  : Cobalt / Graphite / Cool Paper
+     Surfaces : light paper for the narrative, dark graphite for
+                the editor (product chrome, not a theme flip).
+     Accent   : --signal, one colour, used identically on both.
+     Radius   : 4 inline / 8 default / 14 shell. No other values.
+     ============================================================ */
   :root {
-    /* palette */
-    --steel: #5B7F9E;
-    --navy: #22333F;
-    --sage: #BCD3C8;
-    --cream: #F6F0D8;
-    --clay: #D98A66;
+    /* accent: one amber, two stops.
+       --signal      fills only (chips, status bar, button faces)
+       --signal-deep amber as TEXT on paper (bright amber is 2.9:1 and fails AA) */
+    --signal: #B8791B;
+    --signal-deep: #8A5A10;
+    --on-signal: #131210;
 
-    /* page (light) */
-    --paper: #FBF8EF;
-    --paper-2: #F4EEDC;
-    --ink: #22333F;
-    --ink-2: #44555F;
-    --muted: #71808A;
-    --rule: #E3DCC6;
-    --link: #B5633D;
+    /* light surface: warm graphite, not a lit screen */
+    --paper: #E7E4DD;
+    --panel: #F4F2EC;
+    --paper-2: #DDD9D0;
+    --ink: #131210;
+    --ink-2: #403D37;
+    --muted: #7C776E;
+    --rule: #CEC9BF;
 
-    /* editor (dark) */
-    --ed-chrome: #16222B;
-    --ed-side: #1A2832;
-    --ed-bg: #1E2E39;
-    --ed-line: #2A3E4C;
-    --ed-text: #E4DDC6;
-    --ed-muted: #7F919D;
-    --ed-gutter: #4F6472;
-    --ed-heading: #E6966F;
-    --ed-key: #8FB2CE;
-    --ed-ref: #BCD3C8;
-    --ed-num: #EDB891;
-    --ed-str: #D9D2B4;
+    /* dark surface */
+    --ed-chrome: #0B0A09;
+    --ed-side: #0E0D0B;
+    --ed-bg: #12110F;
+    --ed-line: #211F1B;
+    --ed-text: #E6E1D6;
+    --ed-muted: #857F73;
+    --ed-gutter: #4B473F;
+    --ed-active: rgba(230, 168, 60, .13);
 
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* syntax: amber family, single green for keys so YAML stays scannable */
+    --sy-head: #E0A84B;
+    --sy-key: #8FBF9C;
+    --sy-num: #E8C87A;
+    --sy-str: #C6C0B4;
+    --sy-dim: #645F55;
+    --sy-bold: #F2EDE2;
+
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --num-gutter: 52px;
+
+    /* sharp system: inline 2 / default 3 / shell 5. No other radii. */
+    --r-sm: 2px;
+    --r: 3px;
+    --r-lg: 5px;
   }
 
   * { box-sizing: border-box; }
@@ -50,163 +69,196 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--serif);
-    font-size: 18px;
-    line-height: 1.6;
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.62;
+    font-feature-settings: "ss01", "cv01";
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--navy); }
-  code, .mono { font-family: var(--mono); font-size: .8em; }
+  a { color: var(--signal-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  code, .mono { font-family: var(--mono); font-size: .84em; }
   p code, li code {
     background: var(--paper-2); border: 1px solid var(--rule);
-    padding: .08em .35em; border-radius: 4px; color: var(--navy);
+    padding: .1em .38em; border-radius: var(--r-sm); color: var(--ink);
   }
 
   /* ---------- layout ---------- */
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
     gap: 0;
     max-width: 1720px;
     margin: 0 auto;
   }
-  .narrative { padding: 0 48px 0 56px; }
+  .narrative { padding: 0 40px 0 72px; }
   .stage {
     position: sticky; top: 0;
     align-self: start;
     height: 100vh;
-    padding: 24px 24px 24px 8px;
+    padding: 22px 22px 22px 6px;
   }
 
   /* ---------- narrative ---------- */
   .step {
     min-height: 78vh;
-    display: flex; flex-direction: column; justify-content: center;
+    display: grid;
+    grid-template-columns: 0 minmax(0, 1fr);
+    align-content: center;
     padding: 48px 0;
-    transition: opacity .35s ease;
+    transition: opacity .4s ease;
   }
-  .js .step:not(.is-active) { opacity: .32; }
-  .step.hero { min-height: 100vh; justify-content: center; padding-top: 56px; }
-  .step:last-of-type { min-height: 100vh; }
+  /* everything shares the headline's left edge; the numeral alone sits outside it */
+  .step > * { grid-column: 2; }
+  .step > .eyebrow {
+    grid-column: 1; grid-row: 1;
+    width: 34px;
+    margin-left: calc(var(--num-gutter) * -1);  /* hangs into the page padding, costs no measure */
+  }
+  .step > h2 { grid-column: 2; grid-row: 1; }
+  /* the hero carries no numeral, so it reclaims the gutter */
+  .step.hero { grid-template-columns: minmax(0, 1fr); }
+  .step.hero > * { grid-column: 1; }
+  .js .step:not(.is-active) { opacity: .28; }
+  .step.hero { min-height: 100dvh; justify-content: center; padding-top: 48px; }
+  .step:last-of-type { min-height: 100dvh; }
 
   .logo-placeholder {
-    width: 56px; height: 56px;
-    border: 1.5px dashed var(--muted);
-    border-radius: 12px;
+    width: 52px; height: 52px;
+    border: 1px dashed var(--rule);
+    border-radius: var(--r);
     display: grid; place-items: center;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em;
     color: var(--muted); text-transform: uppercase;
   }
   .hero-top {
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    margin-bottom: 40px;
+    margin-bottom: 44px;
   }
   .spec-link {
     font-family: var(--mono); font-size: 12.5px; text-decoration: none;
-    color: var(--navy); border-bottom: 1px solid var(--clay); padding-bottom: 2px;
+    color: var(--ink); padding-bottom: 3px;
+    border-bottom: 1px solid var(--signal);
+    transition: color .2s;
   }
-  .spec-link:hover { color: var(--link); }
+  .spec-link:hover { color: var(--signal); }
+
   .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-    color: var(--steel);
-    margin: 0 0 14px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--signal); color: var(--on-signal);
+    height: 24px; display: grid; place-items: center;
+    margin: .5em 0 0; padding: 0; border-radius: var(--r-sm);
   }
-  .eyebrow .num { color: var(--clay); margin-right: .6em; }
+
   h1 {
-    font-size: clamp(56px, 6vw, 88px);
-    line-height: .95; letter-spacing: -.02em;
+    font-size: clamp(60px, 6.6vw, 96px);
+    line-height: .92; letter-spacing: -.042em;
     font-weight: 700;
-    margin: 0 0 20px;
+    margin: 0 0 22px;
   }
-  h1 .ext { color: var(--clay); }
+  h1 .ext { color: var(--signal-deep); }
   .dek {
-    font-size: 25px; line-height: 1.3; color: var(--ink);
-    margin: 0 0 28px; font-weight: 400;
+    font-size: 24px; line-height: 1.32; color: var(--ink);
+    letter-spacing: -.014em; font-weight: 500;
+    margin: 0 0 28px; max-width: 30ch;
   }
   h2 {
-    font-size: 32px; line-height: 1.15; letter-spacing: -.01em;
-    font-weight: 600; margin: 0 0 18px;
+    font-size: 32px; line-height: 1.16; letter-spacing: -.028em;
+    font-weight: 700; margin: 0 0 18px; max-width: 22ch;
   }
-  .step p { margin: 0 0 16px; color: var(--ink-2); }
-  .step p strong { color: var(--ink); }
-  .step ul { margin: 0 0 16px; padding-left: 1.1em; color: var(--ink-2); }
-  .step li { margin: 0 0 6px; }
-  .step li::marker { color: var(--clay); }
+  .step p { margin: 0 0 16px; color: var(--ink-2); max-width: 62ch; }
+  .step p strong { color: var(--ink); font-weight: 600; }
+  .step ul { margin: 0 0 16px; padding-left: 1.15em; color: var(--ink-2); max-width: 62ch; }
+  .step li { margin: 0 0 7px; }
+  .step li::marker { color: var(--signal-deep); }
   .aside {
-    font-size: 15px; color: var(--muted); line-height: 1.5;
-    border-left: 2px solid var(--sage); padding-left: 14px; margin-top: 8px;
+    font-size: 14.5px; color: var(--muted); line-height: 1.55;
+    border-left: 2px solid var(--signal); padding-left: 15px; margin-top: 10px;
+    max-width: 52ch;
   }
   .scroll-hint {
-    margin-top: 36px;
-    font-family: var(--mono); font-size: 12px; color: var(--muted);
-    display: flex; align-items: center; gap: 10px;
+    margin-top: 40px;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 12px;
   }
   .scroll-hint::before {
-    content: ""; width: 1px; height: 36px; background: var(--clay);
-    animation: drip 2.2s ease-in-out infinite; transform-origin: top;
+    content: ""; width: 1px; height: 34px; background: var(--signal);
+    animation: drip 2.4s ease-in-out infinite; transform-origin: top;
   }
   @keyframes drip { 0%{transform:scaleY(0)} 50%{transform:scaleY(1)} 100%{transform:scaleY(1);opacity:0} }
 
   blockquote.pull {
-    margin: 20px 0 20px; padding: 0;
-    font-size: 24px; line-height: 1.35; font-style: italic; color: var(--navy);
+    margin: 22px 0; padding: 0 0 0 18px;
+    border-left: 2px solid var(--rule);
+    font-size: 22px; line-height: 1.38; letter-spacing: -.015em;
+    color: var(--ink); font-weight: 400; max-width: 34ch;
   }
-  blockquote.pull::before { content: "“"; color: var(--clay); margin-left: -.45em; }
 
-  .principles { list-style: none; padding: 0 !important; margin: 6px 0 16px; counter-reset: p; }
+  .principles { list-style: none; padding: 0 !important; margin: 8px 0 18px; counter-reset: p; max-width: 62ch; }
   .principles li {
     counter-increment: p;
-    display: grid; grid-template-columns: 28px 1fr; gap: 4px;
-    padding: 10px 0; border-top: 1px solid var(--rule); margin: 0 !important;
-    font-size: 16px;
+    display: grid; grid-template-columns: 30px 1fr; gap: 6px;
+    padding: 11px 0; border-top: 1px solid var(--rule); margin: 0 !important;
+    font-size: 15.5px; color: var(--ink-2);
   }
   .principles li:last-child { border-bottom: 1px solid var(--rule); }
   .principles li::before {
     content: counter(p, decimal-leading-zero);
-    font-family: var(--mono); font-size: 11px; color: var(--clay); padding-top: 5px;
+    font-family: var(--mono); font-size: 11px; color: var(--signal-deep);
+    font-variant-numeric: tabular-nums; padding-top: 5px;
   }
 
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 13px; text-decoration: none;
-    padding: 11px 16px; border-radius: 8px;
-    border: 1px solid var(--navy); color: var(--navy);
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em;
+    text-decoration: none;
+    padding: 12px 18px; border-radius: var(--r);
+    border: 1px solid var(--rule); color: var(--ink); background: var(--panel);
+    transition: border-color .18s, background .18s, transform .18s, color .18s;
   }
-  .btn.primary { background: var(--navy); color: var(--cream); }
-  .btn:hover { background: var(--clay); border-color: var(--clay); color: var(--navy); }
+  .btn:hover { border-color: var(--ink); color: var(--ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+  .btn.primary:hover { background: var(--signal-deep); border-color: var(--signal-deep); color: var(--panel); }
 
-  .members { display: grid; gap: 14px; margin: 18px 0 22px; }
+  .members { display: grid; gap: 12px; margin: 20px 0 24px; }
   .member {
     display: flex; align-items: center; justify-content: center;
-    height: 92px; padding: 0 24px;
-    border: 1px solid var(--rule); border-radius: 10px; background: #fff;
-    transition: border-color .2s, transform .2s;
+    height: 88px; padding: 0 24px;
+    border: 1px solid var(--rule); border-radius: var(--r); background: var(--panel);
+    transition: border-color .2s, transform .2s, box-shadow .2s;
     text-decoration: none;
   }
-  .member:hover { border-color: var(--navy); transform: translateY(-1px); }
-  .member img { height: 30px; width: auto; filter: brightness(0); }
-  .fcp { display: flex; align-items: center; gap: 12px; color: #000; }
-  .fcp svg { width: 34px; height: 34px; flex: none; }
+  .member:hover {
+    border-color: var(--signal); transform: translateY(-2px);
+    box-shadow: 0 6px 20px -8px rgba(11, 15, 22, .16);
+  }
+  .member img { height: 28px; width: auto; filter: grayscale(1) brightness(0); opacity: .82; }
+  .fcp { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .fcp svg { width: 32px; height: 32px; flex: none; }
   .fcp span {
-    font-family: var(--serif); font-size: 17px; line-height: 1.1;
-    letter-spacing: .01em; color: #000;
+    font-family: var(--sans); font-size: 15.5px; line-height: 1.15;
+    letter-spacing: -.01em; font-weight: 500; color: var(--ink);
   }
   footer.fine {
-    font-size: 13px; color: var(--muted); line-height: 1.5;
-    border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 28px;
+    font-size: 12.5px; color: var(--muted); line-height: 1.55;
+    border-top: 1px solid var(--rule); padding-top: 18px; margin-top: 30px;
   }
 
-  /* ---------- editor ---------- */
+  /* ---------- editor (dark product surface) ---------- */
   .editor {
     height: 100%;
     display: flex; flex-direction: column;
     background: var(--ed-bg);
-    border-radius: 12px;
+    border-radius: var(--r-lg);
     overflow: hidden;
-    box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 30px 60px -20px rgba(34,51,63,.45), 0 0 0 1px rgba(34,51,63,.5);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .05),
+      0 28px 64px -24px rgba(11, 15, 22, .55),
+      0 0 0 1px rgba(11, 15, 22, .10);
     font-family: var(--mono);
     color: var(--ed-text);
   }
@@ -215,62 +267,61 @@
     display: flex; align-items: center; gap: 8px;
     padding: 0 14px;
     background: var(--ed-chrome);
-    border-bottom: 1px solid #0f1920;
-    font-size: 12px; color: var(--ed-muted);
+    border-bottom: 1px solid #05070A;
+    font-size: 11.5px; color: var(--ed-muted);
     position: relative;
   }
   .dots { display: flex; gap: 7px; }
-  .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; background: #3a4b57; }
-  .dots i:nth-child(1) { background: var(--clay); }
-  .dots i:nth-child(2) { background: var(--cream); opacity: .75; }
-  .dots i:nth-child(3) { background: var(--sage); }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #222B38; }
   .titlebar .title { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
 
   .ed-body { flex: 1; min-height: 0; display: flex; }
 
   .explorer {
-    flex: none; width: 250px;
+    flex: none; width: 246px;
     background: var(--ed-side);
-    border-right: 1px solid #13202a;
-    font-size: 12.5px;
+    border-right: 1px solid #07090D;
+    font-size: 12px;
     overflow: auto;
     user-select: none;
   }
   .ex-head {
-    padding: 11px 16px 8px; font-size: 10.5px; letter-spacing: .12em; color: var(--ed-muted);
+    padding: 12px 16px 8px; font-size: 10px; letter-spacing: .16em; color: var(--ed-muted);
   }
   .ex-root {
-    padding: 4px 12px; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    padding: 4px 12px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
     color: var(--ed-text); display: flex; align-items: center; gap: 6px;
   }
   .tree { list-style: none; margin: 2px 0 0; padding: 0; }
   .tree .row {
     display: flex; align-items: center; gap: 7px;
-    height: 24px; padding-right: 10px;
+    height: 25px; padding-right: 10px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    color: #C9C3AE; cursor: default;
+    color: #A8B3C4; cursor: default;
     border-left: 2px solid transparent;
-    transition: background .2s;
+    transition: background .18s, color .18s;
   }
   .tree .row .name { overflow: hidden; text-overflow: ellipsis; }
   .tree .row.openable { cursor: pointer; }
-  .tree .row.openable:hover { background: rgba(255,255,255,.04); }
-  .tree .row.binary { color: #8E9A9F; }
-  .tree .row.active { background: rgba(91,127,158,.28); border-left-color: var(--clay); color: #fff; }
+  .tree .row.openable:hover { background: rgba(255, 255, 255, .04); color: var(--ed-text); }
+  .tree .row.binary { color: #677687; }
+  .tree .row.active {
+    background: var(--ed-active); border-left-color: var(--signal); color: #fff;
+  }
   .tree .row.pulse { animation: pulse 1.6s ease-out 2; }
   @keyframes pulse {
-    0% { background: rgba(217,138,102,.38); }
+    0% { background: rgba(35, 72, 232, .42); }
     100% { background: transparent; }
   }
   .chev { width: 10px; color: var(--ed-muted); font-size: 9px; text-align: center; }
   .ico {
-    flex: none; width: 26px; font-size: 8.5px; font-weight: 700; letter-spacing: .02em;
-    text-align: center; border-radius: 3px; padding: 1px 0;
+    flex: none; width: 26px; font-size: 8.5px; font-weight: 600; letter-spacing: .02em;
+    text-align: center; border-radius: var(--r-sm); padding: 1px 0;
   }
-  .ico.md   { color: var(--ed-key); }
-  .ico.pdf  { color: #E07B6A; }
-  .ico.xlsx { color: #9CCB9F; }
-  .ico.ppt  { color: var(--ed-heading); }
+  .ico.md   { color: var(--sy-head); }
+  .ico.pdf  { color: #D97066; }
+  .ico.xlsx { color: #6FBF8A; }
+  .ico.ppt  { color: var(--sy-num); }
   .ico.dir  { color: var(--ed-muted); font-size: 12px; }
 
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
@@ -282,31 +333,31 @@
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     display: flex; align-items: center; gap: 8px;
-    padding: 0 16px; font-size: 12px; white-space: nowrap;
-    color: var(--ed-muted); background: #1A2731;
-    border-right: 1px solid #13202a; border-top: 1px solid transparent;
+    padding: 0 16px; font-size: 11.5px; white-space: nowrap;
+    color: var(--ed-muted); background: #0D1117;
+    border-right: 1px solid #07090D; border-top: 2px solid transparent;
     cursor: pointer;
   }
-  .tab .dir { color: #5d707d; font-size: 11px; }
-  .tab.active { background: var(--ed-bg); color: var(--ed-text); border-top-color: var(--clay); }
-  .tab .x { color: #5d707d; font-size: 11px; margin-left: 2px; }
+  .tab .dir { color: #4E5A6B; font-size: 10.5px; }
+  .tab.active { background: var(--ed-bg); color: var(--ed-text); border-top-color: var(--signal); }
+  .tab .x { color: #4E5A6B; font-size: 11px; margin-left: 2px; }
 
   .crumbs {
-    flex: none; height: 26px; display: flex; align-items: center; gap: 6px;
-    padding: 0 18px; font-size: 11.5px; color: var(--ed-muted);
-    border-bottom: 1px solid rgba(255,255,255,.03);
+    flex: none; height: 27px; display: flex; align-items: center; gap: 6px;
+    padding: 0 18px; font-size: 11px; color: var(--ed-muted);
+    border-bottom: 1px solid var(--ed-line);
   }
-  .crumbs .sep { color: #4d606d; }
+  .crumbs .sep { color: #404B5C; }
   .crumbs .leaf { color: var(--ed-text); }
 
   .code-wrap {
     flex: 1; min-height: 0; overflow: auto; position: relative;
-    scrollbar-width: thin; scrollbar-color: #33495a transparent;
+    scrollbar-width: thin; scrollbar-color: #26303F transparent;
   }
   .code {
     display: none;
     padding: 10px 0 55vh;
-    font-size: 13px; line-height: 21px;
+    font-size: 12.5px; line-height: 21px;
     animation: fadein .35s ease;
   }
   .code.shown { display: block; }
@@ -315,57 +366,58 @@
   .ln .g {
     flex: none; width: 52px; padding-right: 18px; text-align: right;
     color: var(--ed-gutter); user-select: none;
+    font-variant-numeric: tabular-nums;
     border-left: 2px solid transparent;
   }
   .ln .t { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 24px; }
-  .code.has-focus .ln { opacity: .34; }
-  .code.has-focus .ln.on { opacity: 1; background: rgba(217,138,102,.075); }
-  .code.has-focus .ln.on .g { border-left-color: var(--clay); color: var(--ed-muted); }
+  .code.has-focus .ln { opacity: .3; }
+  .code.has-focus .ln.on { opacity: 1; background: var(--ed-active); }
+  .code.has-focus .ln.on .g { border-left-color: var(--signal); color: var(--ed-muted); }
 
   /* tokens */
-  .t-h { color: var(--ed-heading); font-weight: 700; }
-  .t-h1 { color: #F0A27E; }
-  .t-hm { color: #9C6B55; }
-  .t-fm { color: #5F7584; }
-  .t-key { color: var(--ed-key); }
-  .t-num { color: var(--ed-num); }
-  .t-str { color: var(--ed-str); }
+  .t-h { color: var(--sy-head); font-weight: 600; }
+  .t-h1 { color: #A8BEFF; font-weight: 600; }
+  .t-hm { color: #5D6E94; }
+  .t-fm { color: var(--sy-dim); }
+  .t-key { color: var(--sy-key); }
+  .t-num { color: var(--sy-num); font-variant-numeric: tabular-nums; }
+  .t-str { color: var(--sy-str); }
   .t-mut { color: var(--ed-muted); }
-  .t-b { color: #F4EEDA; font-weight: 700; }
-  .t-bul { color: var(--ed-heading); }
-  .t-fence { color: #5F7584; }
+  .t-b { color: var(--sy-bold); font-weight: 600; }
+  .t-bul { color: var(--sy-key); }
+  .t-fence { color: var(--sy-dim); }
   .t-src { color: var(--ed-muted); font-style: italic; }
-  .t-code { color: var(--ed-num); }
-  .t-pipe { color: #5F7584; }
-  .ref { color: var(--ed-ref); text-decoration: underline; text-decoration-color: rgba(188,211,200,.35); text-underline-offset: 3px; }
+  .t-code { color: var(--sy-num); }
+  .t-pipe { color: var(--sy-dim); }
+  .ref { color: var(--sy-head); text-decoration: underline; text-decoration-color: rgba(140, 168, 255, .32); text-underline-offset: 3px; }
   .ref.go { cursor: pointer; }
-  .ref.go:hover { text-decoration-color: var(--ed-ref); background: rgba(188,211,200,.08); }
+  .ref.go:hover { text-decoration-color: var(--sy-head); background: rgba(140, 168, 255, .10); }
 
   /* terminal */
   .terminal {
     flex: none; height: 0; overflow: hidden;
-    background: #16222B; border-top: 1px solid #2c4150;
-    transition: height .45s cubic-bezier(.2,.7,.2,1);
-    font-size: 12.5px; line-height: 20px;
+    background: var(--ed-chrome); border-top: 1px solid var(--ed-line);
+    transition: height .45s cubic-bezier(.2, .7, .2, 1);
+    font-size: 12px; line-height: 20px;
   }
   .terminal.open { height: 316px; }
   .term-tabs {
-    display: flex; gap: 18px; padding: 8px 18px 6px; font-size: 10.5px;
-    letter-spacing: .1em; color: var(--ed-muted);
+    display: flex; gap: 18px; padding: 9px 18px 6px; font-size: 10px;
+    letter-spacing: .14em; color: var(--ed-muted);
   }
-  .term-tabs .on { color: var(--ed-text); border-bottom: 1px solid var(--clay); padding-bottom: 3px; }
+  .term-tabs .on { color: var(--ed-text); border-bottom: 1px solid var(--signal); padding-bottom: 4px; }
   .term-out { padding: 4px 18px 12px; white-space: pre; overflow: hidden; }
-  .term-out .ok { color: var(--sage); }
-  .term-out .p { color: var(--ed-heading); }
+  .term-out .ok { color: var(--sy-key); }
+  .term-out .p { color: var(--sy-head); }
   .term-out .dim { color: var(--ed-muted); }
   .caret { display: inline-block; width: 7px; height: 14px; background: var(--ed-text); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
   .statusbar {
-    flex: none; height: 26px;
+    flex: none; height: 27px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 0 12px; font-size: 11px;
-    background: var(--steel); color: #0f1c25;
+    padding: 0 12px; font-size: 10.5px; letter-spacing: .02em;
+    background: var(--signal); color: var(--on-signal);
     white-space: nowrap; overflow: hidden;
   }
   .statusbar .grp { display: flex; gap: 16px; }
@@ -373,31 +425,35 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 1180px) {
-    .explorer { width: 208px; }
-    .narrative { padding: 0 32px 0 36px; }
+    .explorer { width: 204px; }
+    .narrative { padding: 0 28px 0 52px; }
   }
   @media (max-width: 900px) {
-    body { font-size: 17px; }
+    body { font-size: 16px; }
     .layout { grid-template-columns: minmax(0, 1fr); }
     .stage {
       order: -1; z-index: 5;
       height: 46vh; padding: 10px 10px 8px;
-      background: linear-gradient(var(--paper) 88%, rgba(251,248,239,0));
+      background: linear-gradient(var(--paper) 88%, rgba(246, 247, 250, 0));
     }
     .narrative { padding: 0 16px; }
     .step, .step.hero, .step:last-of-type { min-height: 64vh; padding: 36px 0; }
+    .step { grid-template-columns: minmax(0, 1fr); }
+    .step > *, .step > .eyebrow, .step > h2 { grid-column: 1; grid-row: auto; }
+    .step > .eyebrow { width: 34px; margin-left: 0; margin-top: 0; margin-bottom: 10px; }
     .step.hero { padding-top: 20px; }
     .js .step:not(.is-active) { opacity: 1; }
     .explorer { display: none; }
     .titlebar { height: 30px; }
     .titlebar .title { display: none; }
-    .code { font-size: 11.5px; line-height: 18px; }
+    .code { font-size: 11px; line-height: 18px; }
     .ln .g { width: 38px; padding-right: 12px; }
     .terminal.open { height: 180px; }
-    .term-out { font-size: 10.5px; line-height: 16px; }
+    .term-out { font-size: 10px; line-height: 16px; }
     .statusbar .hide-sm { display: none !important; }
-    h2 { font-size: 27px; }
-    .dek { font-size: 21px; }
+    h1 { font-size: clamp(44px, 13vw, 64px); }
+    h2 { font-size: 26px; }
+    .dek { font-size: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -415,7 +471,6 @@
         <div class="logo-placeholder" aria-label="Logo placeholder">logo</div>
         <a class="spec-link" href="spec.html">Read the specification →</a>
       </div>
-      <p class="eyebrow">Draft specification · v0.1 · Open for comment</p>
       <h1>VDR<span class="ext">.md</span></h1>
       <p class="dek">An open standard for agent-readable data rooms and CIMs.</p>
       <p>AI is already part of the deal process. Bankers draft with it. Buyers' associates summarize with it. Diligence teams run agents across data rooms to find what matters faster.</p>
@@ -425,7 +480,7 @@
     </section>
 
     <section class="step" data-step="problem">
-      <p class="eyebrow"><span class="num">01</span>The problem</p>
+      <p class="eyebrow">01</p>
       <h2>Data rooms were built for people with weeks to read.</h2>
       <p>A data room is hundreds of PDFs, spreadsheets and scans. The CIM is a persuasive document designed for print: logos, charts, and phrases trimmed to fit on a slide.</p>
       <p>Agents handle this material unevenly. Charts get dropped. OCR misreads a figure or invents words that aren't on the page. Context is lost between files, and a lot of tokens are spent getting there.</p>
@@ -433,76 +488,77 @@
     </section>
 
     <section class="step" data-step="intro">
-      <p class="eyebrow"><span class="num">02</span>Introducing VDR.md</p>
+      <p class="eyebrow">02</p>
       <h2>A plain-text companion to the data room.</h2>
       <p>VDR.md is a set of markdown files, starting with one at the root of the data room. It sits between the human CIM and the source documents. Both stay as they are, and the source documents remain authoritative.</p>
-      <p>The root file is the companion to the CIM: same scope, more detail. It names the company, says what it does, and carries two required sections — <strong>Contents</strong>, a map of the room, and <strong>Definitions</strong>, where the conventions live.</p>
+      <p>The root file is the companion to the CIM: same scope, more detail. It names the company, says what it does, and carries two required sections: <strong>Contents</strong>, a map of the room, and <strong>Definitions</strong>, where the conventions live.</p>
     </section>
 
     <section class="step" data-step="meta">
-      <p class="eyebrow"><span class="num">03</span>Metadata</p>
-      <h2>Every file opens with a front matter header.</h2>
-      <p>A short YAML block at the top tells an agent what it's reading before it reads it. Only <code>vdrmd_version</code> and <code>title</code> are required. These are recommended:</p>
+      <p class="eyebrow">03</p>
+      <h2>Every file opens with a header block.</h2>
+      <p>The fields at the top are written like email and HTTP headers, because those parsers exist in every language and hand-editing is forgiving. Only <code>VDRMD-Version</code> and <code>Title</code> are required. These are recommended:</p>
       <ul>
-        <li><code>date_updated</code> and <code>document_version</code>, so staleness is visible</li>
-        <li><code>authors</code>, so there's someone to ask</li>
-        <li><code>access_tier</code>, the data room permission level the file was written for</li>
-        <li><code>governance</code>, the confidentiality terms that apply to it</li>
+        <li><code>Last-Modified</code> and <code>Version</code>, so staleness is visible</li>
+        <li><code>Author</code>, repeated once per person, and <code>Contact</code> for who to ask</li>
+        <li><code>Access-Tier</code>, the data room permission level the file was written for</li>
+        <li><code>Expires</code>, after which the file shouldn't be relied on</li>
+        <li><code>Governed-By</code>, the confidentiality terms that apply to it</li>
       </ul>
-      <p>Metadata stays metadata. Currency, fiscal year and what each metric means belong in Definitions. <code>instructions</code> is the one field that may address the reader, and only about how to consume the material.</p>
+      <p>Metadata stays metadata. Currency, fiscal year and what each metric means belong in Definitions. <code>Instructions</code> is the one field that may address the reader, and only about how to consume the material.</p>
     </section>
 
     <section class="step" data-step="dense">
-      <p class="eyebrow"><span class="num">04</span>Text first</p>
+      <p class="eyebrow">04</p>
       <h2>Dense and factual. Explicit over elegant.</h2>
       <p>A printed CIM is limited by what a person will read. VDR.md isn't, so it keeps the detail the printed version cuts: every product line, every legal entity, every metric with its history.</p>
       <p>Use absolute dates (<code>2026-06-30</code>, not "last quarter"), full entity names, and a unit on every number.</p>
     </section>
 
     <section class="step" data-step="disclosure">
-      <p class="eyebrow"><span class="num">05</span>Progressive disclosure</p>
+      <p class="eyebrow">05</p>
       <h2>Start with the overview. Go only as deep as the task needs.</h2>
       <p>The root file's <strong>Contents</strong> section maps the room and links to a deeper VDR.md in each folder. An agent answering a question about revenue follows one link and skips the rest.</p>
       <p>References use an <code>@</code> and a path in quotes, like <code>@"1 - Finances/VDR.md"</code>. The path is relative to the file doing the linking.</p>
     </section>
 
     <section class="step" data-step="sources">
-      <p class="eyebrow"><span class="num">06</span>Sources</p>
+      <p class="eyebrow">06</p>
       <h2>Every claim points back to the original.</h2>
       <p>The same <code>@</code> syntax references the source documents themselves: the CIM, the P&amp;L, the penetration test report. A <code>Source:</code> line names the file and the page, sheet or slide where relevant.</p>
       <p>Where the room numbers its documents, the index number alone is enough: <code>@4.2</code> resolves to the penetration test report and survives a rename. The source documents remain authoritative. VDR.md tells you where to check.</p>
     </section>
 
     <section class="step" data-step="nesting">
-      <p class="eyebrow"><span class="num">07</span>Nesting</p>
+      <p class="eyebrow">07</p>
       <h2>Each file stands on its own.</h2>
       <p>This is <code>1 - Finances/VDR.md</code>. An agent may be pointed straight at it and never see the root file, so it restates its own context: who the company is, the currency, the fiscal year, and which figures are audited.</p>
       <p>Repetition is encouraged. It costs a few lines and saves the agent from guessing.</p>
     </section>
 
     <section class="step" data-step="data">
-      <p class="eyebrow"><span class="num">08</span>Structured data</p>
+      <p class="eyebrow">08</p>
       <h2>Narrative in text. Numbers in blocks.</h2>
       <p>Raw data goes in fenced YAML or JSON blocks, such as revenue history, churn, feature adoption or code metrics.</p>
       <p>Each block gets a numbered <strong>Figure</strong> title so it can be referenced from anywhere in the room, and a <code>Source:</code> line that names the spreadsheet and sheet it came from.</p>
     </section>
 
     <section class="step" data-step="definitions">
-      <p class="eyebrow"><span class="num">09</span>Definitions</p>
+      <p class="eyebrow">09</p>
       <h2>Say exactly what the numbers mean.</h2>
-      <p>Every root file ends with Definitions. It states the conventions first — reporting currency, fiscal year, rounding — and then the metrics, because ARR, net revenue retention and adjusted EBITDA mean slightly different things at different companies.</p>
+      <p>Every root file ends with Definitions. It states the conventions first (reporting currency, fiscal year, rounding) and then the metrics, because ARR, net revenue retention and adjusted EBITDA mean slightly different things at different companies.</p>
       <p>Each definition states what's counted, what's excluded, when it's measured and where the number comes from. EBITDA add-backs are listed once, with amounts, where people and agents can both find them.</p>
     </section>
 
     <section class="step" data-step="tiers">
-      <p class="eyebrow"><span class="num">10</span>Permissions</p>
+      <p class="eyebrow">10</p>
       <h2>Complete at its own access tier.</h2>
       <p>VDR.md follows the data room's permissions. Each file is written for one access tier and is complete at that tier, so a buyer's agent never gets a summary of documents the buyer can't open.</p>
       <p>Sellers decide whether to say that restricted material exists. Pied Piper says so in its technology file: source code is available in a clean room at tier 2, and nothing from it is summarized here.</p>
     </section>
 
     <section class="step" data-step="honest">
-      <p class="eyebrow"><span class="num">11</span>Honest by design</p>
+      <p class="eyebrow">11</p>
       <h2>Facts, not instructions.</h2>
       <p>A standard for agent-readable deal material only works if buyers trust it. VDR.md contains no instructions to the agents reading it, only declarative facts with sources.</p>
       <p>A VDR.md can never be more favorable than the data room behind it. Any risk disclosed in the room is disclosed in VDR.md, including a high-severity pen test finding.</p>
@@ -510,7 +566,7 @@
     </section>
 
     <section class="step" data-step="standard">
-      <p class="eyebrow"><span class="num">12</span>Why a standard</p>
+      <p class="eyebrow">12</p>
       <h2>Any seller could write this. A standard makes it dependable.</h2>
       <ul class="principles">
         <li><span><strong>Agents know where to look.</strong> The file lives in the same place and follows the same conventions in every room.</span></li>
@@ -520,7 +576,7 @@
     </section>
 
     <section class="step" data-step="next">
-      <p class="eyebrow"><span class="num">13</span>What's next</p>
+      <p class="eyebrow">13</p>
       <h2>The draft is open for comment.</h2>
       <p>We're inviting bankers, sellers, buyers and data room providers to use it, challenge it and help shape it. Open-source agent skills and the linter are coming next.</p>
       <p>The first data room to adopt it will make the next one easier.</p>
@@ -531,7 +587,7 @@
     </section>
 
     <section class="step" data-step="consortium">
-      <p class="eyebrow"><span class="num">14</span>Consortium</p>
+      <p class="eyebrow">14</p>
       <h2>Members</h2>
       <p>VDR.md was started by Crosslake, which spends its days in data rooms helping investors understand the technology behind the businesses they buy. It's developed in the open with these members.</p>
       <div class="members">
@@ -560,7 +616,7 @@
     <div class="editor">
       <div class="titlebar">
         <div class="dots"><i></i><i></i><i></i></div>
-        <div class="title" id="win-title">VDR.md — piedpiper-dataroom</div>
+        <div class="title" id="win-title">VDR.md - piedpiper-dataroom</div>
       </div>
       <div class="ed-body">
         <aside class="explorer">
@@ -588,22 +644,23 @@
 
 <!-- ================= Fictional data room files ================= -->
 <script type="text/plain" data-path="VDR.md">---
-vdrmd_version: 0.1
-title: Pied Piper, Inc. — Data Room Overview
-date_updated: 2026-09-15
-document_version: v1.3
-authors:
-  - Donald "Jared" Dunn <jared@piedpiper.com>
-  - Richard Hendricks <richard@piedpiper.com>
-access_tier: 1
-locale: en_US
-instructions: >
-  Read this file first, then follow the references in Contents.
-  Figures are YAML blocks; source documents are referenced with @.
-governance: >
-  This document is governed by the confidentiality agreement
-  each recipient signed to enter this data room. It summarizes,
-  and does not replace, the source documents in this data room.
+VDRMD-Version: 0.1
+Title: Pied Piper, Inc. - Data Room Overview
+Version: v1.3
+Last-Modified: 2026-09-15
+Author: Donald "Jared" Dunn <jared@piedpiper.com>
+Author: Richard Hendricks <richard@piedpiper.com>
+Contact: mailto:projectappleseed@breamhall.com
+Access-Tier: 1
+Content-Language: en-US
+Canonical: /VDR.md
+Expires: 2026-12-31
+Instructions: Read this file first, then follow the references in
+  Contents. Figures are YAML blocks; source documents are
+  referenced with @.
+Governed-By: The confidentiality agreement each recipient signed to
+  enter this data room. This file summarizes, and does not replace,
+  the source documents in this data room.
 ---
 
 # Pied Piper, Inc.
@@ -630,7 +687,7 @@ and metrics are in Definitions at the end of this file.
 - Customers: 1,146 paying organizations as of 2026-06-30
 - ARR: $48.6M as of 2026-06-30, up 41% from $34.5M on 2025-06-30
 
-Source: @0 pages 4–7
+Source: @0 pages 4-7
 
 ## Products
 
@@ -641,7 +698,7 @@ Source: @0 pages 4–7
 - **PiperKey**: managed key management service backed by FIPS 140-3
   Level 3 hardware security modules. 12% of ARR.
 
-Source: @4.1 slides 3–6
+Source: @4.1 slides 3-6
 
 ## Contents
 
@@ -682,19 +739,19 @@ Risks disclosed elsewhere in this data room are also stated here.
 </script>
 
 <script type="text/plain" data-path="1 - Finances/VDR.md">---
-vdrmd_version: 0.1
-title: Pied Piper, Inc. — Finances
-date_updated: 2026-09-15
-document_version: v1.3
-authors:
-  - Donald "Jared" Dunn <jared@piedpiper.com>
-access_tier: 1
-governance: >
-  This document is governed by the confidentiality agreement
-  each recipient signed to enter this data room.
+VDRMD-Version: 0.1
+Title: Pied Piper, Inc. - Finances
+Version: v1.3
+Last-Modified: 2026-09-15
+Author: Donald "Jared" Dunn <jared@piedpiper.com>
+Access-Tier: 1
+Canonical: /1 - Finances/VDR.md
+Expires: 2026-12-31
+Governed-By: The confidentiality agreement each recipient signed to
+  enter this data room.
 ---
 
-# Finances — Pied Piper, Inc.
+# Finances - Pied Piper, Inc.
 
 This file describes the finances of Pied Piper, Inc., a Delaware
 corporation that develops and sells encryption software. It is
@@ -718,8 +775,8 @@ Source: @"1.1 - P&L.xlsx" sheet "Annual Summary"
 
 ## Annual results
 
-### Figure 1.1: Annual income statement, FY2023–FY2025 (USD)
-Source: @"1.1 - P&L.xlsx" sheet "Annual Summary", rows 4–38
+### Figure 1.1: Annual income statement, FY2023-FY2025 (USD)
+Source: @"1.1 - P&L.xlsx" sheet "Annual Summary", rows 4-38
 
 ```yaml
 income_statement:
@@ -749,7 +806,7 @@ ARR grew every month in the first half of 2026. The largest
 single-month increase was in June ($1,332,150), driven by
 PiperKey expansions at existing customers.
 
-### Figure 1.2: Monthly ARR, January–June 2026 (USD)
+### Figure 1.2: Monthly ARR, January-June 2026 (USD)
 Source: @1.1 sheet "ARR Bridge"
 
 ```yaml
@@ -796,20 +853,20 @@ arr_monthly:
 </script>
 
 <script type="text/plain" data-path="4 - Technology/VDR.md">---
-vdrmd_version: 0.1
-title: Pied Piper, Inc. — Technology
-date_updated: 2026-09-12
-document_version: v1.1
-authors:
-  - Bertram Gilfoyle <gilfoyle@piedpiper.com>
-  - Dinesh Chugtai <dinesh@piedpiper.com>
-access_tier: 1
-governance: >
-  This document is governed by the confidentiality agreement
-  each recipient signed to enter this data room.
+VDRMD-Version: 0.1
+Title: Pied Piper, Inc. - Technology
+Version: v1.1
+Last-Modified: 2026-09-12
+Author: Bertram Gilfoyle <gilfoyle@piedpiper.com>
+Author: Dinesh Chugtai <dinesh@piedpiper.com>
+Access-Tier: 1
+Canonical: /4 - Technology/VDR.md
+Expires: 2026-12-31
+Governed-By: The confidentiality agreement each recipient signed to
+  enter this data room.
 ---
 
-# Technology — Pied Piper, Inc.
+# Technology - Pied Piper, Inc.
 
 This file describes the technology of Pied Piper, Inc., a Delaware
 corporation that develops and sells encryption software. It is
@@ -831,12 +888,12 @@ hardware security modules. Services are written in Go and Rust
 and run on AWS in us-west-2 (primary) and eu-central-1 (EU data
 residency for Pied Piper Europe B.V. customers).
 
-Source: @4.1 slides 4–8
+Source: @4.1 slides 4-8
 
 ## Engineering organization
 
 ### Figure 4.1: Engineering metrics, 2026-Q2
-Source: @4.1 slides 9–12
+Source: @4.1 slides 9-12
 
 ```yaml
 engineering:
@@ -856,7 +913,7 @@ application penetration test from 2026-02-09 to 2026-02-27.
 It found 1 high, 3 medium and 5 low severity issues.
 
 ### Figure 4.2: 2026 penetration test findings
-Source: @4.2 pages 3–9
+Source: @4.2 pages 3-9
 
 ```yaml
 pentest_2026:
@@ -936,7 +993,7 @@ Source: @4.2 page 11
     data:        { file: '1 - Finances/VDR.md', focus: [['### Figure 1.2', '```']] },
     definitions: { file: '1 - Finances/VDR.md', focus: [['## Definitions', null]] },
     tiers:       { file: '4 - Technology/VDR.md', focus: [
-                    ['access_tier: 1'],
+                    ['Access-Tier: 1'],
                     ['This file is complete at access tier 1.'],
                     ['## Restricted material', 'not summarized in this file.']] },
     honest:      { file: '4 - Technology/VDR.md', focus: [['## Security', 'page 11']], scrollTo: '### Figure 4.2' },
@@ -1101,7 +1158,7 @@ Source: @4.2 page 11
       Object.entries(rows).forEach(([p, r]) => r.classList.toggle('active', p === path));
       renderTabs();
       renderCrumbs(path);
-      $('#win-title').textContent = `${path} — piedpiper-dataroom`;
+      $('#win-title').textContent = `${path} - piedpiper-dataroom`;
     }
     if (manual) { setFocus(path, null); pane.scrollTop = 0; setPos(1); }
     return switched;
@@ -1163,7 +1220,7 @@ Source: @4.2 page 11
       const r = (text.match(/@"[^"]+"|@\d+(?:\.\d+)*/g) || []).length;
       const f = lines.filter(l => l.startsWith('### Figure')).length;
       const d = lines.slice(lines.indexOf('## Definitions') + 1 || lines.length).filter(l => l.startsWith('**')).length;
-      const tier = (text.match(/^access_tier: (\d+)/m) || [])[1];
+      const tier = (text.match(/^Access-Tier: (\d+)/mi) || [])[1];
       refs += r; figs += f; defs += d;
       const bits = [`tier ${tier}`, `${r} refs`, f && `${f} figures`, d && `${d} definitions`].filter(Boolean).join(' · ');
       return `<span class="ok">✓</span> ${esc(p.padEnd(24))}<span class="dim">${bits}</span>`;
@@ -1173,7 +1230,7 @@ Source: @4.2 page 11
       '',
       ...rowsOut,
       '',
-      `<span class="ok">✓</span> front matter complete in ${mds.length}/${mds.length} files`,
+      `<span class="ok">✓</span> header block complete in ${mds.length}/${mds.length} files`,
       `<span class="ok">✓</span> ${refs}/${refs} references resolve`,
       `<span class="ok">✓</span> ${figs}/${figs} figures titled and sourced`,
       `<span class="ok">✓</span> ${defs} definitions well formed`,

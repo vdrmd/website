@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDR.md - Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --paper:#F2F1EB; --panel:#FAFAF6; --ink:#0E1411; --ink-2:#3B4640; --muted:#77837B; --rule:#DDDDD3;
+    --accent:#0F6B45; --on-accent:#F7F8F4;
+    --ed-bg:#0C1310; --ed-chrome:#070C0A; --ed-side:#0A100D; --ed-edge:#050908; --ed-line:#182320;
+    --ed-text:#DCE4DE; --ed-muted:#6F8076; --ed-dim:#AFBDB4; --ed-gutter:#3D4C45; --ed-dot:#20302A;
+    --ed-active:rgba(88,200,140,.12); --ed-shadow:0 30px 70px -26px rgba(14,20,17,.55);
+    --sy-h1:#7FD8A4; --sy-head:#63C48C; --sy-key:#C9B96B; --sy-num:#E0A96B; --sy-str:#BCC7C0;
+    --sy-dim:#4F615A; --sy-pdf:#C97F6B;
+    --status-bg:#0F6B45; --status-fg:#F2F6F3;
+    --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+    --num-gutter:46px; --r:9px; --r-lg:16px;
+  }
+  /* structure: editorial, big type, lots of air, quiet numerals */
+  h1 { font-size: clamp(64px,7vw,104px); }
+  h2 { font-size: 38px; line-height: 1.12; letter-spacing: -.036em; max-width: 19ch; }
+  .dek { font-size: 26px; max-width: 26ch; }
+  .step { min-height: 84vh; padding: 60px 0; }
+  .eyebrow { font-size: 11.5px; color: var(--muted); font-weight: 400; padding-top: 1.1em; }
+  .step p { font-size: 17.5px; line-height: 1.68; max-width: 58ch; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.62;
+    font-feature-settings: "ss01","cv01"; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  .variant-flag {
+    position: fixed; z-index: 50; left: 0; top: 0;
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 7px 14px; background: var(--ink); color: var(--paper);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
+    border-bottom-right-radius: var(--r);
+  }
+  .variant-flag b { font-weight: 600; }
+  .variant-flag span { opacity: .62; }
+
+  .layout {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.62fr);
+    max-width: 1720px; margin: 0 auto;
+  }
+  .narrative { padding: 0 40px 0 72px; }
+  .stage { position: sticky; top: 0; align-self: start; height: 100vh; padding: 22px 22px 22px 6px; }
+
+  .step {
+    min-height: 74vh; display: grid;
+    grid-template-columns: 0 minmax(0,1fr); align-content: center; padding: 44px 0;
+  }
+  .step > * { grid-column: 2; }
+  .step > .eyebrow { grid-column: 1; grid-row: 1; width: var(--num-gutter); margin-left: calc(var(--num-gutter) * -1); }
+  .step > h2 { grid-column: 2; grid-row: 1; }
+  .step.hero { grid-template-columns: minmax(0,1fr); min-height: 100vh; }
+  .step.hero > * { grid-column: 1; }
+
+  .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 44px; }
+  .logo-placeholder {
+    width: 52px; height: 52px; border: 1px dashed var(--rule); border-radius: var(--r);
+    display: grid; place-items: center; font-family: var(--mono);
+    font-size: 9.5px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase;
+  }
+  .spec-link {
+    font-family: var(--mono); font-size: 12.5px; text-decoration: none;
+    color: var(--ink); padding-bottom: 3px; border-bottom: 1px solid var(--accent);
+  }
+
+  h1 { font-size: clamp(56px,6vw,88px); line-height: .92; letter-spacing: -.035em; font-weight: 600; margin: 0 0 22px; }
+  h1 .ext { color: var(--accent); }
+  .dek { font-size: 23px; line-height: 1.32; letter-spacing: -.012em; margin: 0 0 26px; max-width: 30ch; color: var(--ink); }
+  h2 { font-size: 31px; line-height: 1.18; letter-spacing: -.024em; font-weight: 600; margin: 0 0 18px; max-width: 22ch; }
+  .step p { margin: 0 0 15px; color: var(--ink-2); max-width: 62ch; }
+  .aside {
+    font-size: 14.5px; color: var(--muted); line-height: 1.55;
+    border-left: 2px solid var(--accent); padding-left: 15px; margin-top: 10px; max-width: 52ch;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 13px; font-weight: 500;
+    font-variant-numeric: tabular-nums; color: var(--accent); margin: 0; padding-top: .72em;
+  }
+
+  .cta { display: flex; gap: 10px; margin-top: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; font-family: var(--mono); font-size: 12.5px;
+    text-decoration: none; padding: 12px 18px; border-radius: var(--r);
+    border: 1px solid var(--rule); color: var(--ink); background: var(--panel);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .editor {
+    height: 100%; display: flex; flex-direction: column; background: var(--ed-bg);
+    border-radius: var(--r-lg); overflow: hidden; font-family: var(--mono); color: var(--ed-text);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), var(--ed-shadow);
+  }
+  .titlebar {
+    flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+    background: var(--ed-chrome); border-bottom: 1px solid var(--ed-edge);
+    font-size: 11.5px; color: var(--ed-muted); position: relative;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: var(--ed-dot); }
+  .titlebar .title { position: absolute; left: 0; right: 0; text-align: center; }
+  .ed-body { flex: 1; min-height: 0; display: flex; }
+  .explorer { flex: none; width: 240px; background: var(--ed-side); border-right: 1px solid var(--ed-edge); font-size: 12px; }
+  .ex-head { padding: 12px 16px 8px; font-size: 10px; letter-spacing: .16em; color: var(--ed-muted); }
+  .ex-root { padding: 4px 12px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; color: var(--ed-text); display: flex; gap: 6px; }
+  .tree { margin-top: 2px; }
+  .row { display: flex; align-items: center; gap: 7px; height: 25px; padding-right: 10px; color: var(--ed-dim); border-left: 2px solid transparent; }
+  .row.sub { padding-left: 18px; }
+  .row.binary { color: var(--ed-muted); }
+  .row.active { background: var(--ed-active); border-left-color: var(--accent); color: #fff; }
+  .chev { width: 10px; color: var(--ed-muted); font-size: 9px; text-align: center; }
+  .ico { flex: none; width: 26px; font-size: 8.5px; font-weight: 600; text-align: center; }
+  .ico.md { color: var(--sy-head); } .ico.pdf { color: var(--sy-pdf); }
+  .ico.xlsx { color: var(--sy-key); } .ico.ppt { color: var(--sy-num); }
+  .ico.dir { color: var(--ed-muted); font-size: 11px; }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tabs { flex: none; display: flex; height: 36px; background: var(--ed-chrome); }
+  .tab {
+    display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 11.5px;
+    color: var(--ed-muted); background: var(--ed-side); border-right: 1px solid var(--ed-edge);
+    border-top: 2px solid transparent;
+  }
+  .tab .dir { color: var(--ed-muted); font-size: 10.5px; opacity: .7; }
+  .tab .x { font-size: 11px; opacity: .6; }
+  .tab.active { background: var(--ed-bg); color: var(--ed-text); border-top-color: var(--accent); }
+  .crumbs { flex: none; height: 27px; display: flex; align-items: center; gap: 6px; padding: 0 18px; font-size: 11px; color: var(--ed-muted); border-bottom: 1px solid var(--ed-line); }
+  .crumbs .leaf { color: var(--ed-text); }
+  .code-wrap { flex: 1; min-height: 0; overflow: hidden; }
+  .code { padding: 10px 0; font-size: 12.5px; line-height: 21px; }
+  .ln { display: flex; }
+  .ln .g { flex: none; width: 52px; padding-right: 18px; text-align: right; color: var(--ed-gutter); font-variant-numeric: tabular-nums; border-left: 2px solid transparent; }
+  .ln .t { flex: 1; min-width: 0; white-space: pre-wrap; padding-right: 24px; }
+  .code.has-focus .ln { opacity: .32; }
+  .code.has-focus .ln.on { opacity: 1; background: var(--ed-active); }
+  .code.has-focus .ln.on .g { border-left-color: var(--accent); color: var(--ed-muted); }
+  .t-h1 { color: var(--sy-h1); font-weight: 600; }
+  .t-h { color: var(--sy-head); font-weight: 600; }
+  .t-fm { color: var(--sy-dim); } .t-key { color: var(--sy-key); }
+  .t-num { color: var(--sy-num); font-variant-numeric: tabular-nums; }
+  .t-str { color: var(--sy-str); } .t-mut { color: var(--ed-muted); }
+  .t-bul { color: var(--sy-key); } .t-src { color: var(--ed-muted); font-style: italic; }
+  .statusbar {
+    flex: none; height: 27px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; font-size: 10.5px; background: var(--status-bg); color: var(--status-fg);
+  }
+  .statusbar .grp { display: flex; gap: 16px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    .stage { position: static; height: 52vh; padding: 10px; }
+    .narrative { padding: 0 16px; }
+    .step { grid-template-columns: minmax(0,1fr); min-height: auto; padding: 32px 0; }
+    .step > *, .step > .eyebrow, .step > h2 { grid-column: 1; grid-row: auto; }
+    .step > .eyebrow { width: auto; margin-left: 0; padding-top: 0; margin-bottom: 8px; }
+    .step.hero { min-height: auto; }
+    .explorer { display: none; }
+  }
+
+</style>
+</head>
+<body>
+<div class="variant-flag"><b>Floor</b><span>bone paper / deep forest green / big editorial type</span></div>
+<div class="layout">
+  <main class="narrative">
+
+    <section class="step hero">
+      <div class="hero-top">
+        <div class="logo-placeholder">logo</div>
+        <a class="spec-link" href="#">Read the specification &rarr;</a>
+      </div>
+      <h1>VDR<span class="ext">.md</span></h1>
+      <p class="dek">An open standard for agent-readable data rooms and CIMs.</p>
+      <p>AI is already part of the deal process. Bankers draft with it. Buyers' associates summarize with it. Diligence teams run agents across data rooms to find what matters faster.</p>
+      <p>VDR.md gives those agents something worth reading: plain markdown files, at the root of the data room, that describe the company completely, explicitly and with sources.</p>
+      <p class="aside">On the right is the data room of Pied Piper, Inc., a fictional seller of encryption software. It follows along as you read.</p>
+    </section>
+
+    <section class="step">
+      <p class="eyebrow">01</p>
+      <h2>Data rooms were built for people with weeks to read.</h2>
+      <p>A data room is hundreds of PDFs, spreadsheets and scans. The CIM is a persuasive document designed for print: logos, charts, and phrases trimmed to fit on a slide.</p>
+      <p>Agents handle this material unevenly. Charts get dropped. OCR misreads a figure or invents words that aren't on the page. Context is lost between files, and a lot of tokens are spent getting there.</p>
+      <p>The answer isn't to keep agents out of the room. It's to give them a better input.</p>
+    </section>
+
+    <section class="step">
+      <p class="eyebrow">02</p>
+      <h2>A plain-text companion to the data room.</h2>
+      <p>VDR.md is a set of markdown files, starting with one at the root of the data room. It sits between the human CIM and the source documents.</p>
+      <div class="cta">
+        <a class="btn primary" href="#">Read the spec</a>
+        <a class="btn" href="#">View on GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="stage">
+    <div class="editor">
+      <div class="titlebar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="title">VDR.md - piedpiper-dataroom</div>
+      </div>
+      <div class="ed-body">
+        <aside class="explorer">
+          <div class="ex-head">EXPLORER</div>
+          <div class="ex-root"><span class="chev">&#9662;</span>PIED PIPER DATA ROOM</div>
+          <div class="tree"><div class="row active"><span class="ico md">M&darr;</span><span class="name">VDR.md</span></div>
+<div class="row binary"><span class="ico pdf">PDF</span><span class="name">0 - Confidential Info&hellip;</span></div>
+<div class="row"><span class="chev">&#9662;</span><span class="ico dir">&#9723;</span><span class="name">1 - Finances</span></div>
+<div class="row sub"><span class="ico md">M&darr;</span><span class="name">VDR.md</span></div>
+<div class="row sub binary"><span class="ico xlsx">XLS</span><span class="name">1.1 - P&amp;L.xlsx</span></div>
+<div class="row"><span class="chev">&#9662;</span><span class="ico dir">&#9723;</span><span class="name">4 - Technology</span></div>
+<div class="row sub"><span class="ico md">M&darr;</span><span class="name">VDR.md</span></div>
+<div class="row sub binary"><span class="ico ppt">PPT</span><span class="name">4.1 - Summary.ppt</span></div></div>
+        </aside>
+        <div class="main">
+          <div class="tabs">
+            <div class="tab active"><span class="ico md">M&darr;</span>VDR.md<span class="x">&times;</span></div>
+            <div class="tab"><span class="dir">1 - Finances /</span>VDR.md</div>
+          </div>
+          <div class="crumbs">piedpiper-dataroom <span class="sep">&rsaquo;</span> <span class="leaf">VDR.md</span></div>
+          <div class="code-wrap"><div class="code has-focus"><div class="ln"><span class="g">1</span><span class="t"><span class="t-fm">---</span></span></div>
+<div class="ln"><span class="g">2</span><span class="t"><span class="t-key">vdrmd_version</span>: <span class="t-num">0.1</span></span></div>
+<div class="ln"><span class="g">3</span><span class="t"><span class="t-key">title</span>: <span class="t-str">Pied Piper, Inc. - Data Room Overview</span></span></div>
+<div class="ln"><span class="g">4</span><span class="t"><span class="t-key">date_updated</span>: <span class="t-num">2026-09-15</span></span></div>
+<div class="ln"><span class="g">5</span><span class="t"><span class="t-key">access_tier</span>: <span class="t-num">1</span></span></div>
+<div class="ln"><span class="g">6</span><span class="t"><span class="t-key">authors</span>:</span></div>
+<div class="ln"><span class="g">7</span><span class="t">  - Donald "Jared" Dunn <span class="t-mut">&lt;jared@piedpiper.com&gt;</span></span></div>
+<div class="ln"><span class="g">8</span><span class="t"><span class="t-fm">---</span></span></div>
+<div class="ln"><span class="g">9</span><span class="t"></span></div>
+<div class="ln"><span class="g">10</span><span class="t"><span class="t-h1"># Pied Piper, Inc.</span></span></div>
+<div class="ln"><span class="g">11</span><span class="t"></span></div>
+<div class="ln on"><span class="g">12</span><span class="t">Pied Piper, Inc. ("Pied Piper") is a Delaware</span></div>
+<div class="ln on"><span class="g">13</span><span class="t">corporation headquartered in Palo Alto, California,</span></div>
+<div class="ln on"><span class="g">14</span><span class="t">USA. Pied Piper develops and sells encryption</span></div>
+<div class="ln on"><span class="g">15</span><span class="t">software for enterprise data at rest and in transit.</span></div>
+<div class="ln"><span class="g">16</span><span class="t"></span></div>
+<div class="ln"><span class="g">17</span><span class="t"><span class="t-h">## Company at a glance</span></span></div>
+<div class="ln"><span class="g">18</span><span class="t"></span></div>
+<div class="ln"><span class="g">19</span><span class="t"><span class="t-bul">-</span> Legal entity: Pied Piper, Inc. <span class="t-mut">(Delaware,</span></span></div>
+<div class="ln"><span class="g">20</span><span class="t">  incorporated <span class="t-num">2014-04-11</span>)</span></div>
+<div class="ln"><span class="g">21</span><span class="t"><span class="t-bul">-</span> Headquarters: Palo Alto, California, USA</span></div>
+<div class="ln"><span class="g">22</span><span class="t"><span class="t-bul">-</span> Employees: <span class="t-num">184</span> <span class="t-mut">(FTE, 2026-06-30)</span></span></div>
+<div class="ln"><span class="g">23</span><span class="t"><span class="t-bul">-</span> ARR: <span class="t-num">$24.6M</span> <span class="t-src">Source: @1.1 rows 4-38</span></span></div></div></div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <div class="grp"><span>&#9095; main</span><span>&#10003; vdrmd lint: 0 problems</span></div>
+        <div class="grp"><span>Ln 12, Col 1</span><span>UTF-8</span><span>Markdown</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
