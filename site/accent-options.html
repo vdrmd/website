@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDR.md accent options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --paper: #E2EEF2; --paper-blue: #DAEAF7; --panel: #F2F9FA;
+    --ink: #05202E; --ink-2: #294A58; --rule: #C0D6DE;
+    --ed-chrome: #03121F; --ed-bg: #061D2E; --ed-text: #D4E6F0; --ed-dim: #A6C2D2;
+    --lg-3: #0FA2E8; --lg-4: #0B72DC;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: #0A1620; color: var(--ink); }
+
+  .page-head { padding: 34px clamp(20px,4vw,56px) 24px; color: #CFE2EE; }
+  .page-head h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 600; }
+  .page-head p { margin: 0; font-size: 14.5px; color: #8FAEC2; max-width: 78ch; line-height: 1.55; }
+
+  .opt { margin: 0 clamp(20px,4vw,56px) 30px; border-radius: 6px; overflow: hidden; }
+  .opt-bar {
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+    padding: 13px 20px; background: #0E1E2B; color: #DCEAF4;
+  }
+  .opt-bar b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .opt-bar .why { font-size: 13px; color: #8FAEC2; }
+  .opt-bar .nums { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: #6E8FA6; }
+  .chips { display: flex; gap: 0; }
+  .chips i { width: 26px; height: 15px; display: block; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; }
+
+  /* ---- dark half: the pane the hero sits on ---- */
+  .dark {
+    background: linear-gradient(180deg, #0B3A5E 0%, var(--ed-bg) 55%, #03131F 100%);
+    padding: 30px 30px 34px; display: grid; align-content: center; gap: 16px;
+  }
+  .wm {
+    font-family: var(--sans); font-weight: 700; font-size: 62px; letter-spacing: -.046em;
+    line-height: 1; margin: 0; width: fit-content;
+    background-image: linear-gradient(97deg in oklab,
+      #FFFFFF 0%, #FFFFFF 42%, var(--a-lit) 64%, var(--a) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .aside {
+    font-size: 13px; color: var(--ed-dim); line-height: 1.5; max-width: 42ch;
+    border-left: 2px solid var(--a); padding-left: 13px; margin: 0;
+  }
+  .cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono); font-size: 12.5px; text-decoration: none;
+    padding: 11px 17px; border-radius: 3px;
+    background: var(--a); color: var(--a-on); border: 1px solid var(--a);
+  }
+  .speclink {
+    font-family: var(--mono); font-size: 12.5px; text-decoration: none;
+    color: var(--ed-text); padding-bottom: 4px; border-bottom: 2px solid var(--a);
+  }
+
+  /* ---- light half: paper surfaces ---- */
+  .light { background: var(--paper-blue); padding: 30px 30px 34px; display: grid; gap: 18px; align-content: center; }
+  .light p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
+  .light a { color: var(--a-deep); text-underline-offset: 3px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 9px; }
+  .steps li {
+    counter-increment: s; position: relative; padding-left: 26px;
+    font-size: 14.5px; line-height: 1.5; color: var(--ink-2); max-width: 44ch;
+  }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--a-deep);
+  }
+  .note {
+    font-size: 13.5px; line-height: 1.5; color: var(--ink-2); max-width: 46ch;
+    border-left: 2px solid var(--a); padding-left: 14px;
+  }
+  .card {
+    background: #FCFEFF; border: 1px solid rgba(5,32,46,.10); border-radius: 8px;
+    padding: 16px 20px; width: fit-content;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 14px 30px -18px rgba(5,32,46,.4);
+  }
+  .card svg { width: 44px; height: 44px; display: block;
+    filter: drop-shadow(0 0 9px color-mix(in oklab, var(--a) 62%, transparent)); }
+  .card span { font-size: 12px; color: var(--ink); }
+
+  /* ---- tertiary roles: what the third colour would actually mark ---- */
+  .statusline {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; color: #7E9CB0;
+    border-top: 1px solid rgba(255,255,255,.09); padding-top: 12px; margin-top: 4px;
+  }
+  .statusline .ok { color: var(--t); }
+  .codeline { font-family: var(--mono); font-size: 12px; color: #9FB8C8; line-height: 1.7; }
+  .codeline .ref {
+    color: var(--t); text-decoration: underline; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--t) 55%, transparent);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .05em;
+    color: var(--t-deep);
+    border: 1px solid color-mix(in oklab, var(--t-deep) 36%, transparent);
+    background: color-mix(in oklab, var(--t) 16%, transparent);
+    padding: 6px 12px; border-radius: 3px; width: fit-content;
+  }
+  .srcline {
+    font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+    border-left: 2px solid var(--t); padding-left: 13px;
+  }
+  .srcline b { color: var(--t-deep); font-weight: 600; }
+
+  /* option tokens */
+  .magenta    { --a:#D91B76; --a-lit:#FF7ABA; --a-deep:#A3105B; --a-on:#FFFFFF; }
+  .chartreuse { --a:#A8D91C; --a-lit:#D7F158; --a-deep:#4F6B00; --a-on:#12200A; }
+  .rose       { --a:#CE2361; --a-lit:#EE7BA0; --a-deep:#9A1145; --a-on:#FFFFFF; }
+  .t-jade { --a:#CE2361; --a-lit:#EE7BA0; --a-deep:#9A1145; --a-on:#FFFFFF;
+            --t:#17A08C; --t-lit:#5FD3C0; --t-deep:#0A6A5C; }
+  .t-gold { --a:#CE2361; --a-lit:#EE7BA0; --a-deep:#9A1145; --a-on:#FFFFFF;
+            --t:#D9A320; --t-lit:#F0C860; --t-deep:#6F5200; }
+  .t-bone { --a:#CE2361; --a-lit:#EE7BA0; --a-deep:#9A1145; --a-on:#FFFFFF;
+            --t:#D8C9B4; --t-lit:#EFE6D8; --t-deep:#6E5D45; }
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>Accent options for VDR.md</h1>
+  <p>Each row is the same set of real components: the hero wordmark, the primary button, the spec link and the hero rule on the dark pane; then a body link, the quick-start numerals, the note rule and the arriving-file glow on paper. The blue stays exactly where it is in all three. Only the accent moves.</p>
+</div>
+
+<div class="opt magenta">
+  <div class="opt-bar">
+    <span class="chips"><i style="background:#FF7ABA"></i><i style="background:#D91B76"></i><i style="background:#A3105B"></i></span>
+    <b>A. Signal magenta</b>
+    <span class="why">Straight complement to the cobalt. Loudest of the three, and the only hue that carries at full strength on both surfaces.</span>
+    <span class="nums">#D91B76 &middot; 3.6:1 on pane &middot; 4.8:1 label &middot; 6.4:1 as link</span>
+  </div>
+  <div class="split">
+    <div class="dark">
+      <p class="wm">VDR.md</p>
+      <p class="aside">Agents are already in the data room. Adding a VDR.md file is how you put your best foot forward for that AI audience.</p>
+      <div class="cta"><a class="btn" href="#">Learn more &darr;</a><a class="speclink" href="#">Read the specification &rarr;</a></div>
+    </div>
+    <div class="light">
+      <p>Only <a href="#">Spec and Title</a> are required. Everything else is optional.</p>
+      <ol class="steps">
+        <li>Open a plain text editor.</li>
+        <li>Save it as VDR.md in the root of the data room.</li>
+      </ol>
+      <p class="note">That is a conforming file. Everything else is something you can add later.</p>
+      <div class="card">
+        <svg viewBox="0 0 64 64"><path d="M18 6h20l12 12v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff" stroke="#9FC4DC" stroke-width="1.1"/><path d="M38 6l12 12H40a2 2 0 0 1-2-2z" fill="#DCEAF5"/><rect x="14" y="33" width="32" height="13" rx="3" fill="#0B72DC"/><text x="30" y="42.4" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.6" font-weight="600" fill="#fff">MD</text></svg>
+        <span>VDR.md</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opt chartreuse">
+  <div class="opt-bar">
+    <span class="chips"><i style="background:#D7F158"></i><i style="background:#A8D91C"></i><i style="background:#4F6B00"></i></span>
+    <b>B. Highlighter chartreuse</b>
+    <span class="why">Literally the colour of marking a document. Strongest of the three on the dark pane, but it has to go olive to work as text on paper.</span>
+    <span class="nums">#A8D91C &middot; 10.3:1 on pane &middot; 10.2:1 label &middot; 5.2:1 as link</span>
+  </div>
+  <div class="split">
+    <div class="dark">
+      <p class="wm">VDR.md</p>
+      <p class="aside">Agents are already in the data room. Adding a VDR.md file is how you put your best foot forward for that AI audience.</p>
+      <div class="cta"><a class="btn" href="#">Learn more &darr;</a><a class="speclink" href="#">Read the specification &rarr;</a></div>
+    </div>
+    <div class="light">
+      <p>Only <a href="#">Spec and Title</a> are required. Everything else is optional.</p>
+      <ol class="steps">
+        <li>Open a plain text editor.</li>
+        <li>Save it as VDR.md in the root of the data room.</li>
+      </ol>
+      <p class="note">That is a conforming file. Everything else is something you can add later.</p>
+      <div class="card">
+        <svg viewBox="0 0 64 64"><path d="M18 6h20l12 12v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff" stroke="#9FC4DC" stroke-width="1.1"/><path d="M38 6l12 12H40a2 2 0 0 1-2-2z" fill="#DCEAF5"/><rect x="14" y="33" width="32" height="13" rx="3" fill="#0B72DC"/><text x="30" y="42.4" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.6" font-weight="600" fill="#fff">MD</text></svg>
+        <span>VDR.md</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opt rose">
+  <div class="opt-bar">
+    <span class="chips"><i style="background:#EE7BA0"></i><i style="background:#CE2361"></i><i style="background:#9A1145"></i></span>
+    <b>C. Deep rose</b> <span style="color:#CE2361;font-size:12px;font-weight:600">CHOSEN</span>
+    <span class="why">The same direction as A, pulled toward red and cooled down. Reads closer to a bank than to a consumer app.</span>
+    <span class="nums">#CE2361 &middot; 3.3:1 on pane &middot; 5.2:1 label &middot; 7.0:1 as link</span>
+  </div>
+  <div class="split">
+    <div class="dark">
+      <p class="wm">VDR.md</p>
+      <p class="aside">Agents are already in the data room. Adding a VDR.md file is how you put your best foot forward for that AI audience.</p>
+      <div class="cta"><a class="btn" href="#">Learn more &darr;</a><a class="speclink" href="#">Read the specification &rarr;</a></div>
+    </div>
+    <div class="light">
+      <p>Only <a href="#">Spec and Title</a> are required. Everything else is optional.</p>
+      <ol class="steps">
+        <li>Open a plain text editor.</li>
+        <li>Save it as VDR.md in the root of the data room.</li>
+      </ol>
+      <p class="note">That is a conforming file. Everything else is something you can add later.</p>
+      <div class="card">
+        <svg viewBox="0 0 64 64"><path d="M18 6h20l12 12v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff" stroke="#9FC4DC" stroke-width="1.1"/><path d="M38 6l12 12H40a2 2 0 0 1-2-2z" fill="#DCEAF5"/><rect x="14" y="33" width="32" height="13" rx="3" fill="#0B72DC"/><text x="30" y="42.4" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7.6" font-weight="600" fill="#fff">MD</text></svg>
+        <span>VDR.md</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-head" style="padding-top:10px">
+  <h1>A tertiary to go with the rose</h1>
+  <p>Deep rose stays the accent in all three. The tertiary is given one job so it does not become a second accent: it marks what has been verified or sourced. On the dark half that is the lint result and the source reference on a figure; on paper it is the conformance badge and the source rule.</p>
+</div>
+
+<div class="opt t-jade">
+  <div class="opt-bar">
+    <span class="chips"><i style="background:#5FD3C0"></i><i style="background:#17A08C"></i><i style="background:#0A6A5C"></i></span>
+    <b>D. Rose + jade</b>
+    <span class="why">Cool triad. Jade is already in the page as the syntax pass colour, so this promotes what is there rather than adding a fourth hue.</span>
+    <span class="nums">#17A08C &middot; 5.3:1 on pane &middot; 5.5:1 as text on paper</span>
+  </div>
+  <div class="split">
+    <div class="dark">
+      <p class="wm">VDR.md</p>
+      <div class="cta"><a class="btn" href="#">Learn more &darr;</a><a class="speclink" href="#">Read the specification &rarr;</a></div>
+      <p class="codeline">### Figure 1.2: Monthly ARR<br>Source: <span class="ref">@1.1</span> sheet "ARR Bridge"</p>
+      <p class="statusline"><span>&#8631; main</span><span class="ok">&#10003; vdrmd:lint: 0 problems</span><span>UTF-8</span></p>
+    </div>
+    <div class="light">
+      <p>Only <a href="#">Spec and Title</a> are required. Everything else is optional.</p>
+      <span class="badge">&#10003; CONFORMS TO 2026-09-DRAFT</span>
+      <p class="srcline">Every figure carries a <b>Source</b> line naming the document it came from.</p>
+      <p class="note">That is a conforming file. Everything else is something you can add later.</p>
+    </div>
+  </div>
+</div>
+
+<div class="opt t-gold">
+  <div class="opt-bar">
+    <span class="chips"><i style="background:#F0C860"></i><i style="background:#D9A320"></i><i style="background:#6F5200"></i></span>
+    <b>E. Rose + gold</b>
+    <span class="why">Warm counterweight. Rose, gold and navy is the oldest serious-document palette there is, and gold reads as provenance.</span>
+    <span class="nums">#D9A320 &middot; 7.5:1 on pane &middot; 6.2:1 as text on paper</span>
+  </div>
+  <div class="split">
+    <div class="dark">
+      <p class="wm">VDR.md</p>
+      <div class="cta"><a class="btn" href="#">Learn more &darr;</a><a class="speclink" href="#">Read the specification &rarr;</a></div>
+      <p class="codeline">### Figure 1.2: Monthly ARR<br>Source: <span class="ref">@1.1</span> sheet "ARR Bridge"</p>
+      <p class="statusline"><span>&#8631; main</span><span class="ok">&#10003; vdrmd:lint: 0 problems</span><span>UTF-8</span></p>
+    </div>
+    <div class="light">
+      <p>Only <a href="#">Spec and Title</a> are required. Everything else is optional.</p>
+      <span class="badge">&#10003; CONFORMS TO 2026-09-DRAFT</span>
+      <p class="srcline">Every figure carries a <b>Source</b> line naming the document it came from.</p>
+      <p class="note">That is a conforming file. Everything else is something you can add later.</p>
+    </div>
+  </div>
+</div>
+
+<div class="opt t-bone">
+  <div class="opt-bar">
+    <span class="chips"><i style="background:#EFE6D8"></i><i style="background:#D8C9B4"></i><i style="background:#6E5D45"></i></span>
+    <b>F. Rose + bone</b>
+    <span class="why">Not a third signal but a warm neutral, for hairlines, source marks and the human-document side. The quietest of the three.</span>
+    <span class="nums">#D8C9B4 &middot; 10.6:1 on pane &middot; 5.6:1 as text on paper</span>
+  </div>
+  <div class="split">
+    <div class="dark">
+      <p class="wm">VDR.md</p>
+      <div class="cta"><a class="btn" href="#">Learn more &darr;</a><a class="speclink" href="#">Read the specification &rarr;</a></div>
+      <p class="codeline">### Figure 1.2: Monthly ARR<br>Source: <span class="ref">@1.1</span> sheet "ARR Bridge"</p>
+      <p class="statusline"><span>&#8631; main</span><span class="ok">&#10003; vdrmd:lint: 0 problems</span><span>UTF-8</span></p>
+    </div>
+    <div class="light">
+      <p>Only <a href="#">Spec and Title</a> are required. Everything else is optional.</p>
+      <span class="badge">&#10003; CONFORMS TO 2026-09-DRAFT</span>
+      <p class="srcline">Every figure carries a <b>Source</b> line naming the document it came from.</p>
+      <p class="note">That is a conforming file. Everything else is something you can add later.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

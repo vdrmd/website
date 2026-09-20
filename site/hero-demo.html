@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDR.md — hero visual demo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  /* Standalone trial of a hero background visual: a deck page is read and
+     re-emitted as VDR.md. Tokens are copied from index.html so it can be
+     lifted into the real hero without a palette change. */
+  :root {
+    --lg-1: #9AD8F2;
+    --lg-2: #4FB3EE;
+    --lg-3: #0FA2E8;
+    --lg-4: #0B72DC;
+    --lg-5: #0B4FB5;
+    --lg-6: #0A2F63;
+
+    --ed-chrome: #03121F;
+    --ed-side: #041826;
+    --ed-bg: #061D2E;
+    --ed-line: #0E2F44;
+    --ed-text: #D4E6F0;
+    --ed-muted: #648597;
+    --ed-dim: #A6C2D2;
+    --ed-gutter: #34556B;
+
+    --sy-head: #64B5FF;
+    --sy-key: #7FA8C8;
+    --sy-num: #B8D9F2;
+    --sy-str: #9FB3BF;
+    --sy-accent: #2FD3C0;
+    --sy-dim: #3A5C72;
+    --sy-bold: #E8F3FA;
+
+    /* the slide is paper: its own small, ordinary deck palette */
+    --sl-paper: #FFFFFF;
+    --sl-ink: #10222E;
+    --sl-ink-2: #44606E;
+    --sl-muted: #8AA0AC;
+    --sl-rule: #DCE5EA;
+    --sl-bar: #0B72DC;
+
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --r-sm: 2px;
+    --r: 3px;
+    --r-lg: 5px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ed-chrome);
+    color: var(--ed-text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* ---------- the scene ---------- */
+  .stage {
+    position: fixed; inset: 0;
+    display: flex; justify-content: center;
+    padding: clamp(18px, 3.5vh, 44px) clamp(18px, 4vw, 72px) 0;
+    z-index: 1;
+  }
+  .scene {
+    display: flex; align-items: flex-start;
+    gap: clamp(20px, 3vw, 54px);
+    width: 100%; max-width: 1540px;
+  }
+
+  /* ---------- left: the deck page ---------- */
+  .slide {
+    flex: 0 1 min(57%, 780px, 84vh);
+    aspect-ratio: 16 / 9;
+    background: var(--sl-paper);
+    color: var(--sl-ink);
+    border-radius: var(--r-lg);
+    box-shadow: 0 30px 70px -20px rgba(0,0,0,.72), 0 2px 0 rgba(255,255,255,.06);
+    padding: 3.1% 3.6% 2.6%;
+    display: flex; flex-direction: column;
+    container-type: inline-size;
+    transform-origin: 50% 0%;
+  }
+  /* everything on the slide scales with its width so the 16:9 page holds
+     together at any viewport - cqw, not vw. */
+  .sl-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 1.28cqw; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--sl-muted); font-weight: 600;
+  }
+  .sl-title {
+    font-size: 4.1cqw; line-height: 1.04; letter-spacing: -.028em;
+    font-weight: 600; margin: 2.4cqw 0 0;
+  }
+  .sl-sub {
+    font-size: 1.82cqw; line-height: 1.34; color: var(--sl-ink-2);
+    margin: 1.1cqw 0 0; max-width: 62%; font-weight: 400;
+  }
+  .sl-body {
+    display: grid; grid-template-columns: 1.15fr .95fr;
+    gap: 4cqw; margin-top: 2.6cqw; flex: 1; min-height: 0;
+  }
+  .sl-cap {
+    font-size: 1.22cqw; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--sl-muted); font-weight: 600;
+    padding-bottom: .8cqw; border-bottom: 1px solid var(--sl-rule);
+  }
+  .sl-panel { display: flex; flex-direction: column; min-height: 0; }
+  .sl-panel svg { width: 100%; flex: 1; min-height: 0; margin-top: 1.4cqw; overflow: visible; }
+
+  .sl-foot {
+    margin-top: 1.8cqw; padding-top: 1.4cqw; border-top: 1px solid var(--sl-rule);
+    font-size: 1.36cqw; line-height: 1.5; color: var(--sl-ink-2); max-width: 88%;
+  }
+
+  /* chart marks: one series, one hue, recessive grid, direct labels */
+  .g-line { stroke: var(--sl-rule); stroke-width: 1; }
+  .g-base { stroke: #C3D0D7; stroke-width: 1; }
+  .bar { fill: var(--sl-bar); }
+  .bar-val { fill: var(--sl-ink); font-size: 11px; font-weight: 600; text-anchor: middle; font-family: var(--sans); }
+  .bar-cat { fill: var(--sl-muted); font-size: 9.5px; font-weight: 600; text-anchor: middle; font-family: var(--sans); letter-spacing: .06em; }
+
+  /* org chart */
+  .org-box { fill: #F4F8FA; stroke: var(--sl-rule); stroke-width: 1; }
+  .org-box.root { fill: #EAF3FC; stroke: #BBD8F2; }
+  .org-link { stroke: #C3D0D7; stroke-width: 1; fill: none; }
+  .org-name { fill: var(--sl-ink); font-size: 8.4px; font-weight: 600; text-anchor: middle; font-family: var(--sans); }
+  .org-role { fill: var(--sl-muted); font-size: 6.6px; font-weight: 500; text-anchor: middle; font-family: var(--sans); letter-spacing: .04em; }
+
+  /* ---------- right: the file ---------- */
+  .mdpane {
+    flex: 1 1 0; min-width: 0;
+    height: min(76vh, 700px);
+    background: var(--ed-bg);
+    border: 1px solid var(--ed-line);
+    border-radius: var(--r-lg);
+    display: flex; flex-direction: column;
+    box-shadow: 0 30px 70px -26px rgba(0,0,0,.8);
+    overflow: hidden;
+  }
+  .md-chrome {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; background: var(--ed-side);
+    border-bottom: 1px solid var(--ed-line);
+    font-family: var(--mono); font-size: 11.5px; color: var(--ed-muted);
+  }
+  .md-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sy-dim); }
+  .md-name { color: var(--ed-dim); }
+  .md-badge {
+    margin-left: auto; font-size: 10px; letter-spacing: .08em;
+    color: var(--sy-accent); border: 1px solid rgba(47,211,192,.32);
+    border-radius: var(--r-sm); padding: 1px 6px;
+    opacity: 0; transition: opacity .5s ease;
+  }
+  .md-badge.on { opacity: 1; }
+
+  .md-body {
+    flex: 1; min-height: 0; padding: 12px 0 14px;
+    font-family: var(--mono); font-size: clamp(10.5px, .86vw, 13px);
+    line-height: 1.72; overflow: hidden;
+  }
+  .ln {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr);
+    white-space: pre; opacity: 0; transform: translateX(-5px);
+    transition: opacity .34s ease, transform .34s ease, background .5s ease;
+  }
+  .ln.on { opacity: 1; transform: none; }
+  .ln.flash { background: rgba(100,181,255,.13); transition: background .06s ease; }
+  .ln .n {
+    color: var(--ed-gutter); text-align: right; padding-right: 14px;
+    font-variant-numeric: tabular-nums; user-select: none;
+  }
+  .ln .t { color: var(--sy-str); padding-right: 14px; }
+  .h  { color: var(--sy-head); font-weight: 600; }
+  .b  { color: var(--sy-bold); font-weight: 600; }
+  .n2 { color: var(--sy-num); }
+  .d  { color: var(--sy-dim); }
+  .a  { color: var(--sy-accent); }
+  .k  { color: var(--sy-key); }
+
+  /* ---------- tracers ---------- */
+  #tracers { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  #tracers path { fill: none; stroke: var(--lg-3); stroke-width: 1; stroke-linecap: round; }
+
+  .chip {
+    position: fixed; left: 0; top: 0; z-index: 3;
+    display: grid; pointer-events: none; opacity: 0;
+    will-change: transform, opacity;
+  }
+  .chip > span {
+    grid-area: 1 / 1;
+    padding: 2px 7px; border-radius: var(--r-sm); white-space: nowrap;
+    align-self: center;
+  }
+  .chip .ca {
+    font-family: var(--sans); font-weight: 600; font-size: 12.5px;
+    color: var(--sl-ink); background: rgba(255,255,255,.95);
+    box-shadow: 0 3px 14px rgba(0,0,0,.34);
+  }
+  .chip .cb {
+    font-family: var(--mono); font-size: 11.5px; color: var(--sy-bold);
+    background: rgba(6,29,46,.97); border: 1px solid var(--ed-line);
+    opacity: 0;
+  }
+
+  /* ---------- overlay: the homepage hero plate, verbatim ---------- */
+  .scrim {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 78vh; z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(to bottom,
+      rgba(3,18,31,0) 0%, rgba(3,18,31,.18) 40%, rgba(3,18,31,.48) 62%,
+      rgba(3,18,31,.85) 80%, rgba(3,18,31,.98) 92%, rgba(3,18,31,1) 100%);
+    transition: opacity .35s ease;
+  }
+  .hero {
+    position: fixed; inset: 0; z-index: 5;
+    display: grid; align-items: end;
+    padding: 0 clamp(18px, 4vw, 72px);
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .hero-plate { max-width: 52ch; padding-bottom: clamp(44px, 8vh, 96px); pointer-events: auto; }
+  .hero h1 {
+    font-family: var(--mono); font-weight: 600;
+    font-size: clamp(42px, 6.8vw, 112px);
+    line-height: .92; letter-spacing: 0;
+    color: var(--ed-text); margin: 0 0 18px;
+  }
+  .hero h1 .ext {
+    background-image: linear-gradient(104deg, var(--lg-1) 2%, var(--lg-2) 46%, var(--lg-3) 98%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .dek {
+    font-size: clamp(20px, 1.9vw, 28px); line-height: 1.32;
+    letter-spacing: -.014em; font-weight: 500;
+    color: var(--ed-text); max-width: 36ch; margin: 0 0 20px; text-wrap: balance;
+  }
+  .nb { white-space: nowrap; }
+  .aside {
+    font-size: 14.5px; line-height: 1.55; color: var(--ed-dim);
+    border-left: 2px solid var(--lg-3); padding-left: 15px; margin: 0;
+    max-width: 46ch;
+  }
+  .hero-cta {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: clamp(14px, 1.6vw, 24px); margin-top: clamp(18px, 3.2vh, 32px);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em;
+    text-decoration: none; padding: 12px 18px; border-radius: var(--r);
+    background: var(--lg-3); border: 1px solid var(--lg-3); color: #05202E;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .btn:hover { background: var(--lg-5); border-color: var(--lg-5); color: #F2F9FA; }
+  .spec-link {
+    font-family: var(--mono); font-size: 13px; text-decoration: none;
+    color: var(--ed-text); padding-bottom: 5px;
+    border-bottom: 2px solid var(--lg-3); transition: color .2s;
+  }
+  .spec-link:hover { color: var(--lg-2); }
+
+  body.bare .scrim, body.bare .hero { opacity: 0; pointer-events: none; }
+
+  /* ---------- demo chrome (not part of the hero) ---------- */
+  .controls {
+    position: fixed; top: 14px; right: 16px; z-index: 9;
+    display: flex; gap: 8px;
+  }
+  .controls button {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .04em;
+    color: var(--ed-dim); background: rgba(4,24,38,.82);
+    border: 1px solid var(--ed-line); border-radius: var(--r);
+    padding: 6px 11px; cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .controls button:hover { color: var(--lg-2); border-color: var(--lg-5); }
+
+  /* ---------- entrance ---------- */
+  .slide, .mdpane { opacity: 0; }
+  body.play .slide { animation: drop .58s cubic-bezier(.18,.92,.3,1.04) both; }
+  body.play .mdpane { animation: rise .5s cubic-bezier(.16,1,.3,1) .5s both; }
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-118%) rotate(-1.1deg); }
+    60%  { opacity: 1; }
+    to   { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.play .slide, body.play .mdpane { animation: none; opacity: 1; }
+  }
+
+  /* ---------- narrow: the pane drops under the page ---------- */
+  @media (max-width: 960px) {
+    body { overflow: auto; }
+    .stage { position: relative; padding-bottom: 60vh; }
+    .scene { flex-direction: column; align-items: stretch; }
+    .slide { flex: none; width: 100%; }
+    .mdpane { height: 46vh; }
+  }
+</style>
+</head>
+<body class="play">
+
+<div class="stage">
+  <div class="scene">
+
+    <!-- ===== the deck page ===== -->
+    <article class="slide" id="slide" aria-label="Sample CIM slide">
+      <div class="sl-top"><span>Project Atlas &nbsp;·&nbsp; Confidential</span><span>12</span></div>
+
+      <h1 class="sl-title"><span id="s-title">Organization &amp; Headcount</span></h1>
+      <p class="sl-sub"><span id="s-sub">Headcount grew 42% from FY22 to FY24, with the leadership team fully seated.</span></p>
+
+      <div class="sl-body">
+        <section class="sl-panel">
+          <div class="sl-cap"><span id="s-chart">Employees, fiscal year end</span></div>
+          <svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMid meet" role="img"
+               aria-label="Bar chart: employees at fiscal year end. FY22 154, FY23 187, FY24 218.">
+            <line class="g-line" x1="0" y1="14" x2="260" y2="14"/>
+            <line class="g-line" x1="0" y1="48" x2="260" y2="48"/>
+            <line class="g-line" x1="0" y1="82" x2="260" y2="82"/>
+            <!-- bars: 4px rounded data-ends, anchored to the baseline -->
+            <path class="bar" d="M18 108 h46 v-42 a4 4 0 0 0 -4 -4 h-38 a4 4 0 0 0 -4 4 z"/>
+            <path class="bar" d="M107 108 h46 v-66 a4 4 0 0 0 -4 -4 h-38 a4 4 0 0 0 -4 4 z"/>
+            <path class="bar" d="M196 108 h46 v-86 a4 4 0 0 0 -4 -4 h-38 a4 4 0 0 0 -4 4 z"/>
+            <text class="bar-val" id="s-v22" x="41" y="56">154</text>
+            <text class="bar-val" id="s-v23" x="130" y="32">187</text>
+            <text class="bar-val" id="s-v24" x="219" y="12">218</text>
+            <line class="g-base" x1="8" y1="108" x2="252" y2="108"/>
+            <text class="bar-cat" x="41"  y="119">FY22</text>
+            <text class="bar-cat" x="130" y="119">FY23</text>
+            <text class="bar-cat" x="219" y="119">FY24</text>
+          </svg>
+        </section>
+
+        <section class="sl-panel">
+          <div class="sl-cap"><span id="s-org">Leadership</span></div>
+          <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" role="img"
+               aria-label="Org chart: CEO M. Alvarez over CTO, CRO and CFO.">
+            <rect class="org-box root" x="62" y="4" width="76" height="26" rx="3"/>
+            <text class="org-name" id="s-o-ceo" x="100" y="16">M. Alvarez</text>
+            <text class="org-role" x="100" y="25">CHIEF EXECUTIVE OFFICER</text>
+            <path class="org-link" d="M100 30 V44 M28 44 H172 M28 44 V56 M100 44 V56 M172 44 V56"/>
+            <rect class="org-box" x="2" y="56" width="52" height="26" rx="3"/>
+            <text class="org-name" id="s-o-cto" x="28" y="68">D. Okafor</text>
+            <text class="org-role" x="28" y="77">CTO</text>
+            <rect class="org-box" x="74" y="56" width="52" height="26" rx="3"/>
+            <text class="org-name" id="s-o-cro" x="100" y="68">R. Vance</text>
+            <text class="org-role" x="100" y="77">CRO</text>
+            <rect class="org-box" x="146" y="56" width="52" height="26" rx="3"/>
+            <text class="org-name" id="s-o-cfo" x="172" y="68">S. Lindqvist</text>
+            <text class="org-role" x="172" y="77">CFO</text>
+          </svg>
+        </section>
+      </div>
+
+      <p class="sl-foot"><span id="s-foot">Voluntary attrition fell to 9% in FY24 from 18% in FY22. Engineering is 54% of total headcount, up from 47% at the start of the period.</span></p>
+    </article>
+
+    <!-- ===== the file ===== -->
+    <div class="mdpane" id="mdpane">
+      <div class="md-chrome">
+        <span class="md-dot"></span><span class="md-name">VDR.md</span>
+        <span class="md-badge" id="badge">VALID</span>
+      </div>
+      <div class="md-body" id="mdbody"></div>
+    </div>
+
+  </div>
+</div>
+
+<svg id="tracers" aria-hidden="true"></svg>
+
+<div class="scrim"></div>
+
+<div class="hero">
+  <div class="hero-plate">
+    <h1>VDR<span class="ext">.md</span></h1>
+    <p class="dek">An open standard for <span class="nb">agent-readable</span> data rooms and CIMs.</p>
+    <p class="aside">Agents are already in the data room. VDR.md is how you put your best foot forward for an AI audience.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#">Learn more <span aria-hidden="true">&darr;</span></a>
+      <a class="spec-link" href="spec.html">Read the specification &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="replay" type="button">Replay</button>
+  <button id="toggle" type="button">Hide overlay</button>
+</div>
+
+<script>
+(function () {
+  const mdbody  = document.getElementById('mdbody');
+  const tracers = document.getElementById('tracers');
+  const badge   = document.getElementById('badge');
+  const slide   = document.getElementById('slide');
+
+  /* The file, as markup. `h` in a line marks the span classes; the text is
+     written exactly as it will render, spaces included. */
+  const LINES = [
+    '<span class="h"># Organization &amp; Headcount</span>',
+    '',
+    'Headcount grew <span class="n2">42%</span> from <span class="n2">FY22</span> to <span class="n2">FY24</span>, with the',
+    'leadership team fully seated.',
+    '',
+    '<span class="h">## Headcount by fiscal year</span>',
+    '',
+    '<span class="k">| Fiscal year | Employees | YoY   |</span>',
+    '<span class="d">| ----------- | --------- | ----- |</span>',
+    '<span class="d">|</span> FY22        <span class="d">|</span> <span class="n2">154</span>       <span class="d">|</span> <span class="d">&mdash;</span>     <span class="d">|</span>',
+    '<span class="d">|</span> FY23        <span class="d">|</span> <span class="n2">187</span>       <span class="d">|</span> <span class="n2">+21%</span>  <span class="d">|</span>',
+    '<span class="d">|</span> FY24        <span class="d">|</span> <span class="n2">218</span>       <span class="d">|</span> <span class="n2">+17%</span>  <span class="d">|</span>',
+    '',
+    '<span class="h">## Leadership</span>',
+    '',
+    '<span class="a">-</span> <span class="b">M. Alvarez</span> &mdash; Chief Executive Officer',
+    '  <span class="a">-</span> <span class="b">D. Okafor</span> &mdash; Chief Technology Officer',
+    '  <span class="a">-</span> <span class="b">R. Vance</span> &mdash; Chief Revenue Officer',
+    '  <span class="a">-</span> <span class="b">S. Lindqvist</span> &mdash; Chief Financial Officer',
+    '',
+    'Voluntary attrition fell to <span class="n2">9%</span> in FY24 from <span class="n2">18%</span>',
+    'in FY22. Engineering is <span class="n2">54%</span> of headcount.'
+  ];
+
+  LINES.forEach(function (html, i) {
+    const row = document.createElement('div');
+    row.className = 'ln';
+    row.id = 'l' + (i + 1);
+    row.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + html + '</span>';
+    mdbody.appendChild(row);
+  });
+
+  /* Each flight lifts one piece of the page and lands it as file lines.
+     `from` is what leaves the slide, `to` is what arrives in the file. */
+  const FLIGHTS = [
+    { src: '#s-title', lines: [1, 2],        from: 'Organization & Headcount',  to: '# Organization & Headcount' },
+    { src: '#s-sub',   lines: [3, 4, 5],     from: 'Headcount grew 42%…',  to: 'Headcount grew 42% from FY22…' },
+    { src: '#s-chart', lines: [6, 7, 8, 9],  from: 'Employees, FY end',         to: '## Headcount by fiscal year' },
+    { src: '#s-v22',   lines: [10],          from: '154',                       to: '| FY22 | 154 | — |' },
+    { src: '#s-v23',   lines: [11],          from: '187',                       to: '| FY23 | 187 | +21% |' },
+    { src: '#s-v24',   lines: [12, 13],      from: '218',                       to: '| FY24 | 218 | +17% |' },
+    { src: '#s-org',   lines: [14, 15],      from: 'Leadership',                to: '## Leadership' },
+    { src: '#s-o-ceo', lines: [16],          from: 'M. Alvarez',                to: '- **M. Alvarez** — CEO' },
+    { src: '#s-o-cto', lines: [17],          from: 'D. Okafor',                 to: '  - **D. Okafor** — CTO' },
+    { src: '#s-o-cro', lines: [18],          from: 'R. Vance',                  to: '  - **R. Vance** — CRO' },
+    { src: '#s-o-cfo', lines: [19, 20],      from: 'S. Lindqvist',              to: '  - **S. Lindqvist** — CFO' },
+    { src: '#s-foot',  lines: [21, 22],      from: 'Voluntary attrition fell…', to: 'Voluntary attrition fell to 9%…' }
+  ];
+
+  const SETTLE = 140;  // beat after the page lands, before the first departure
+  const STEP   = 165;  // gap between departures
+  const FLY    = 640;  // time in the air
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  let gen = 0;         // a replay invalidates the run in flight
+  const later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+
+  function centre(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function trail(a, b, delay) {
+    const lift = Math.min(90, Math.abs(b.x - a.x) * 0.22);
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M' + a.x + ' ' + a.y +
+      ' Q' + ((a.x + b.x) / 2) + ' ' + ((a.y + b.y) / 2 - lift) + ' ' + b.x + ' ' + b.y);
+    tracers.appendChild(p);
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len;
+    p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+      { duration: FLY, delay: delay, easing: 'cubic-bezier(.62,0,.36,1)', fill: 'both' });
+    p.animate([
+      { opacity: 0, offset: 0 }, { opacity: .58, offset: .2 },
+      { opacity: .58, offset: .6 }, { opacity: 0, offset: 1 }
+    ], { duration: FLY + 520, delay: delay, fill: 'both' });
+  }
+
+  function fly(f, delay) {
+    const src = document.querySelector(f.src);
+    const dst = document.getElementById('l' + f.lines[0]);
+    if (!src || !dst) return;
+
+    const a = centre(src);
+    const rd = dst.getBoundingClientRect();
+    const b = { x: rd.left + 96, y: rd.top + rd.height / 2 };
+
+    trail(a, b, delay);
+
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.innerHTML = '<span class="ca"></span><span class="cb"></span>';
+    chip.querySelector('.ca').textContent = f.from;
+    chip.querySelector('.cb').textContent = f.to;
+    chip.style.transform = 'translate(' + a.x + 'px,' + a.y + 'px) translate(-50%,-50%)';
+    document.body.appendChild(chip);
+
+    const opts = { duration: FLY, delay: delay, easing: 'cubic-bezier(.62,0,.36,1)', fill: 'both' };
+    chip.animate([
+      { transform: 'translate(' + a.x + 'px,' + a.y + 'px) translate(-50%,-50%) scale(1)' },
+      { transform: 'translate(' + b.x + 'px,' + b.y + 'px) translate(-50%,-50%) scale(.94)' }
+    ], opts);
+    chip.animate([
+      { opacity: 0, offset: 0 }, { opacity: 1, offset: .14 },
+      { opacity: 1, offset: .82 }, { opacity: 0, offset: 1 }
+    ], opts);
+    chip.querySelector('.ca').animate([
+      { opacity: 1, offset: 0 }, { opacity: 1, offset: .34 },
+      { opacity: 0, offset: .66 }, { opacity: 0, offset: 1 }
+    ], opts);
+    chip.querySelector('.cb').animate([
+      { opacity: 0, offset: 0 }, { opacity: 0, offset: .34 },
+      { opacity: 1, offset: .66 }, { opacity: 1, offset: 1 }
+    ], opts);
+
+    later(function () { chip.remove(); }, delay + FLY + 40);
+
+    f.lines.forEach(function (n, i) {
+      later(function () {
+        const row = document.getElementById('l' + n);
+        row.classList.add('on', 'flash');
+        setTimeout(function () { row.classList.remove('flash'); }, 260);
+      }, delay + FLY - 60 + i * 45);
+    });
+  }
+
+  function startFlights() {
+    FLIGHTS.forEach(function (f, i) {
+      later(function () { fly(f, 0); }, i * STEP);
+    });
+    later(function () { badge.classList.add('on'); },
+      FLIGHTS.length * STEP + FLY + 260);
+  }
+
+  function run() {
+    const mine = ++gen;
+    timers.forEach(clearTimeout);
+    timers = [];
+    tracers.innerHTML = '';
+    document.querySelectorAll('.chip').forEach(function (c) { c.remove(); });
+    document.querySelectorAll('.ln').forEach(function (l) { l.classList.remove('on', 'flash'); });
+    badge.classList.remove('on');
+
+    document.body.classList.remove('play');
+    void slide.offsetWidth;                 // restart the entrance animations
+    document.body.classList.add('play');
+
+    if (reduce) {
+      document.querySelectorAll('.ln').forEach(function (l) { l.classList.add('on'); });
+      badge.classList.add('on');
+      return;
+    }
+
+    /* Nothing leaves the page until both panels have stopped moving: the
+       flights measure live rects, and a rect read mid-entrance lands the
+       tracer in the wrong place. */
+    let started = false;
+    const go = function () {
+      if (started || mine !== gen) return;
+      started = true;
+      startFlights();
+    };
+    const entrance = slide.getAnimations().concat(
+      document.getElementById('mdpane').getAnimations());
+    Promise.all(entrance.map(function (a) { return a.finished; })).then(function () {
+      later(go, SETTLE);
+    }, function () { /* cancelled by a replay */ });
+    later(go, 1200);   // the file fills even if the entrance never reports
+  }
+
+  function sizeTracers() {
+    tracers.setAttribute('viewBox', '0 0 ' + innerWidth + ' ' + innerHeight);
+  }
+  sizeTracers();
+  addEventListener('resize', function () {
+    sizeTracers();
+    tracers.innerHTML = '';
+    document.querySelectorAll('.chip').forEach(function (c) { c.remove(); });
+  });
+
+  document.getElementById('replay').addEventListener('click', run);
+  document.getElementById('toggle').addEventListener('click', function () {
+    const bare = document.body.classList.toggle('bare');
+    this.textContent = bare ? 'Show overlay' : 'Hide overlay';
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(run);
+  } else {
+    run();
+  }
+})();
+</script>
+</body>
+</html>

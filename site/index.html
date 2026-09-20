@@ -21,10 +21,10 @@
     /* ── LAGOON ──────────────────────────────────────────────
        A depth scale, not a single accent. Shallow foam at the top
        of the page, deep channel at the bottom: the section numerals
-       descend through it as you scroll. It is a blue ramp: teal appears
-       only as an accent (--sy-accent), never as a surface or a body colour.
+       descend through it as you scroll.
        Rule: lg-1..lg-4 carry ink text, lg-5..lg-6 carry pale text.
        Anything used as text ON paper must be lg-5 or deeper.
+       The ramp is material, not emphasis: see --accent and --gold below.
        ───────────────────────────────────────────────────────── */
     --lg-1: #9AD8F2;
     --lg-2: #4FB3EE;
@@ -33,9 +33,22 @@
     --lg-5: #0B4FB5;
     --lg-6: #0A2F63;
 
-    --signal: var(--lg-3);        /* fills */
-    --signal-deep: #0B4FB5;       /* text on paper, 6.0:1 */
-    --on-signal: #05202E;
+    /* ── ACCENT: deep rose ───────────────────────────────────
+       One accent, and it means VDR.md itself: the wordmark, the actions
+       that lead to it, and the marks on whichever file is in hand. The
+       blue ramp stays what it always was, the material underneath. */
+    --accent: #CE2361;         /* fills on dark and mid surfaces */
+    --accent-lit: #EE7BA0;     /* the light end, for gradients and glow */
+    --accent-deep: #9A1145;    /* text on paper, 7.0:1 */
+    --on-accent: #FFFFFF;      /* a label sitting on an accent fill, 5.2:1 */
+
+    /* ── TERTIARY: gold ──────────────────────────────────────
+       Provenance, and only provenance. Gold marks what has been sourced
+       or checked: Source lines, @ references, a passing lint run. It is
+       never an action, so it never competes with the rose. */
+    --gold: #D9A320;
+    --gold-lit: #F0C860;
+    --gold-deep: #6F5200;      /* text on paper, 6.2:1 */
 
     /* shallows: the reading surface */
     --paper: #E2EEF2;
@@ -63,7 +76,6 @@
     --sy-key: #7FA8C8;    /* field names, yaml keys - steel */
     --sy-num: #B8D9F2;    /* numbers, dates - pale blue */
     --sy-str: #9FB3BF;    /* values - cool gray */
-    --sy-accent: #2FD3C0; /* teal. Accent only: list markers, pass states. */
     --sy-dim: #3A5C72;
     --sy-bold: #E8F3FA;
 
@@ -100,7 +112,7 @@
     font-feature-settings: "ss01", "cv01";
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--signal-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a { color: var(--accent-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: var(--ink); }
   code, .mono { font-family: var(--mono); font-size: .84em; }
   p code, li code {
@@ -152,15 +164,15 @@
   .spec-link {
     font-family: var(--mono); font-size: 12.5px; text-decoration: none;
     color: var(--ink); padding-bottom: 3px;
-    border-bottom: 1px solid var(--signal);
+    border-bottom: 1px solid var(--accent);
     transition: color .2s;
   }
-  .spec-link:hover { color: var(--signal); }
+  .spec-link:hover { color: var(--accent-deep); }
 
   .eyebrow {
     font-family: var(--mono); font-size: 11.5px; font-weight: 600;
     font-variant-numeric: tabular-nums;
-    background: var(--signal); color: var(--on-signal);
+    background: var(--accent); color: var(--on-accent);
     height: 24px; display: grid; place-items: center;
     margin: .5em 0 0; padding: 0; border-radius: var(--r-sm);
   }
@@ -171,7 +183,6 @@
     font-weight: 700;
     margin: 0 0 22px;
   }
-  h1 .ext { color: var(--signal-deep); }
   .dek {
     font-size: 24px; line-height: 1.32; color: var(--ink);
     letter-spacing: -.014em; font-weight: 500;
@@ -185,12 +196,12 @@
   .step p strong { color: var(--ink); font-weight: 600; }
   .step ul { margin: 0 0 16px; padding-left: 1.15em; color: var(--ink-2); max-width: 62ch; }
   .step li { margin: 0 0 7px; }
-  .step li::marker { color: var(--signal-deep); }
+  .step li::marker { color: var(--accent-deep); }
   .aside {
     /* --muted is a label colour, not a prose colour: at 14.5px it measured
        3.38:1 on the lede pane and 3.69:1 on plain paper, both under AA. */
     font-size: 14.5px; color: var(--ink-2); line-height: 1.55;
-    border-left: 2px solid var(--signal); padding-left: 15px; margin-top: 10px;
+    border-left: 2px solid var(--accent); padding-left: 15px; margin-top: 10px;
     max-width: 52ch;
   }
 
@@ -213,8 +224,8 @@
   }
   .btn:hover { border-color: var(--ink); color: var(--ink); }
   .btn:active { transform: translateY(1px); }
-  .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
-  .btn.primary:hover { background: var(--signal-deep); border-color: var(--signal-deep); color: var(--panel); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--on-accent); }
 
   /* --muted is a label colour but fails AA at this size on paper, so the
      labels take --ink-2 and let size, case and tracking carry the hierarchy. */
@@ -233,7 +244,7 @@
     text-decoration: none;
   }
   .member:hover {
-    border-color: var(--signal); transform: translateY(-2px);
+    border-color: var(--accent); transform: translateY(-2px);
     box-shadow: 0 6px 20px -8px rgba(11, 15, 22, .16);
   }
   .member img { height: 28px; width: auto; filter: grayscale(1) brightness(0); opacity: .82; }
@@ -316,11 +327,11 @@
   .tree .row.openable:hover { background: rgba(255, 255, 255, .04); color: var(--ed-text); }
   .tree .row.binary { color: #677687; }
   .tree .row.active {
-    background: var(--ed-active); border-left-color: var(--signal); color: #fff;
+    background: var(--ed-active); border-left-color: var(--accent); color: #fff;
   }
   .tree .row.pulse { animation: pulse 1.6s ease-out 2; }
   @keyframes pulse {
-    0% { background: rgba(35, 72, 232, .42); }
+    0% { background: rgba(206, 35, 97, .34); }
     100% { background: transparent; }
   }
   .chev { width: 10px; color: var(--ed-muted); font-size: 9px; text-align: center; }
@@ -349,7 +360,7 @@
     cursor: pointer;
   }
   .tab .dir { color: #4E5A6B; font-size: 10.5px; }
-  .tab.active { background: var(--ed-bg); color: var(--ed-text); border-top-color: var(--lg-4); }
+  .tab.active { background: var(--ed-bg); color: var(--ed-text); border-top-color: var(--accent); }
   .tab .x { color: #4E5A6B; font-size: 11px; margin-left: 2px; }
 
   .crumbs {
@@ -382,7 +393,7 @@
   .ln .t { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 24px; }
   .code.has-focus .ln { opacity: .3; }
   .code.has-focus .ln.on { opacity: 1; background: var(--ed-active); }
-  .code.has-focus .ln.on .g { border-left-color: var(--lg-4); color: var(--ed-muted); }
+  .code.has-focus .ln.on .g { border-left-color: var(--accent); color: var(--ed-muted); }
 
   /* tokens */
   .t-h { color: var(--sy-head); font-weight: 600; }
@@ -394,14 +405,14 @@
   .t-str { color: var(--sy-str); }
   .t-mut { color: var(--ed-muted); }
   .t-b { color: var(--sy-bold); font-weight: 600; }
-  .t-bul { color: var(--sy-accent); }
+  .t-bul { color: var(--sy-key); }
   .t-fence { color: var(--sy-dim); }
-  .t-src { color: var(--ed-muted); font-style: italic; }
+  .t-src { color: var(--gold); font-style: italic; }
   .t-code { color: var(--sy-num); }
   .t-pipe { color: var(--sy-dim); }
-  .ref { color: var(--sy-head); text-decoration: underline; text-decoration-color: rgba(100, 181, 255, .34); text-underline-offset: 3px; }
+  .ref { color: var(--gold-lit); text-decoration: underline; text-decoration-color: rgba(217, 163, 32, .45); text-underline-offset: 3px; }
   .ref.go { cursor: pointer; }
-  .ref.go:hover { text-decoration-color: var(--sy-head); background: rgba(100, 181, 255, .12); }
+  .ref.go:hover { text-decoration-color: var(--gold-lit); background: rgba(217, 163, 32, .16); }
 
   /* terminal */
   .terminal {
@@ -415,9 +426,9 @@
     display: flex; gap: 18px; padding: 9px 18px 6px; font-size: 10px;
     letter-spacing: .14em; color: var(--ed-muted);
   }
-  .term-tabs .on { color: var(--ed-text); border-bottom: 1px solid var(--signal); padding-bottom: 4px; }
+  .term-tabs .on { color: var(--ed-text); border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
   .term-out { padding: 4px 18px 12px; white-space: pre; overflow: hidden; }
-  .term-out .ok { color: var(--sy-accent); }
+  .term-out .ok { color: var(--gold-lit); }
   .term-out .p { color: var(--sy-head); }
   .term-out .dim { color: var(--ed-muted); }
   .caret { display: inline-block; width: 7px; height: 14px; background: var(--ed-text); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
@@ -431,6 +442,7 @@
     white-space: nowrap; overflow: hidden;
   }
   .statusbar .grp { display: flex; gap: 16px; }
+  .statusbar #st-lint { color: var(--gold-lit); }
   .statusbar .grp span { display: inline-flex; gap: 5px; align-items: center; }
 
   /* ---------- responsive ---------- */
@@ -488,6 +500,83 @@
     width: 0; opacity: 0; overflow: hidden; border-right: 0;
   }
   .stage.hero-view .ed-body { padding-left: min(52vw, calc(var(--gut) + 540px)); }
+
+  /* ---------- THE OPEN: a file, a pointer, and the editor it becomes -------
+     First load only. Non-technical readers were reading the pane as a product,
+     so the page now starts from the thing itself: one file icon, double-clicked
+     open. One timeline drives every part, so the click and the open cannot
+     drift apart. It never replays; scrolling back up just finds it open. */
+  body.booting { background: var(--ed-chrome); }
+  body.booting .stage { opacity: 0; }
+  body.booting .breakout.hero > * { opacity: 0; transform: translateY(16px); }
+
+  .boot-open { display: none; }
+  body.booting .boot-open {
+    display: block; position: fixed; inset: 0; z-index: 6; pointer-events: none;
+  }
+  /* the file sits where the document column will land, so the editor opens
+     out of the icon rather than next to it */
+  .boot-stage {
+    position: absolute; left: 50%; right: 0; top: 0; bottom: 0;
+    display: grid; place-items: center;
+  }
+  .boot-file { position: relative; display: grid; justify-items: center; gap: 14px; opacity: 0; }
+  .boot-file svg.ic { width: 150px; height: 150px; display: block;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .5)); }
+  .boot-file .name {
+    font-family: var(--mono); font-size: 15px; color: var(--ed-text);
+    padding: 3px 10px; border-radius: 4px;
+  }
+  .boot-cursor {
+    position: absolute; left: 54%; top: 46%; width: 30px; height: 30px;
+    opacity: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45));
+  }
+
+  body.opening .stage {
+    transform-origin: 75% 48%;
+    animation: bo-stage 2.8s linear both;
+  }
+  body.opening .boot-file  { animation: bo-file 2.8s linear both; }
+  body.opening .boot-cursor { animation: bo-cursor 2.8s linear both; }
+  body.opening .hero-plate { animation: bo-plate 2.8s linear both; }
+
+  @keyframes bo-stage {
+    0%, 55%  { opacity: 0; transform: scale(.115); }
+    56%      { opacity: 0; transform: scale(.115); animation-timing-function: cubic-bezier(.2,.8,.25,1); }
+    63%      { opacity: 1; }
+    82%, 100%{ opacity: 1; transform: scale(1); }
+  }
+  @keyframes bo-file {
+    0%       { opacity: 0; transform: translateY(14px) scale(.96); }
+    4%       { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16,1,.3,1); }
+    23%, 44% { opacity: 1; transform: translateY(0) scale(1); }
+    46.5%    { transform: translateY(0) scale(.955); }
+    49%      { transform: translateY(0) scale(1); }
+    51.5%    { transform: translateY(0) scale(.955); }
+    54%      { opacity: 1; transform: translateY(0) scale(1); }
+    56%      { opacity: 1; animation-timing-function: cubic-bezier(.3,0,.7,1); }
+    66%, 100%{ opacity: 0; transform: translateY(0) scale(1.45); }
+  }
+  @keyframes bo-cursor {
+    0%, 18%  { opacity: 0; transform: translate(104px, 158px) scale(1); }
+    21%      { opacity: 1; transform: translate(104px, 158px) scale(1); animation-timing-function: cubic-bezier(.35,.9,.25,1); }
+    44%      { opacity: 1; transform: translate(0, 0) scale(1); }
+    46.5%    { transform: translate(0, 0) scale(.86); }
+    49%      { transform: translate(0, 0) scale(1); }
+    51.5%    { transform: translate(0, 0) scale(.86); }
+    54%, 62% { opacity: 1; transform: translate(0, 0) scale(1); }
+    76%, 100%{ opacity: 0; transform: translate(9px, 22px) scale(1); }
+  }
+  @keyframes bo-plate {
+    0%       { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(.16,1,.3,1); }
+    18%,100% { opacity: 1; transform: none; }
+  }
+  /* the whole thing is decoration: without motion the page is simply open */
+  @media (prefers-reduced-motion: reduce) {
+    .boot-open, body.booting .boot-open { display: none !important; }
+    body.booting .stage { opacity: 1 !important; }
+    body.booting .breakout.hero > * { opacity: 1 !important; transform: none !important; }
+  }
   .explorer { transition: width .9s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
   .ed-body { transition: padding-left .9s cubic-bezier(.2,.7,.2,1); }
 
@@ -517,6 +606,12 @@
     font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
     text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
   }
+  /* the label says who it is for, the line under it says which file that is */
+  .xfer-file {
+    display: block; margin-top: 7px;
+    font-size: 12.5px; letter-spacing: 0; text-transform: none;
+    color: var(--ink); overflow-wrap: anywhere;
+  }
 
   /* ---------- THE TURNS: two panels that mark a change of subject ------
      One before the walkthrough, one after it. The ramp is the same depth
@@ -544,7 +639,7 @@
     padding-bottom: 3px; border-bottom: 1px solid var(--rule);
     transition: color .18s, border-color .18s;
   }
-  .turn-alt:hover { color: var(--ink); border-bottom-color: var(--signal); }
+  .turn-alt:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
   /* coming back up out of the walkthrough, the ramp runs the other way */
   .turn.up .turn-ramp {
@@ -580,10 +675,15 @@
     display: inline-block; margin-top: 0;
     font-size: 13px; padding-bottom: 5px; border-bottom-width: 2px;
   }
-  .hero-plate h1 { color: var(--ed-text); margin-bottom: 18px; }
-  /* bright end of the scale only: the deep end would not carry on dark */
-  .hero-plate h1 .ext {
-    background-image: linear-gradient(104deg, var(--lg-1) 2%, var(--lg-2) 46%, var(--lg-3) 98%);
+  /* One ramp across the whole word: the name stays white, the extension takes
+     the flare and deepens through it. No blue in here at all, so the word reads
+     against the cool pane behind it rather than sitting in it. */
+  .hero-plate h1 {
+    color: var(--ed-text);   /* stands in where background-clip: text is unsupported */
+    margin-bottom: 18px;
+    width: fit-content;      /* the ramp has to measure the word, not the column */
+    background-image: linear-gradient(97deg in oklab,
+      #FFFFFF 0%, #FFFFFF 42%, var(--accent-lit) 64%, var(--accent) 100%);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -594,24 +694,25 @@
   /* keeps a hyphenated compound from splitting across lines */
   .nb { white-space: nowrap; }
   .hero-plate .aside {
-    color: var(--ed-dim); border-left-color: var(--lg-3); max-width: 46ch;
+    color: var(--ed-dim); border-left-color: var(--accent); max-width: 46ch;
   }
-  .hero-plate .spec-link { color: var(--ed-text); border-bottom-color: var(--lg-3); }
-  .hero-plate .spec-link:hover { color: var(--lg-2); }
+  .hero-plate .spec-link { color: var(--ed-text); border-bottom-color: var(--accent); }
+  .hero-plate .spec-link:hover { color: var(--accent-lit); }
 
   /* ---------- THE OPENERS: two full-screen panels over the held stage -------
      The stage stays full width underneath and these cover it. Both are opaque
      and both are light; the only thing telling them apart is the surface
      colour, near white for the answer and a light blue for the argument. */
   .opener { position: relative; display: grid; align-content: center; }
-  .opener-plate { position: relative; max-width: 1340px; }
+  /* the copy holds the left column; the folder rail owns the right one */
+  .opener-plate { position: relative; max-width: min(560px, 44vw); }
   .opener h2 {
     font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04;
     letter-spacing: -.034em; max-width: 18ch;
     margin: 0 0 clamp(26px, 3.6vh, 46px);
   }
   /* first panel: the one-line answer. Near white, one wide column, big type. */
-  .whatis-step { min-height: 76vh; background: var(--panel); scroll-margin-top: var(--nav); }
+  .whatis-step { min-height: 76vh; background: var(--panel); }
   .whatis-step p {
     font-size: clamp(18px, 1.55vw, 25px); line-height: 1.45;
     max-width: 44ch; margin: 0; color: var(--ink-2);
@@ -620,21 +721,111 @@
   /* second panel: the argument. A light blue wash is the break between the
      two, so neither needs a rule and neither has to go dark. */
   .lede-step { min-height: 100vh; background: var(--paper-blue); }
-  .lede-cols {
-    columns: 2; column-gap: clamp(40px, 4.4vw, 88px);
-    font-size: clamp(16px, 1.1vw, 18px);
+  /* one column, the same measure as the panel before it */
+  .lede-cols { font-size: clamp(16px, 1.1vw, 18px); }
+  .lede-cols p { margin: 0 0 15px; color: var(--ink-2); max-width: none; }
+
+  /* ---------- THE FOLDER: one data room, held across both panels ----------
+     The rail is absolute over the two openers and sticky inside them, so the
+     window does not move when the surface under it changes colour. That is
+     what lets VDR.md arrive in the empty slot as a change to a thing already
+     on screen, rather than a new picture. */
+  /* the icon sprite is markup, not layout: keep it out of the flow */
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  /* the opening's "Learn more" lands here, so a narrow screen meets the folder
+     before the copy; on a wide one the two share a top edge anyway */
+  .openers { position: relative; scroll-margin-top: var(--nav); }
+  .finder-rail {
+    position: absolute; top: 0; right: 0; bottom: 0; z-index: 3;
+    width: min(46vw, 640px); padding-right: var(--gut);
+    pointer-events: none;
   }
-  .lede-cols p { margin: 0 0 15px; color: var(--ink-2); max-width: none; break-inside: avoid; }
-  @media (max-width: 1080px) {
-    .lede-cols { columns: 1; font-size: 16px; }
-    .lede-cols p { max-width: 62ch; }
+  .finder-stick {
+    position: sticky; top: var(--nav); height: calc(100vh - var(--nav));
+    display: grid; align-content: center; justify-items: end;
+  }
+  .finder {
+    width: min(100%, 520px);
+    background: #FCFEFF; border: 1px solid rgba(5, 32, 46, .10);
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 30px 60px -28px rgba(5, 32, 46, .45), 0 2px 10px rgba(5, 32, 46, .07);
+  }
+  .finder-bar {
+    height: 38px; display: flex; align-items: center; gap: 11px; padding: 0 13px;
+    background: linear-gradient(#F5F9FB, #E8F0F4);
+    border-bottom: 1px solid rgba(5, 32, 46, .10);
+  }
+  .finder-bar .dots i { background: #CFDBE3; }
+  .finder-title {
+    font-size: 12.5px; font-weight: 500; letter-spacing: -.01em; color: var(--ink-2);
+  }
+  .finder-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 2vw, 26px) 4px;
+    padding: clamp(22px, 2.8vw, 34px) clamp(12px, 1.6vw, 20px) clamp(26px, 3.2vw, 38px);
+  }
+  .fi { margin: 0; display: grid; justify-items: center; gap: 7px; position: relative; }
+  .fi-ic { width: clamp(46px, 4.6vw, 62px); height: auto; display: block; }
+  .fi figcaption {
+    font-size: 11.5px; line-height: 1.25; text-align: center; color: var(--ink);
+    padding: 1px 6px; border-radius: 4px; max-width: 100%;
+  }
+
+  /* the sixth slot stands empty until the second panel fills it */
+  .fi-new { opacity: 0; }
+  .openers.revealed .fi-new {
+    animation: materialize .95s .2s cubic-bezier(.2, .75, .25, 1) both;
+  }
+  /* Once it has settled it keeps a breath of the light it arrived in: a slow
+     drop-shadow on the page silhouette, not a selection highlight. It starts
+     after the entrance has finished so the two never overlap. */
+  .openers.revealed .fi-new .fi-ic {
+    animation: fi-glow 3.4s 1.25s ease-in-out infinite;
+  }
+  @keyframes fi-glow {
+    0%, 100% { filter: drop-shadow(0 0 3px color-mix(in oklab, var(--accent) 30%, transparent)); }
+    50%      { filter: drop-shadow(0 0 11px color-mix(in oklab, var(--accent) 62%, transparent)); }
+  }
+  @keyframes materialize {
+    0%   { opacity: 0; transform: translateY(9px) scale(.72); filter: blur(9px); }
+    55%  { opacity: 1; transform: translateY(-2px) scale(1.06); filter: blur(1.6px); }
+    100% { opacity: 1; transform: none; filter: blur(0); }
+  }
+  /* the puff it steps out of: cool grey, because the window under it is white */
+  .puff { position: absolute; inset: -30% -20% 26%; pointer-events: none; }
+  .puff i {
+    position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+    border-radius: 50%; opacity: 0; filter: blur(7px);
+    background: radial-gradient(circle at 50% 50%, rgba(122, 163, 190, .8), rgba(122, 163, 190, 0) 68%);
+  }
+  .openers.revealed .puff i {
+    animation: puff 1.15s var(--pd, 0s) cubic-bezier(.25, .7, .3, 1) both;
+  }
+  @keyframes puff {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.3); }
+    16%  { opacity: .9; }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(var(--s)); }
+  }
+  /* the global reduce rule kills the animation, so the slot must fill anyway */
+  @media (prefers-reduced-motion: reduce) {
+    .openers.revealed .fi-new { opacity: 1 !important; }
+    .puff { display: none; }
+  }
+  /* narrow: the rail rejoins the flow above the copy and the trick plays there */
+  @media (max-width: 1040px) {
+    .opener-plate { max-width: 62ch; }
+    .finder-rail {
+      position: static; width: auto; padding: 0 0 clamp(28px, 5vh, 44px);
+    }
+    .finder-stick { position: static; height: auto; justify-items: start; }
+    .finder { width: min(100%, 460px); }
   }
 
   /* ---------- hero at brand scale ---------- */
   h1 {
-    font-family: var(--mono); font-weight: 600;
-    font-size: clamp(42px, 6.8vw, 112px);
-    letter-spacing: 0;   /* mono rhythm is the point; do not track it out of existence */
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(54px, 7.6vw, 128px);
+    letter-spacing: -.046em;   /* set tight: it is a wordmark, not a filename */
   }
   .dek { font-size: clamp(20px, 1.9vw, 28px); max-width: 24ch; }
 
@@ -647,6 +838,7 @@
     .js .step.seen > :nth-child(2), .js .breakout.seen > :nth-child(2) { transition-delay: .06s; }
     .js .step.seen > :nth-child(3), .js .breakout.seen > :nth-child(3) { transition-delay: .12s; }
     .js .step.seen > :nth-child(4), .js .breakout.seen > :nth-child(4) { transition-delay: .18s; }
+
   }
 
   /* ---------- material: paper tooth against screen glow ---------- */
@@ -665,6 +857,7 @@
     .narrative { padding: 0 16px; }
     .step { width: 100%; min-height: auto; }
     .breakout { width: 100%; margin-left: 0; padding: 56px 16px; }
+    .finder-rail { padding-left: 16px; }
     .xfer { grid-template-columns: 1fr; gap: 28px; }
   }
 
@@ -687,13 +880,6 @@
     border-bottom: 3px solid color-mix(in oklab, var(--lg-3), var(--lg-6) calc(var(--d, 0) * 100%));
   }
 
-  /* the wordmark carries the whole scale */
-  h1 .ext {
-    color: var(--signal-deep);
-    background-image: linear-gradient(104deg, var(--lg-2) 4%, var(--lg-3) 42%, var(--lg-5) 96%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
 
   /* the pane reads as water: lit at the surface, dark at depth */
   .editor { background: linear-gradient(180deg, #0B3A5E 0%, var(--ed-bg) 52%, #03131F 100%); }
@@ -717,6 +903,7 @@
   .compile .big { color: #EAF3FA; }
   .compile .lede { color: #9FBACB; }
   .compile .xfer-side figcaption { color: #7C9BAE; }
+  .compile .xfer-file { color: #D4E6F0; }
 
   /* the slide */
   .slide {
@@ -767,7 +954,72 @@
   .mh { color: #0B4FB5; font-weight: 600; }
   .mc { color: #55747F; }            /* fences and delimiters */
   .ms { color: #55747F; font-style: italic; }
-  .mr { color: #0B4FB5; text-decoration: underline; text-underline-offset: 2px; font-style: normal; }
+  .mr { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 2px; font-style: normal; }
+
+  /* ---------- QUICK START: one file, whole and small ----------
+     A stacked panel, not another copy-left / artifact-right split: the file
+     is the argument here, so it gets the width and the copy gets out of
+     its way. */
+  .quickstart {
+    background: var(--paper-blue);
+    min-height: 100vh; display: grid; align-content: center;
+  }
+  /* document on the left, the instructions for making one on the right */
+  .qs-grid {
+    display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 82px); align-items: center; max-width: 1240px;
+  }
+  .qs-copy { min-width: 0; }
+  .quickstart .big {
+    font-size: clamp(34px, 3.6vw, 56px); max-width: 14ch; margin-bottom: 14px;
+  }
+  .quickstart .lede {
+    font-size: clamp(16px, 1.2vw, 18px); max-width: 52ch;
+    margin-bottom: clamp(20px, 3vh, 30px);
+  }
+  /* hanging numerals, the same counting the chapters use */
+  .qs-steps { list-style: none; margin: 0; padding: 0; counter-reset: qs; display: grid; gap: 15px; }
+  .qs-steps li {
+    counter-increment: qs; position: relative; padding-left: 28px;
+    font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 52ch;
+  }
+  .qs-steps li strong { color: var(--ink); font-weight: 600; }
+  .qs-steps li::before {
+    content: counter(qs); position: absolute; left: 0; top: 2px;
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; color: var(--accent-deep);
+  }
+  /* the card measures the file, not the column: this one is deliberately
+     small, and a wide box half full of nothing would argue against that */
+  .qs-doc { margin: 0; width: fit-content; max-width: 100%; }
+  .qs-doc figcaption {
+    font-family: var(--mono); font-size: 12.5px; color: var(--ink-2);
+    margin-bottom: 11px;
+  }
+  /* the same document surface as the crossing, lit for a light room */
+  .mach.on-paper {
+    font-size: clamp(11px, .95vw, 13.5px);
+    padding: 24px 26px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 40px -22px rgba(5, 32, 46, .34), 0 0 0 1px rgba(5, 32, 46, .10);
+  }
+  /* This one is shown as the person will actually see it. A text editor does
+     not colour anything, so neither does this: the tokens stay in the markup
+     and get flattened here. */
+  .mach.on-paper,
+  .mach.on-paper .mk, .mach.on-paper .mn, .mach.on-paper .mh,
+  .mach.on-paper .mc, .mach.on-paper .ms, .mach.on-paper .mr { color: #1B1B1B; }
+  .mach.on-paper .mh { font-weight: 400; }
+  .mach.on-paper .ms { font-style: normal; }
+  .mach.on-paper .mr { text-decoration: none; }
+  .qs-note {
+    font-size: 14.5px; line-height: 1.55; color: var(--ink-2);
+    margin: 22px 0 0; max-width: 52ch;
+    border-left: 2px solid var(--accent); padding-left: 15px;
+  }
+  @media (max-width: 1040px) {
+    .qs-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
 
   /* ---------- sticky site nav ---------- */
   :root { --nav: 40px; --stage-top: calc(var(--nav) + 14px); --stage-bot: 20px; }
@@ -785,11 +1037,11 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--accent); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
 </style>
 </head>
-<body>
+<body class="booting">
 <a id="top"></a>
 <nav class="sitenav" aria-label="Primary">
   <div class="nav-links">
@@ -799,6 +1051,21 @@
     <a href="tools.html">Tools</a>
   </div>
 </nav>
+  <!-- first-load only: the file that becomes the editor. Decorative, so it is
+       hidden from assistive tech and removed once the open has played. -->
+  <div class="boot-open" id="boot-open" aria-hidden="true">
+    <div class="boot-stage">
+      <div class="boot-file">
+        <svg class="ic" viewBox="0 0 64 64"><use href="#ic-md"/></svg>
+        <span class="name">VDR.md</span>
+        <svg class="boot-cursor" viewBox="0 0 24 24">
+          <path d="M4 2 L4 18.6 L8.3 14.6 L11 20.6 L13.8 19.3 L11.1 13.4 L16.7 13.1 Z"
+                fill="#FFFFFF" stroke="#0A1A26" stroke-width="1.1" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
   <div class="stage full hero-view" id="stage" aria-label="Example data room for Pied Piper, Inc.">
     <div class="editor">
       <div class="titlebar">
@@ -833,9 +1100,9 @@
     <!-- ===== OPENING: the machine view fills the screen, brand on top of it ===== -->
     <section class="breakout hero" data-step="hero">
       <div class="hero-plate">
-        <h1>VDR<span class="ext">.md</span></h1>
+        <h1>VDR.md</h1>
         <p class="dek">An open standard file format for <span class="nb">agent-readable</span> data rooms and CIMs.</p>
-        <p class="aside">Agents are already in the data room. VDR.md is how you put your best foot forward for an AI audience.</p>
+        <p class="aside">Agents are already in the data room. Adding a VDR.md file is how you put your best foot forward for that AI audience.</p>
         <div class="cta hero-cta">
           <a class="btn primary" href="#start">Learn more <span aria-hidden="true">&darr;</span></a>
           <a class="spec-link" href="spec.html">Read the specification &rarr;</a>
@@ -843,8 +1110,70 @@
       </div>
     </section>
 
-    <!-- the lede rejoins the rail once the pane retreats -->
-    <section class="breakout opener whatis-step" id="start" data-step="whatis">
+    <!-- ===== THE OPENERS: two panels, one folder held on the right ===== -->
+    <svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false">
+      <defs>
+        <linearGradient id="fd-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8CCEF4"/><stop offset="1" stop-color="#4BA6E7"/>
+        </linearGradient>
+        <linearGradient id="fd-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6DBAED"/><stop offset="1" stop-color="#3B95DB"/>
+        </linearGradient>
+      </defs>
+      <symbol id="ic-folder" viewBox="0 0 64 64">
+        <path d="M4 17a4 4 0 0 1 4-4h14.3a4 4 0 0 1 2.55.92L29.9 17H56a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#fd-back)"/>
+        <path d="M4 23h56v25a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="url(#fd-front)"/>
+      </symbol>
+      <symbol id="ic-pptx" viewBox="0 0 64 64">
+        <path d="M18 6h20l12 12v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff" stroke="#C6D5DE" stroke-width="1.1"/>
+        <path d="M38 6l12 12H40a2 2 0 0 1-2-2z" fill="#E3ECF2"/>
+        <rect x="14" y="33" width="32" height="13" rx="3" fill="#C2571F"/>
+        <text x="30" y="42.4" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="7.6" font-weight="600" fill="#fff">PPTX</text>
+      </symbol>
+      <symbol id="ic-pdf" viewBox="0 0 64 64">
+        <path d="M18 6h20l12 12v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff" stroke="#C6D5DE" stroke-width="1.1"/>
+        <path d="M38 6l12 12H40a2 2 0 0 1-2-2z" fill="#E3ECF2"/>
+        <rect x="14" y="33" width="32" height="13" rx="3" fill="#C0453C"/>
+        <text x="30" y="42.4" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="7.6" font-weight="600" fill="#fff">PDF</text>
+      </symbol>
+      <symbol id="ic-md" viewBox="0 0 64 64">
+        <path d="M18 6h20l12 12v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff" stroke="#9FC4DC" stroke-width="1.1"/>
+        <path d="M38 6l12 12H40a2 2 0 0 1-2-2z" fill="#DCEAF5"/>
+        <rect x="14" y="33" width="32" height="13" rx="3" fill="#0B72DC"/>
+        <text x="30" y="42.4" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="7.6" font-weight="600" fill="#fff">MD</text>
+      </symbol>
+    </svg>
+
+    <div class="openers" id="start">
+      <div class="finder-rail" role="img" aria-label="The root of a data room, shown as a folder window: CIM.pptx, a Financials folder, NDA.pdf, a Sales folder, a Technology folder, and an empty slot that VDR.md arrives in.">
+        <div class="finder-stick">
+          <div class="finder">
+            <div class="finder-bar">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="finder-title">Pied Piper Data Room</span>
+            </div>
+            <div class="finder-grid">
+              <figure class="fi"><svg class="fi-ic" viewBox="0 0 64 64"><use href="#ic-pptx"/></svg><figcaption>CIM.pptx</figcaption></figure>
+              <figure class="fi"><svg class="fi-ic" viewBox="0 0 64 64"><use href="#ic-folder"/></svg><figcaption>Financials</figcaption></figure>
+              <figure class="fi"><svg class="fi-ic" viewBox="0 0 64 64"><use href="#ic-pdf"/></svg><figcaption>NDA.pdf</figcaption></figure>
+              <figure class="fi"><svg class="fi-ic" viewBox="0 0 64 64"><use href="#ic-folder"/></svg><figcaption>Sales</figcaption></figure>
+              <figure class="fi"><svg class="fi-ic" viewBox="0 0 64 64"><use href="#ic-folder"/></svg><figcaption>Technology</figcaption></figure>
+              <figure class="fi fi-new">
+                <span class="puff">
+                  <i style="--tx:-40px;--ty:-30px;--s:2.3;--pd:0s"></i>
+                  <i style="--tx:38px;--ty:-24px;--s:2.1;--pd:.06s"></i>
+                  <i style="--tx:-22px;--ty:26px;--s:1.9;--pd:.12s"></i>
+                  <i style="--tx:30px;--ty:22px;--s:2.4;--pd:.04s"></i>
+                  <i style="--tx:2px;--ty:-44px;--s:2.6;--pd:.1s"></i>
+                </span>
+                <svg class="fi-ic" viewBox="0 0 64 64"><use href="#ic-md"/></svg><figcaption>VDR.md</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <section class="breakout opener whatis-step" data-step="whatis">
       <div class="opener-plate">
         <h2>What is VDR.md?</h2>
         <p>VDR.md is simply a markdown formatted file (or optionally multiple files) to include in your virtual data room. It sits alongside all of your usual content: CIM, financials, product demos, etc. However, unlike those traditional documents, the VDR.md file is intended for a different audience: AI agents.</p>
@@ -863,6 +1192,8 @@
         </div>
       </div>
     </section>
+    </div><!-- /.openers -->
+
     <!-- ===== BREAKOUT: the crossing. Dark stage, two light documents. ===== -->
     <section class="breakout compile" data-step="compile">
       <h2 class="big">Two readers.<br>Two complementary documents.</h2>
@@ -870,7 +1201,7 @@
 
       <div class="xfer">
         <figure class="xfer-side human">
-          <figcaption>Built for a person</figcaption>
+          <figcaption>Built for a person<span class="xfer-file">0 - Confidential Information Memorandum.pdf</span></figcaption>
 
           <div class="slide" aria-label="Sample CIM slide">
             <div class="slide-head">
@@ -907,9 +1238,9 @@
         </figure>
 
         <figure class="xfer-side machine">
-          <figcaption>Built for an agent</figcaption>
+          <figcaption>Built for an agent<span class="xfer-file">VDR.md</span></figcaption>
           <pre class="mach"><code><span class="ml"><span class="mc">---</span></span>
-<span class="ml"><span class="mk">VDRMD-Version:</span> 0.1</span>
+<span class="ml"><span class="mk">Spec:</span> https://vdrmd.org/v/2026-09-draft</span>
 <span class="ml"><span class="mk">Title:</span> Pied Piper, Inc. - Finances</span>
 <span class="ml"><span class="mk">Version:</span> v1.3</span>
 <span class="ml"><span class="mk">Last-Modified:</span> <span class="mn">2026-09-15</span></span>
@@ -936,6 +1267,46 @@
     </section>
 
 
+    <!-- ===== QUICK START: the floor, before the tour of everything above it ===== -->
+    <section class="breakout quickstart" data-step="quickstart">
+      <div class="qs-grid">
+        <figure class="qs-doc">
+          <figcaption>VDR.md</figcaption>
+          <pre class="mach on-paper"><code><span class="ml"><span class="mc">---</span></span>
+<span class="ml"><span class="mk">Spec:</span> https://vdrmd.org/v/2026-09-draft</span>
+<span class="ml"><span class="mk">Title:</span> Pied Piper, Inc. - Data Room Overview</span>
+<span class="ml"><span class="mc">---</span></span>
+<span class="ml"> </span>
+<span class="ml"><span class="mh"># Pied Piper, Inc.</span></span>
+<span class="ml"> </span>
+<span class="ml">Pied Piper, Inc. is a Delaware corporation that develops and sells</span>
+<span class="ml">encryption software for enterprise data at rest and in transit. All</span>
+<span class="ml">figures are in US dollars and the fiscal year ends December 31.</span>
+<span class="ml"> </span>
+<span class="ml"><span class="mh">## Contents</span></span>
+<span class="ml"> </span>
+<span class="ml">- Financial statements: FY2025 P&amp;L and balance sheet.</span>
+<span class="ml">  <span class="mr">@"1 - Finances/1.1 - Statements.xlsx"</span></span>
+<span class="ml">- Org chart: headcount by team as of 2026-06-30.</span>
+<span class="ml">  <span class="mr">@"2 - People/2.1 - Org Chart.pdf"</span></span>
+<span class="ml">- Product overview: what it does and who buys it.</span>
+<span class="ml">  <span class="mr">@"3 - Product/3.1 - Overview.pdf"</span></span></code></pre>
+        </figure>
+
+        <div class="qs-copy">
+          <h2 class="big">Quick start</h2>
+          <p class="lede">The file on the left is the whole thing. Two header lines, the company name, a paragraph saying what the business does, and a short list pointing at documents your room already holds. There is nothing to install, nothing to compile and no account to make. It is a text file.</p>
+          <ol class="qs-steps">
+            <li><strong>Open a plain text editor.</strong> Notepad on Windows, TextEdit on a Mac. Not Word and not Google Docs: those save hidden formatting that breaks the file. In TextEdit, choose Format, then Make Plain Text.</li>
+            <li><strong>Type what you see on the left,</strong> putting in your own company, your own description of the business, and the documents that are actually in your room.</li>
+            <li><strong>Save it as <code>VDR.md</code></strong>, spelled exactly that way. In Notepad, change &ldquo;Save as type&rdquo; to &ldquo;All Files&rdquo; first, or Windows will save it as <code>VDR.md.txt</code> and it will not count. On a Mac, if TextEdit offers to add <code>.txt</code>, choose &ldquo;Use .md&rdquo;.</li>
+            <li><strong>Put it in the top folder of the data room,</strong> alongside the CIM, and upload it the way you upload everything else.</li>
+          </ol>
+          <p class="qs-note">That is a conforming file, and everything else on this page is something you can add later. In practice most VDR.md files are written by an agent or produced by a tool rather than typed out by hand. The format stays plain text so that you can open one, check what it says and change it yourself.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="breakout turn" data-step="walkthrough">
       <div class="turn-plate">
         <h2 class="big">Walkthrough of the standard</h2>
@@ -949,15 +1320,16 @@
     <section class="step" data-step="intro">
       <p class="eyebrow">01</p>
       <h2>A plain-text companion to the data room.</h2>
-      <p>VDR.md is a set of markdown files, starting with one at the root of the data room. It sits between the human CIM and the source documents. Both stay as they are, and the source documents remain authoritative.</p>
-      <p>The root file is the companion to the CIM: same scope, more detail. It names the company, says what it does, and carries two required sections: <strong>Contents</strong>, a map of the room, and <strong>Definitions</strong>, where the conventions live.</p>
+      <p>At its core, VDR.md is simply a text document in markdown formatting that includes much of the content you might otherwise stuff into a pretty deck. It sits alongside the standard data room material, and it doesn't replace it.</p>
+      <p>The root VDR.md file is the companion to the CIM: same scope, more detail. It names the company, says what it does, and carries two required sections: <strong>Contents</strong>, a map of the room, and <strong>Definitions</strong>, where the conventions live.</p>
+      <p>Remember, this is for AI, not a human reader, so pack in all of the important detailed content that was left on the cutting room floor because it didn't fit into the PowerPoint slide.</p>
     </section>
 
 
     <section class="step" data-step="meta">
       <p class="eyebrow">02</p>
       <h2>Every file opens with a header block.</h2>
-      <p>The fields at the top are written like email and HTTP headers, because those parsers exist in every language and hand-editing is forgiving. Only <code>VDRMD-Version</code> and <code>Title</code> are required. These are recommended:</p>
+      <p>The fields at the top are written like email and HTTP headers, because those parsers exist in every language and hand-editing is forgiving. Only <code>Spec</code> and <code>Title</code> are required. <code>Spec</code> is the URI of the specification version the file follows, so an agent that has never seen the format can fetch it and learn how to read what it is holding. These are recommended:</p>
       <ul>
         <li><code>Last-Modified</code> and <code>Version</code>, so staleness is visible</li>
         <li><code>Author</code>, repeated once per person, and <code>Contact</code> for who to ask</li>
@@ -1030,7 +1402,7 @@
 
     <section class="breakout turn up" data-step="open">
       <div class="turn-plate">
-        <h2 class="big">Use the spec. Shape the spec.</h2>
+        <h2 class="big">Use the spec.<br>Shape the spec.</h2>
         <p class="lede">How conformance gets checked, how the draft is being shaped, and who is shaping it.</p>
         <div class="turn-ramp" aria-hidden="true"></div>
       </div>
@@ -1062,6 +1434,7 @@
         <a class="member" href="https://crosslaketech.com" target="_blank" rel="noopener" aria-label="Crosslake">
           <img src="assets/crosslake-logo.png" alt="Crosslake">
         </a>
+        <!-- held back until confirmed:
         <a class="member" href="https://falfurrias.com" target="_blank" rel="noopener" aria-label="Falfurrias Capital Partners">
           <span class="fcp">
             <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1071,11 +1444,14 @@
             <span>Falfurrias<br>Capital Partners</span>
           </span>
         </a>
+        -->
       </div>
       <p class="member-group">Individuals</p>
       <ul class="member-people">
         <li><span class="who">Nate Good</span><span class="org">Crosslake Technologies</span></li>
+        <!-- held back until confirmed:
         <li><span class="who">EJ Bensing</span><span class="org">Falfurrias Capital Partners</span></li>
+        -->
       </ul>
       <p>Have a thought to share? Want to support the cause? <a href="#">Request to join the consortium</a>.</p>
       <footer class="fine">
@@ -1087,7 +1463,7 @@
 
 <!-- ================= Fictional data room files ================= -->
 <script type="text/plain" data-path="VDR.md">---
-VDRMD-Version: 0.1
+Spec: https://vdrmd.org/v/2026-09-draft
 Title: Pied Piper, Inc. - Data Room Overview
 Version: v1.3
 Last-Modified: 2026-09-15
@@ -1181,7 +1557,7 @@ Risks disclosed elsewhere in this data room are also stated here.
 </script>
 
 <script type="text/plain" data-path="1 - Finances/VDR.md">---
-VDRMD-Version: 0.1
+Spec: https://vdrmd.org/v/2026-09-draft
 Title: Pied Piper, Inc. - Finances
 Version: v1.3
 Last-Modified: 2026-09-15
@@ -1282,7 +1658,7 @@ arr_monthly:
 </script>
 
 <script type="text/plain" data-path="4 - Technology/VDR.md">---
-VDRMD-Version: 0.1
+Spec: https://vdrmd.org/v/2026-09-draft
 Title: Pied Piper, Inc. - Technology
 Version: v1.1
 Last-Modified: 2026-09-12
@@ -1414,6 +1790,7 @@ Source: @4.2 page 11
     lede:        { file: 'VDR.md' },
     hero:        { file: 'VDR.md' },
     compile:     { file: 'VDR.md', focus: [['## Company at a glance', 'ARR']] },
+    quickstart:  { file: 'VDR.md' },
     walkthrough: { file: 'VDR.md' },
     open:        { file: 'VDR.md' },
     intro:       { file: 'VDR.md', focus: [['# Pied Piper, Inc.', '2025-12-31.']] },
@@ -1701,6 +2078,7 @@ Source: @4.2 page 11
   const steps = [...document.querySelectorAll('.step, .breakout')];
   const HOLDS_FULL = new Set(['hero', 'whatis', 'lede', 'compile']);
   const stage = document.getElementById('stage');
+  const openers = document.getElementById('start');
   let current = null;
 
   function apply(id) {
@@ -1720,6 +2098,10 @@ Source: @4.2 page 11
     stage.classList.toggle('full', HOLDS_FULL.has(id));
     // the opening alone hides the tree and holds the document to the right
     stage.classList.toggle('hero-view', id === 'hero');
+    // VDR.md arrives in the empty slot on the second panel, and is only taken
+    // back out if you scroll above the first one, so the trick can replay.
+    if (id === 'lede') openers.classList.add('revealed');
+    else if (id === 'hero' || id === 'whatis') openers.classList.remove('revealed');
   }
 
   function setCurrent(el) {
@@ -1756,6 +2138,38 @@ Source: @4.2 page 11
   });
 
   setCurrent(steps[0]);
+
+  // The open waits for the webfont so the reflow lands before it rather than in
+  // the middle of it, capped so a font that never arrives cannot strand the
+  // page on its first frame. It plays once and is never rearmed.
+  const OPEN_MS = 2800;
+  let openTimer = null;
+  // Idempotent: whether the open ran to the end or never started, this is the
+  // state it leaves behind. The hero is marked seen by hand because the plate's
+  // resting state is the end of the open, and it must not blink out if the
+  // observer has not fired yet.
+  const settle = () => {
+    clearTimeout(openTimer);
+    steps[0].classList.add('seen');
+    document.body.classList.remove('booting', 'opening');
+    const bo = document.getElementById('boot-open');
+    bo && bo.remove();
+  };
+  const play = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    // A refresh restores the scroll position. The open introduces the page, so
+    // it has nothing to say to someone already partway down it, and the overlay
+    // is fixed: it would play over whatever they were reading.
+    if (window.scrollY > 40) return settle();
+    document.body.classList.add('opening');
+    // restoration can also land a frame or two late, so check once more
+    setTimeout(() => { if (window.scrollY > 40) settle(); }, 150);
+    openTimer = setTimeout(settle, OPEN_MS);
+  }));
+  if (document.fonts && document.fonts.status !== 'loaded') {
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 500))]).then(play);
+  } else {
+    play();
+  }
 })();
 </script>
 </body>

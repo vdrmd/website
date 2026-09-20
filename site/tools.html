@@ -41,7 +41,7 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: #CE2361; }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
 
   .term {
@@ -51,7 +51,7 @@
     overflow-x: auto; white-space: pre; box-shadow: 0 22px 52px -28px rgba(5,32,46,.6);
   }
   .term .p { color: #648597; }
-  .term .ok { color: #2FD3C0; }  /* teal stays the accent: pass states only */
+  .term .ok { color: #F0C860; }  /* gold marks a checked result, as it does site-wide */
   .term .wa { color: #B8D9F2; }
   .term .fi { color: #EAF3FA; font-weight: 600; }
 
@@ -116,7 +116,7 @@
     <div class="term"><span class="p">$</span> npx vdrmd:lint <span class="p">"1 - Finances/VDR.md"</span>
 
 <span class="fi">1 - Finances/VDR.md</span>
-  <span class="ok">ok</span>   header block   VDRMD-Version and Title present, 9 fields parsed
+  <span class="ok">ok</span>   header block   Spec and Title present, 9 fields parsed
   <span class="ok">ok</span>   references     4 resolved, 0 unresolved
   <span class="ok">ok</span>   figures        2 figures, each with a source line and one fenced block
   <span class="wa">warn</span> best practice  Figure 1.1 title states no unit or period (R8.6)
@@ -126,7 +126,7 @@
 
     <h3>What it checks</h3>
     <ul class="checks">
-      <li><span class="rule">R3.1-3.7</span><span>The header block parses as header fields rather than YAML, carries VDRMD-Version and Title, and repeats only the fields allowed to repeat.</span></li>
+      <li><span class="rule">R3.1-3.7</span><span>The header block parses as header fields rather than YAML, carries Spec and Title, and repeats only the fields allowed to repeat.</span></li>
       <li><span class="rule">R6.1-6.5</span><span>Every <code>@</code> reference resolves to a file or folder that exists in the room, with exact path comparison.</span></li>
       <li><span class="rule">R7.1-7.4</span><span>Source lines are well formed and point at source documents rather than at other VDR.md files.</span></li>
       <li><span class="rule">R8.1-8.7</span><span>Figures carry a unique id, a source line directly beneath the heading, and exactly one fenced block that parses as its declared format.</span></li>

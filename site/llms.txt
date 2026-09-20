@@ -14,15 +14,17 @@ better input.
 Every VDR.md file opens with a header block: `Field-Name: value` fields in the
 style of email and HTTP headers (RFC 5322, RFC 9110), fenced by `---` so that
 Markdown renderers hide it. The block is deliberately **not** YAML, and a YAML
-parser must not be applied to it. Only `VDRMD-Version` and `Title` are required.
+parser must not be applied to it. Only `Spec` and `Title` are required. `Spec`
+carries the URI of the specification version the file follows, which an agent
+meeting the format for the first time can fetch to learn how to read the file.
 References to other files use `@"path"` or `@<index>`. Data is written as
 figures: a `### Figure <id>: <title>` heading, a `Source:` line naming the
 source document, then exactly one fenced block. Terms are settled at the foot
 of a file with ordinary CommonMark link reference definitions.
 
-The specification is a Working Draft, version 0.1.0, dated 2026-09-19. It may
-change in ways that are not backward compatible. Pied Piper, Inc. is fictional
-and is used for every example on this site.
+The specification is a Working Draft, `https://vdrmd.org/v/2026-09-draft`,
+dated 2026-09-19. It may change in ways that are not backward compatible. Pied
+Piper, Inc. is fictional and is used for every example on this site.
 
 ## Specification
 

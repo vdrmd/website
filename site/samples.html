@@ -13,7 +13,19 @@
      from index.html so the two stay one product, not two designs. */
   :root {
     --lg-3: #0FA2E8; --lg-5: #0B4FB5;
-    --signal: var(--lg-3);
+    /* ── ACCENT: deep rose, and gold for provenance ──────────
+       Same system as the overview page. Rose means VDR.md itself and the
+       actions that lead to it; gold marks what has been sourced or checked.
+       The two names below are kept as aliases so the rules further down do
+       not each have to be rewritten. */
+    --accent: #CE2361;
+    --accent-lit: #EE7BA0;
+    --accent-deep: #9A1145;
+    --on-accent: #FFFFFF;
+    --gold: #D9A320;
+    --gold-lit: #F0C860;
+    --gold-deep: #6F5200;
+    --signal: var(--accent);
 
     --ed-chrome: #03121F;
     --ed-side: #041826;
@@ -29,7 +41,6 @@
     --sy-key: #7FA8C8;    /* field names, yaml keys - steel */
     --sy-num: #B8D9F2;    /* numbers, dates - pale blue */
     --sy-str: #9FB3BF;    /* values - cool gray */
-    --sy-accent: #2FD3C0; /* teal. Accent only: list markers, pass states. */
     --sy-dim: #3A5C72;
     --sy-bold: #E8F3FA;
 
@@ -61,7 +72,7 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--accent); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
 
   /* ---------- editor shell ---------- */
@@ -198,13 +209,13 @@
   .t-str { color: var(--sy-str); }
   .t-mut { color: var(--ed-muted); }
   .t-b { color: var(--sy-bold); font-weight: 600; }
-  .t-bul { color: var(--sy-accent); }
+  .t-bul { color: var(--sy-key); }
   .t-fence { color: var(--sy-dim); }
-  .t-src { color: var(--ed-muted); font-style: italic; }
+  .t-src { color: var(--gold); font-style: italic; }
   .t-code { color: var(--sy-num); }
-  .ref { color: var(--sy-head); text-decoration: underline; text-decoration-color: rgba(100, 181, 255, .34); text-underline-offset: 3px; }
+  .ref { color: var(--gold-lit); text-decoration: underline; text-decoration-color: rgba(217, 163, 32, .45); text-underline-offset: 3px; }
   .ref.go { cursor: pointer; }
-  .ref.go:hover { text-decoration-color: var(--sy-head); background: rgba(100, 181, 255, .12); }
+  .ref.go:hover { text-decoration-color: var(--gold-lit); background: rgba(217, 163, 32, .16); }
 
   .statusbar {
     flex: none; height: 27px;
@@ -262,14 +273,14 @@
     </div>
 
     <div class="statusbar">
-      <span><b>VDR.md</b> &nbsp;0.1</span>
+      <span><b>VDR.md</b> &nbsp;2026-09-draft</span>
       <span>3 files &nbsp;&middot;&nbsp; Markdown &nbsp;&middot;&nbsp; UTF-8 &nbsp;&middot;&nbsp; LF</span>
     </div>
   </div>
 </main>
 
 <script type="text/plain" data-path="VDR.md">---
-VDRMD-Version: 0.1
+Spec: https://vdrmd.org/v/2026-09-draft
 Title: Pied Piper, Inc. - Data Room Overview
 Version: v1.3
 Last-Modified: 2026-09-15
@@ -362,7 +373,7 @@ Risks disclosed elsewhere in this data room are also stated here.
   the Finances file"
 </script>
 <script type="text/plain" data-path="1 - Finances/VDR.md">---
-VDRMD-Version: 0.1
+Spec: https://vdrmd.org/v/2026-09-draft
 Title: Pied Piper, Inc. - Finances
 Version: v1.3
 Last-Modified: 2026-09-15
@@ -462,7 +473,7 @@ arr_monthly:
   and interns"
 </script>
 <script type="text/plain" data-path="4 - Technology/VDR.md">---
-VDRMD-Version: 0.1
+Spec: https://vdrmd.org/v/2026-09-draft
 Title: Pied Piper, Inc. - Technology
 Version: v1.1
 Last-Modified: 2026-09-12

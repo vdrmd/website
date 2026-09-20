@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VDR.md Specification</title>
-<meta name="description" content="VDR.md draft specification v0.1: an open standard for agent-readable data rooms and CIMs.">
+<meta name="description" content="VDR.md draft specification, 2026-09-draft: an open standard for agent-readable data rooms and CIMs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
@@ -19,8 +19,20 @@
     --lg-5: #0B4FB5;
     --lg-6: #0A2F63;
 
-    --signal: var(--lg-3);
-    --signal-deep: #0B4FB5;
+    /* ── ACCENT: deep rose, and gold for provenance ──────────
+       Same system as the overview page. Rose means VDR.md itself and the
+       actions that lead to it; gold marks what has been sourced or checked.
+       The two names below are kept as aliases so the rules further down do
+       not each have to be rewritten. */
+    --accent: #CE2361;
+    --accent-lit: #EE7BA0;
+    --accent-deep: #9A1145;
+    --on-accent: #FFFFFF;
+    --gold: #D9A320;
+    --gold-lit: #F0C860;
+    --gold-deep: #6F5200;
+    --signal: var(--accent);
+    --signal-deep: var(--accent-deep);
 
     --paper: #E2EEF2;
     --paper-2: #D2E4EA;
@@ -71,8 +83,8 @@
   }
   .toc .home b { font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: 0; }
   .toc .home b span {
-    color: var(--signal-deep);
-    background-image: linear-gradient(104deg, var(--lg-3), var(--lg-5));
+    color: var(--accent-deep);
+    background-image: linear-gradient(104deg, var(--accent) 5%, var(--accent-deep) 95%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .toc h2 {
@@ -95,8 +107,8 @@
   .doc { padding: 56px 0 120px; max-width: 760px; min-width: 0; }
   h1 { font-family: var(--sans); font-size: 42px; line-height: 1.1; letter-spacing: -.028em; font-weight: 700; margin: 0 0 20px; }
   h1 span {
-    color: var(--signal-deep);
-    background-image: linear-gradient(104deg, var(--lg-2) 2%, var(--lg-3) 40%, var(--lg-5) 96%);
+    color: var(--accent-deep);
+    background-image: linear-gradient(104deg, var(--accent-lit) 2%, var(--accent) 45%, var(--accent-deep) 96%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
   .meta {
@@ -149,7 +161,7 @@
   pre .c { color: var(--sy-dim); }
   pre .k { color: var(--sy-key); }
   pre .h { color: var(--sy-head); font-weight: 600; }
-  pre .r { color: var(--sy-head); }
+  pre .r { color: var(--gold-lit); }   /* @ references: provenance, not action */
   pre .bul { color: var(--sy-key); }
   pre .x { color: var(--sy-num); }
 
@@ -218,7 +230,7 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--accent); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
   body { padding-top: var(--nav); }
   .toc { height: calc(100vh - var(--nav)); top: var(--nav); }
@@ -248,7 +260,7 @@
 
   <dl class="meta">
     <dt>Status</dt><dd class="draft">Working Draft, open for comment</dd>
-    <dt>Version</dt><dd>0.1.0</dd>
+    <dt>Version</dt><dd><code>https://vdrmd.org/v/2026-09-draft</code></dd>
     <dt>Date</dt><dd>2026-09-19</dd>
     <dt>Editors</dt><dd>To be confirmed</dd>
     <dt>Comments</dt><dd>Venue to be announced</dd>
@@ -262,7 +274,7 @@
   <section id="status" data-toc="Status of this document">
     <h2>Status of this document</h2>
     <p>This is a <strong>Working Draft</strong>. It may change in ways that are not backward compatible. Implementers are encouraged to try it on real data rooms and send feedback.</p>
-    <p>Drafts advance through three maturity levels: <strong>Working Draft</strong> (0.x versions, changes freely), <strong>Candidate</strong> (feature complete, seeking implementations) and <strong>Final</strong> (1.0.0, changes only by new version). Examples throughout use Pied Piper, Inc., a fictional company.</p>
+    <p>Drafts advance through three maturity levels: <strong>Working Draft</strong> (dated, as <code>2026-09-draft</code>, changes freely), <strong>Candidate</strong> (feature complete, seeking implementations) and <strong>Final</strong> (numbered, as <code>1.0</code>, changes only by new version). Each carries its own version URI, and a file declares the one it was written against. Examples throughout use Pied Piper, Inc., a fictional company.</p>
   </section>
 
   <section id="s1" data-toc="Introduction" data-n="1">
@@ -356,14 +368,14 @@
       <div class="req"><span class="id">R3.1</span><p>The first line of the file <span class="kw">MUST</span> be <code>---</code>. The header block <span class="kw">MUST</span> end with a line containing only <code>---</code>, followed by a blank line.</p></div>
       <div class="req"><span class="id">R3.2</span><p>Each field <span class="kw">MUST</span> be written as <code>Field-Name: value</code> on one line. A value <span class="kw">MAY</span> be continued on the following lines by indenting them with at least one space; the continuation is joined to the value with a single space.</p></div>
       <div class="req"><span class="id">R3.3</span><p>Field names are case-insensitive and <span class="kw">SHOULD</span> be written in <code>Hyphenated-Title-Case</code>. Field order carries no meaning.</p></div>
-      <div class="req"><span class="id">R3.4</span><p>The header block <span class="kw">MUST</span> contain <code>VDRMD-Version</code> and <code>Title</code>. All other fields are <span class="kw">OPTIONAL</span>, and those marked recommended below <span class="kw">SHOULD</span> be present.</p></div>
+      <div class="req"><span class="id">R3.4</span><p>The header block <span class="kw">MUST</span> contain <code>Spec</code> and <code>Title</code>. All other fields are <span class="kw">OPTIONAL</span>, and those marked recommended below <span class="kw">SHOULD</span> be present.</p></div>
       <div class="req"><span class="id">R3.5</span><p>A field marked repeatable <span class="kw">MAY</span> appear more than once, once per value. Any other field <span class="kw">MUST NOT</span> appear more than once.</p></div>
       <div class="req"><span class="id">R3.6</span><p>Dates <span class="kw">MUST</span> be written as ISO 8601 [<a href="#refs">ISO8601</a>] (<code>2026-09-15</code>), not in the HTTP date format.</p></div>
       <div class="req"><span class="id">R3.7</span><p>Readers <span class="kw">MUST</span> ignore fields they do not recognize. New field names <span class="kw">SHOULD</span> be registered with this specification rather than invented per room, and <span class="kw">MUST NOT</span> use an <code>X-</code> prefix [<a href="#refs">RFC6648</a>].</p></div>
     </div>
     <div class="table-wrap"><table>
       <tr><th>Field</th><th>Req.</th><th>Value</th><th>Meaning</th></tr>
-      <tr><td><code>VDRMD-Version</code></td><td>Required</td><td>version</td><td>The version of this specification the file follows, for example <code>0.1</code>.</td></tr>
+      <tr><td><code>Spec</code></td><td>Required</td><td>URI</td><td>The version of this specification the file follows, as a URI under <code>https://vdrmd.org/v/</code>. See <a href="#s12">section 12</a>.</td></tr>
       <tr><td><code>Title</code></td><td>Required</td><td>text</td><td>A title that includes the full legal name of the company.</td></tr>
       <tr><td><code>Version</code></td><td>Recommended</td><td>text</td><td>The seller's version label for this file, for example <code>v1.3</code>. It <span class="kw">MUST</span> change whenever the content changes.</td></tr>
       <tr><td><code>Last-Modified</code></td><td>Recommended</td><td>date</td><td>The date the content was last changed.</td></tr>
@@ -381,7 +393,7 @@
       <div class="req"><span class="id">R3.8</span><p>A reader <span class="kw">SHOULD</span> treat a file whose <code>Expires</code> date has passed as stale, and <span class="kw">SHOULD</span> say so rather than silently relying on it.</p></div>
     </div>
 <pre><code><span class="c">---</span>
-<span class="k">VDRMD-Version</span>: 0.1
+<span class="k">Spec</span>: https://vdrmd.org/v/2026-09-draft
 <span class="k">Title</span>: Pied Piper, Inc. - Data Room Overview
 <span class="k">Version</span>: v1.3
 <span class="k">Last-Modified</span>: 2026-09-15
@@ -578,10 +590,14 @@ Source: <span class="r">@1.1</span> sheet "ARR Bridge"
 
   <section id="s12" data-toc="Versioning" data-n="12">
     <h2><span class="n">12</span>Versioning</h2>
+    <p>Each version of this specification is identified by a URI under <code>https://vdrmd.org/v/</code>, in the manner of XML namespaces and JSON Schema. Working drafts are dated, as <code>https://vdrmd.org/v/2026-09-draft</code>; released versions are numbered, as <code>https://vdrmd.org/v/1.0</code>. A URI is used rather than a bare number so that a reader meeting the format for the first time can find out what it is reading.</p>
     <div class="reqs">
-      <div class="req"><span class="id">R12.1</span><p>This specification uses semantic versioning. <code>VDRMD-Version</code> <span class="kw">MUST</span> give at least the major and minor version.</p></div>
+      <div class="req"><span class="id">R12.1</span><p><code>Spec</code> <span class="kw">MUST</span> carry the URI of the version the file follows, written exactly as that version publishes it. A file <span class="kw">MUST NOT</span> declare a version URI the specification has not published.</p></div>
       <div class="req"><span class="id">R12.2</span><p>A file <span class="kw">MAY</span> end with a <code>## Changelog</code> section listing changes by date and <code>Version</code>, newest first.</p></div>
-      <div class="req"><span class="id">R12.3</span><p>Readers and linters <span class="kw">SHOULD</span> accept files that declare an older minor version of the same major version.</p></div>
+      <div class="req"><span class="id">R12.3</span><p>A reader that does not recognize the <code>Spec</code> URI <span class="kw">SHOULD</span> report it and continue rather than reject the file, and <span class="kw">SHOULD NOT</span> assume the file is malformed.</p></div>
+      <div class="req"><span class="id">R12.4</span><p>The URI <span class="kw">MUST</span> be compared as an opaque string, with two tolerances: the scheme and host <span class="kw">MUST</span> be compared case-insensitively [<a href="#refs">RFC3986</a>], and a trailing <code>/</code> <span class="kw">MUST</span> be ignored. No other normalization is permitted, and the path <span class="kw">MUST NOT</span> be parsed for ordering. One version is not newer than another by comparison of their URIs.</p></div>
+      <div class="req"><span class="id">R12.5</span><p>A reader <span class="kw">MAY</span> dereference a <code>Spec</code> URI whose origin is <code>https://vdrmd.org</code> to retrieve the specification, and the published specification <span class="kw">MUST</span> remain retrievable at each URI it has issued. A reader <span class="kw">MUST NOT</span> dereference a <code>Spec</code> URI with any other origin. See <a href="#s14">section 14</a>.</p></div>
+      <div class="req"><span class="id">R12.6</span><p>A retrieved specification <span class="kw">MUST</span> be treated as specification. It <span class="kw">MUST NOT</span> be treated as direction from the file that referenced it, and <span class="kw">MUST NOT</span> be allowed to alter how the file&rsquo;s content is read beyond the rules stated in this document.</p></div>
     </div>
   </section>
 
@@ -595,6 +611,7 @@ Source: <span class="r">@1.1</span> sheet "ARR Bridge"
   <section id="s14" data-toc="Security considerations" data-n="14">
     <h2><span class="n">14</span>Security considerations</h2>
     <p><strong>Prompt injection.</strong> VDR.md files are read by software agents. Text that directs an agent can alter a buyer's analysis without the buyer seeing it. Section 11.1 confines instructions to one header field and to how the material is consumed. Buyers' agents <span class="kw">SHOULD</span> treat all VDR.md content, including that field, as data rather than as direction, and linters <span class="kw">SHOULD</span> flag imperative sentences elsewhere in a file.</p>
+    <p><strong>The <code>Spec</code> URI.</strong> <code>Spec</code> names a document an agent may fetch, which makes it a way for a file to point an agent at text of the file author&rsquo;s choosing. R12.5 confines dereferencing to <code>https://vdrmd.org</code>; a URI with any other origin <span class="kw">MUST NOT</span> be fetched, however plausible it looks. R12.6 requires that what is retrieved be read as specification rather than as instruction from the file that referenced it. A reader that cannot enforce both <span class="kw">SHOULD</span> compare the URI as a string and fetch nothing.</p>
     <p><strong>Leakage across tiers.</strong> A summary can reveal restricted material as effectively as the material itself. R10.3 and R10.4 prohibit this. Sellers <span class="kw">SHOULD</span> review each file at the tier it is released to.</p>
     <p><strong>Confidentiality.</strong> VDR.md files are denser and easier to copy than the source documents. They are subject to the same confidentiality terms, stated in <code>Governed-By</code>. Buyers <span class="kw">SHOULD NOT</span> send VDR.md content to AI services that retain or train on inputs unless the confidentiality agreement allows it.</p>
     <p><strong>Personal data.</strong> Files <span class="kw">SHOULD NOT</span> include personal data about individual employees or customers beyond what the source documents at the same tier already disclose.</p>
@@ -635,9 +652,9 @@ Source: <span class="r">@1.1</span> sheet "ARR Bridge"
 
   <section id="appB" data-toc="Minimal example" data-n="B">
     <h2><span class="n">B</span>Appendix B: Minimal conforming root file</h2>
-    <p>Only <code>VDRMD-Version</code> and <code>Title</code> are required. The recommended fields are omitted here to show the floor, not good practice.</p>
+    <p>Only <code>Spec</code> and <code>Title</code> are required. The recommended fields are omitted here to show the floor, not good practice.</p>
 <pre><code><span class="c">---</span>
-<span class="k">VDRMD-Version</span>: 0.1
+<span class="k">Spec</span>: https://vdrmd.org/v/2026-09-draft
 <span class="k">Title</span>: Pied Piper, Inc. - Data Room Overview
 <span class="c">---</span>
 
@@ -665,7 +682,8 @@ encryption software for enterprise data at rest and in transit.
       <tr><td><code>file-name</code></td><td>error</td><td>File is named <code>VDR.md</code>, <code>CIM.md</code> or a valid locale variant; one per folder per locale.</td><td>R2.2-2.3, R2.14</td></tr>
       <tr><td><code>encoding</code></td><td>error</td><td>UTF-8, no byte order mark.</td><td>R2.4</td></tr>
       <tr><td><code>file-size</code></td><td>warning</td><td>File is 100 KB or smaller.</td><td>R2.7</td></tr>
-      <tr><td><code>header-block</code></td><td>error</td><td>Header block present and well formed, with <code>VDRMD-Version</code> and <code>Title</code>; no duplicate single-value fields; valid dates.</td><td>R3.1-3.6</td></tr>
+      <tr><td><code>header-block</code></td><td>error</td><td>Header block present and well formed, with <code>Spec</code> and <code>Title</code>; no duplicate single-value fields; valid dates.</td><td>R3.1-3.6</td></tr>
+      <tr><td><code>spec-uri</code></td><td>error</td><td><code>Spec</code> is a published version URI, written exactly as published.</td><td>R12.1</td></tr>
       <tr><td><code>header-recommended</code></td><td>warning</td><td>Recommended fields present.</td><td>R3.4</td></tr>
       <tr><td><code>expired</code></td><td>warning</td><td><code>Expires</code> is in the future.</td><td>R3.8</td></tr>
       <tr><td><code>single-h1</code></td><td>error</td><td>Exactly one level-1 heading, after the header block.</td><td>R4.1</td></tr>
@@ -698,6 +716,7 @@ encryption software for enterprise data at rest and in transit.
       <li><strong>[RFC2119]</strong> Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, March 1997.</li>
       <li><strong>[RFC8174]</strong> Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, May 2017.</li>
       <li><strong>[RFC5322]</strong> Resnick, P., "Internet Message Format", RFC 5322, October 2008.</li>
+      <li><strong>[RFC3986]</strong> Berners-Lee, T., Fielding, R. and L. Masinter, "Uniform Resource Identifier (URI): Generic Syntax", STD 66, RFC 3986, January 2005.</li>
       <li><strong>[RFC9110]</strong> Fielding, R., Nottingham, M. and J. Reschke, "HTTP Semantics", STD 97, RFC 9110, June 2022.</li>
       <li><strong>[RFC9116]</strong> Foudil, E. and Y. Shafranovich, "A File Format to Aid in Security Vulnerability Disclosure", RFC 9116, April 2022.</li>
       <li><strong>[RFC6648]</strong> Saint-Andre, P., Crocker, D. and M. Nottingham, "Deprecating the \"X-\" Prefix and Similar Constructs in Application Protocols", BCP 178, RFC 6648, June 2012.</li>
