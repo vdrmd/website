@@ -1,0 +1,56 @@
+# VDR.md
+
+> An open standard for agent-readable data rooms and confidential information
+> memoranda (CIMs). VDR.md is a set of Markdown files placed inside a virtual
+> data room that describe the company being sold completely, explicitly and
+> with sources, in a form software agents can read reliably.
+
+A data room holds hundreds of PDFs, spreadsheets and scans, organized for human
+readers. Agents parse those formats unevenly: charts are dropped, OCR misreads
+figures or invents words that are not on the page, and context is lost between
+files. VDR.md does not try to keep agents out of the room. It gives them a
+better input.
+
+Every VDR.md file opens with a header block: `Field-Name: value` fields in the
+style of email and HTTP headers (RFC 5322, RFC 9110), fenced by `---` so that
+Markdown renderers hide it. The block is deliberately **not** YAML, and a YAML
+parser must not be applied to it. Only `VDRMD-Version` and `Title` are required.
+References to other files use `@"path"` or `@<index>`. Data is written as
+figures: a `### Figure <id>: <title>` heading, a `Source:` line naming the
+source document, then exactly one fenced block.
+
+The specification is a Working Draft, version 0.1.0, dated 2026-09-19. It may
+change in ways that are not backward compatible. Pied Piper, Inc. is fictional
+and is used for every example on this site.
+
+## Specification
+
+- [VDR.md Specification](https://vdrmd.org/spec.html): the complete normative text. Requirements are numbered (R3.1, R8.4 and so on) so a linter can cite them.
+- [Files and placement](https://vdrmd.org/spec.html#s2): where the root file and per-folder files sit, and how they relate to the CIM.
+- [Header block](https://vdrmd.org/spec.html#s3): the header field syntax, the required and recommended fields, and why it is not YAML.
+- [Document structure](https://vdrmd.org/spec.html#s4): the level-2 headings with defined meanings, including Contents, Definitions and Restricted material.
+- [Writing rules](https://vdrmd.org/spec.html#s5): how prose is written so that it survives being read out of order.
+- [References](https://vdrmd.org/spec.html#s6): the two `@` reference forms, path and index, and the locators that narrow them to a page, sheet, slide or row.
+- [Sources](https://vdrmd.org/spec.html#s7): `Source:` lines, which must point at source documents rather than at other VDR.md files.
+- [Structured data](https://vdrmd.org/spec.html#s8): figures, their titles, their source lines and the single fenced YAML, JSON or CSV block each carries.
+- [Definitions](https://vdrmd.org/spec.html#s9): the section that settles what a number means, including what a metric counts and excludes.
+- [Access tiers](https://vdrmd.org/spec.html#s10): how files follow the data room's own permissions instead of defining new ones.
+- [Integrity](https://vdrmd.org/spec.html#s11): the rule that a VDR.md file tells the data room's story in more detail, never a different one.
+- [Versioning](https://vdrmd.org/spec.html#s12): how files record change and how staleness becomes visible.
+- [Conformance](https://vdrmd.org/spec.html#s13): what makes a data room conforming, and what a linter must report.
+- [Security considerations](https://vdrmd.org/spec.html#s14): prompt injection and the confinement of instructions to one heading.
+
+## Samples
+
+- [Sample VDR.md files](https://vdrmd.org/samples.html): three complete, conforming files from the fictional Pied Piper, Inc. data room: the root overview, Finances and Technology.
+
+## Tools
+
+- [Tools](https://vdrmd.org/tools.html): command line tools, run through npx. The linter, `npx vdrmd:lint path/to/VDR.md`, checks a file against the specification and separates what is invalid from what is merely unwise.
+
+## Optional
+
+- [Appendix A: Grammar](https://vdrmd.org/spec.html#appA): the ABNF grammar (RFC 5234).
+- [Appendix B: Minimal conforming root file](https://vdrmd.org/spec.html#appB): the floor, not good practice.
+- [Appendix C: Lint rules](https://vdrmd.org/spec.html#appC): the full list of rules a conforming linter reports.
+- [Appendix D: Normative references](https://vdrmd.org/spec.html#refs): the RFCs this specification depends on.

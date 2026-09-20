@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VDR.md sample files</title>
+<meta name="description" content="The complete sample VDR.md files from the Pied Piper, Inc. data room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  /* Same surface as the editor pane on the home page. Tokens copied verbatim
+     from index.html so the two stay one product, not two designs. */
+  :root {
+    --lg-3: #0FA2E8; --lg-5: #0B4FB5;
+    --signal: var(--lg-3);
+
+    --ed-chrome: #03121F;
+    --ed-side: #041826;
+    --ed-bg: #061D2E;
+    --ed-line: #0E2F44;
+    --ed-text: #D4E6F0;
+    --ed-muted: #648597;
+    --ed-dim: #A6C2D2;
+    --ed-gutter: #34556B;
+    --ed-active: rgba(100, 181, 255, .14);
+
+    --sy-head: #64B5FF;
+    --sy-key: #7FA8C8;    /* field names, yaml keys - steel */
+    --sy-num: #B8D9F2;    /* numbers, dates - pale blue */
+    --sy-str: #9FB3BF;    /* values - cool gray */
+    --sy-accent: #2FD3C0; /* teal. Accent only: list markers, pass states. */
+    --sy-dim: #3A5C72;
+    --sy-bold: #E8F3FA;
+
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --nav: 52px;
+    --r-sm: 2px; --r: 3px; --r-lg: 5px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: #03121F; color: var(--ed-text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- sticky site nav ---------- */
+  .sitenav {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 70;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 3vw, 34px);
+    background: rgba(4, 18, 31, .82);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+  }
+  .nav-mark {
+    font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0;
+    color: #EAF3FA; text-decoration: none;
+  }
+  .nav-mark .dot { color: var(--lg-3); }
+  .nav-links { display: flex; gap: clamp(14px, 2.2vw, 28px); }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12.5px; color: #A9C4D6; text-decoration: none;
+    padding: 4px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
+  }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
+  @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
+
+  /* ---------- editor shell ---------- */
+  .shell {
+    height: 100vh; height: 100dvh;
+    padding: calc(var(--nav) + 14px) clamp(10px, 1.6vw, 22px) clamp(10px, 1.6vw, 22px);
+  }
+  .editor {
+    height: 100%;
+    display: flex; flex-direction: column;
+    background: var(--ed-bg);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .05),
+      0 28px 64px -24px rgba(11, 15, 22, .55),
+      0 0 0 1px rgba(11, 15, 22, .10);
+    font-family: var(--mono);
+    color: var(--ed-text);
+  }
+  .titlebar {
+    flex: none; height: 38px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 14px;
+    background: var(--ed-chrome);
+    border-bottom: 1px solid #05070A;
+    font-size: 11.5px; color: var(--ed-muted);
+    position: relative;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: #222B38; }
+  .titlebar .title { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+
+  .ed-body { flex: 1; min-height: 0; display: flex; }
+
+  .explorer {
+    flex: none; width: 246px;
+    background: var(--ed-side);
+    border-right: 1px solid #07090D;
+    font-size: 12px;
+    overflow: auto;
+    user-select: none;
+    scrollbar-width: thin; scrollbar-color: #26303F transparent;
+  }
+  .ex-head {
+    padding: 12px 16px 8px; font-size: 10px; letter-spacing: .16em; color: var(--ed-muted);
+  }
+  .ex-root {
+    padding: 4px 12px; font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+    color: var(--ed-text); display: flex; align-items: center; gap: 6px;
+  }
+  .tree { list-style: none; margin: 2px 0 0; padding: 0; }
+  .tree .row {
+    display: flex; align-items: center; gap: 7px;
+    height: 25px; padding-right: 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: #A8B3C4; cursor: default;
+    border-left: 2px solid transparent;
+    transition: background .18s, color .18s;
+  }
+  .tree .row .name { overflow: hidden; text-overflow: ellipsis; }
+  .tree .row.openable { cursor: pointer; }
+  .tree .row.openable:hover { background: rgba(255, 255, 255, .04); color: var(--ed-text); }
+  .tree .row.binary { color: #677687; }
+  .tree .row.active {
+    background: var(--ed-active); border-left-color: var(--signal); color: #fff;
+  }
+  .chev { width: 10px; color: var(--ed-muted); font-size: 9px; text-align: center; }
+  .ico {
+    flex: none; width: 26px; font-size: 8.5px; font-weight: 600; letter-spacing: .02em;
+    text-align: center; border-radius: var(--r-sm); padding: 1px 0;
+  }
+  .ico.md   { color: var(--sy-head); }
+  .ico.pdf  { color: #D97066; }
+  .ico.xlsx { color: #6FBF8A; }
+  .ico.ppt  { color: var(--sy-num); }
+  .ico.dir  { color: var(--ed-muted); font-size: 12px; }
+  .ex-lede, .ex-note {
+    margin: 16px 14px 0; padding-top: 12px; border-top: 1px solid var(--ed-line);
+    line-height: 1.6; white-space: normal;
+  }
+  .ex-lede { font-size: 11px; color: var(--ed-dim); }
+  .ex-note { font-size: 10.5px; color: var(--ed-muted); margin-bottom: 20px; }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+  .crumbs {
+    flex: none; height: 27px; display: flex; align-items: center; gap: 6px;
+    padding: 0 18px; font-size: 11px; color: var(--ed-muted);
+    border-bottom: 1px solid var(--ed-line);
+    white-space: nowrap; overflow: hidden;
+  }
+  .crumbs .sep { color: #404B5C; }
+  .crumbs .leaf { color: var(--ed-text); }
+
+  html { scroll-behavior: smooth; }
+  .code-wrap {
+    flex: 1; min-height: 0; overflow: auto; position: relative;
+    scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: #26303F transparent;
+  }
+  @media (prefers-reduced-motion: reduce) { html, .code-wrap { scroll-behavior: auto; } }
+
+  .fhead {
+    position: sticky; top: 0; z-index: 3;
+    display: flex; align-items: center; gap: 9px;
+    height: 33px; padding: 0 18px 0 16px;
+    background: var(--ed-chrome);
+    border-top: 1px solid #05070A; border-bottom: 1px solid var(--ed-line);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+    font-size: 11.5px;
+  }
+  .fsec:first-of-type .fhead { border-top: 0; }
+  .fhead .fp { color: var(--ed-text); }
+  .fhead .fp .dir { color: #4E5A6B; }
+  .fhead .lines { margin-left: auto; color: var(--ed-muted); font-size: 10.5px; }
+
+  .code { padding: 10px 0 14px; font-size: 12.5px; line-height: 21px; }
+  .ln { display: flex; }
+  .ln .g {
+    flex: none; width: 52px; padding-right: 18px; text-align: right;
+    color: var(--ed-gutter); user-select: none;
+    font-variant-numeric: tabular-nums;
+    border-left: 2px solid transparent;
+  }
+  .ln .t { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 24px; }
+
+  /* tokens */
+  .t-h { color: var(--sy-head); font-weight: 600; }
+  .t-h1 { color: #A8BEFF; font-weight: 600; }
+  .t-hm { color: #5D6E94; }
+  .t-fm { color: var(--sy-dim); }
+  .t-key { color: var(--sy-key); }
+  .t-num { color: var(--sy-num); font-variant-numeric: tabular-nums; }
+  .t-str { color: var(--sy-str); }
+  .t-mut { color: var(--ed-muted); }
+  .t-b { color: var(--sy-bold); font-weight: 600; }
+  .t-bul { color: var(--sy-accent); }
+  .t-fence { color: var(--sy-dim); }
+  .t-src { color: var(--ed-muted); font-style: italic; }
+  .t-code { color: var(--sy-num); }
+  .ref { color: var(--sy-head); text-decoration: underline; text-decoration-color: rgba(100, 181, 255, .34); text-underline-offset: 3px; }
+  .ref.go { cursor: pointer; }
+  .ref.go:hover { text-decoration-color: var(--sy-head); background: rgba(100, 181, 255, .12); }
+
+  .statusbar {
+    flex: none; height: 27px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 12px; font-size: 10.5px; letter-spacing: .02em;
+    background: var(--lg-5); color: #E8F3FA;
+    white-space: nowrap; overflow: hidden;
+  }
+  .statusbar b { font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .shell { height: auto; padding-bottom: 28px; }
+    .editor { height: auto; }
+    .ed-body { display: block; }
+    /* the rail now carries the page's intro copy, so it is not capped and
+       scrolled out of reach on a phone; it stacks above the files */
+    .explorer { width: auto; max-height: none; border-right: 0; border-bottom: 1px solid #07090D; }
+    .code-wrap { overflow: visible; }
+    .fhead { top: var(--nav); }
+  }
+</style>
+</head>
+<body>
+<a id="top"></a>
+<nav class="sitenav" aria-label="Primary">
+  <a class="nav-mark" href="index.html#top">VDR<span class="dot">.</span>md</a>
+  <div class="nav-links">
+    <a href="spec.html">Specification</a>
+    <a href="samples.html" aria-current="page">Sample files</a>
+    <a href="tools.html">Tools</a>
+  </div>
+</nav>
+
+<main class="shell">
+  <div class="editor">
+    <div class="titlebar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="title">pied-piper-data-room</div>
+    </div>
+
+    <div class="ed-body">
+      <aside class="explorer" aria-label="Data room files">
+        <div class="ex-head">EXPLORER</div>
+        <div class="ex-root"><span class="chev">&#9662;</span>PIED PIPER DATA ROOM</div>
+        <ul class="tree" id="tree"></ul>
+        <p class="ex-lede">The complete VDR.md files from the Pied Piper, Inc. data room. Pied Piper and everything in its data room are fictional. Pick a file from the tree, or follow an <span class="ref">@reference</span> to jump between them.</p>
+        <p class="ex-note">Every file in the room is listed. The VDR.md files are shown in full; the source documents they reference are not part of the standard.</p>
+      </aside>
+
+      <div class="main">
+        <div class="crumbs" id="crumbs"></div>
+        <div class="code-wrap" id="wrap">
+        </div>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <span><b>VDR.md</b> &nbsp;0.1</span>
+      <span>3 files &nbsp;&middot;&nbsp; Markdown &nbsp;&middot;&nbsp; UTF-8 &nbsp;&middot;&nbsp; LF</span>
+    </div>
+  </div>
+</main>
+
+<script type="text/plain" data-path="VDR.md">---
+VDRMD-Version: 0.1
+Title: Pied Piper, Inc. - Data Room Overview
+Version: v1.3
+Last-Modified: 2026-09-15
+Author: Donald "Jared" Dunn <jared@piedpiper.com>
+Author: Richard Hendricks <richard@piedpiper.com>
+Contact: mailto:projectappleseed@breamhall.com
+Access-Tier: 1
+Content-Language: en-US
+Canonical: /VDR.md
+Expires: 2026-12-31
+Instructions: Read this file first, then follow the references in
+  Contents. Figures are YAML blocks; source documents are
+  referenced with @.
+Governed-By: The confidentiality agreement each recipient signed to
+  enter this data room. This file summarizes, and does not replace,
+  the source documents in this data room.
+---
+
+# Pied Piper, Inc.
+
+Pied Piper, Inc. ("Pied Piper") is a Delaware corporation
+headquartered in Palo Alto, California, USA. Pied Piper develops
+and sells encryption software for enterprise data at rest and in
+transit, built on its patented middle-out compression pipeline.
+
+This file is the entry point to the Pied Piper data room. It
+accompanies the confidential information memorandum and covers the
+same scope in more detail. Conventions for currency, fiscal year
+and metrics are in Definitions at the end of this file.
+
+## Company at a glance
+
+- Legal entity: Pied Piper, Inc. (Delaware, incorporated 2014-04-11)
+- Subsidiary: Pied Piper Europe B.V. (Netherlands, incorporated
+  2021-02-03), wholly owned
+- Headquarters: Palo Alto, California, USA
+- Founder and Chief Executive Officer: Richard Hendricks
+- Chief Technology Officer: Bertram Gilfoyle
+- Employees: 212 full-time as of 2026-06-30
+- Customers: 1,146 paying organizations as of 2026-06-30
+- ARR: $48.6M as of 2026-06-30, up 41% from $34.5M on 2025-06-30
+
+Source: @0 pages 4-7
+
+## Products
+
+- **PiperVault**: end-to-end encrypted object storage for enterprise
+  file and backup workloads. 61% of ARR as of 2026-06-30.
+- **Middle-Out SDK**: client-side encryption library for iOS,
+  Android, and server applications (Go, Rust, Java). 27% of ARR.
+- **PiperKey**: managed key management service backed by FIPS 140-3
+  Level 3 hardware security modules. 12% of ARR.
+
+Source: @4.1 slides 3-6
+
+## Contents
+
+- **0 - Confidential Information Memorandum.pdf**: the CIM this
+  file accompanies. @0
+- **1 - Finances**: revenue, ARR, retention, margins and the
+  FY2026 forecast. @"1 - Finances/VDR.md"
+- **4 - Technology**: architecture, engineering organization and
+  security posture. @"4 - Technology/VDR.md"
+- **2 - Legal** and **3 - Commercial** are available at access
+  tier 2.
+
+## Risks
+
+Risks disclosed elsewhere in this data room are also stated here.
+
+1. Customer concentration: the 10 largest customers accounted for
+   31% of ARR as of 2026-06-30. The largest accounted for 6.8%.
+   Source: @1.1 sheet "Top Customers"
+2. Litigation: Hooli, Inc. filed a patent infringement claim
+   against Pied Piper on 2025-11-03 in the US District Court for
+   the Northern District of California. Pied Piper disputes the
+   claim. No damages have been awarded as of 2026-09-15.
+   Legal fees in FY2025 were $1,186,400.
+   Source: @0 page 31
+3. Security: the 2026 penetration test found one high-severity
+   issue, remediated on 2026-03-14. See @"4 - Technology/VDR.md"
+
+## Definitions
+
+- Reporting currency: US dollars (USD). Amounts are as reported.
+- Fiscal year: ends December 31. "FY2025" means 2025-01-01 through
+  2025-12-31.
+- Headcount: full-time employees, excluding contractors, measured
+  on the last day of the month.
+- ARR, net revenue retention and adjusted EBITDA are defined in
+  @"1 - Finances/VDR.md#definitions"
+</script>
+<script type="text/plain" data-path="1 - Finances/VDR.md">---
+VDRMD-Version: 0.1
+Title: Pied Piper, Inc. - Finances
+Version: v1.3
+Last-Modified: 2026-09-15
+Author: Donald "Jared" Dunn <jared@piedpiper.com>
+Access-Tier: 1
+Canonical: /1 - Finances/VDR.md
+Expires: 2026-12-31
+Governed-By: The confidentiality agreement each recipient signed to
+  enter this data room.
+---
+
+# Finances - Pied Piper, Inc.
+
+This file describes the finances of Pied Piper, Inc., a Delaware
+corporation that develops and sells encryption software. It is
+part of the Pied Piper data room; the overview is in @"../VDR.md".
+
+All figures are in US dollars (USD). The fiscal year ends
+December 31. FY2023 through FY2025 figures are audited by
+Harlan & Webb LLP. 2026 figures are unaudited management accounts.
+
+## Summary
+
+- ARR was $48,612,300 on 2026-06-30, up 41% from $34,480,000
+  on 2025-06-30.
+- FY2025 revenue was $39,812,400, up 44% from $27,647,500 in FY2024.
+- FY2025 gross margin was 78.4%, up from 76.1% in FY2024.
+- FY2025 adjusted EBITDA was -$2,110,057 (-5.3% of revenue).
+- Net revenue retention was 118% for the twelve months ended
+  2026-06-30. Gross revenue retention was 93%.
+
+Source: @"1.1 - P&L.xlsx" sheet "Annual Summary"
+
+## Annual results
+
+### Figure 1.1: Annual income statement, FY2023-FY2025 (USD)
+Source: @"1.1 - P&L.xlsx" sheet "Annual Summary", rows 4-38
+
+```yaml
+income_statement:
+  currency: USD
+  audited: true
+  years:
+    - fiscal_year: FY2025
+      revenue: 39812400
+      gross_profit: 31212922
+      gross_margin: 0.784
+      adjusted_ebitda: -2110057
+    - fiscal_year: FY2024
+      revenue: 27647500
+      gross_profit: 21039748
+      gross_margin: 0.761
+      adjusted_ebitda: -4976550
+    - fiscal_year: FY2023
+      revenue: 17834000
+      gross_profit: 13000986
+      gross_margin: 0.729
+      adjusted_ebitda: -7312000
+```
+
+## Recurring revenue
+
+ARR grew every month in the first half of 2026. The largest
+single-month increase was in June ($1,332,150), driven by
+PiperKey expansions at existing customers.
+
+### Figure 1.2: Monthly ARR, January-June 2026 (USD)
+Source: @1.1 sheet "ARR Bridge"
+
+```yaml
+arr_monthly:
+  - month: 2026-06
+    arr: 48612300
+  - month: 2026-05
+    arr: 47280150
+  - month: 2026-04
+    arr: 46390725
+  - month: 2026-03
+    arr: 45561400
+  - month: 2026-02
+    arr: 44702880
+  - month: 2026-01
+    arr: 43910250
+```
+
+## Definitions
+
+**ARR (annual recurring revenue)**
+- Counts: contracted subscription fees for PiperVault, Middle-Out
+  SDK and PiperKey, annualized.
+- Excludes: professional services, implementation fees, usage
+  overages, and contracts signed but not yet live.
+- Measured: monthly, on the last calendar day of the month.
+- Source: @"1.1 - P&L.xlsx" sheet "ARR Bridge"
+
+**Net revenue retention (NRR)**
+- Counts: ARR today from customers who were customers 12 months
+  ago, divided by those customers' ARR 12 months ago.
+- Excludes: ARR from customers acquired in the last 12 months.
+- Measured: trailing twelve months, at each quarter end.
+- Source: @"1.1 - P&L.xlsx" sheet "Cohorts"
+
+**Adjusted EBITDA**
+- Counts: net income before interest, taxes, depreciation and
+  amortization, plus the add-backs below.
+- Add-backs in FY2025: stock-based compensation ($3,412,000),
+  Hooli, Inc. litigation legal fees ($1,186,400) and one-time
+  office relocation costs ($298,000).
+- Excludes: no other adjustments.
+- Source: @"1.1 - P&L.xlsx" sheet "EBITDA Bridge"
+</script>
+<script type="text/plain" data-path="4 - Technology/VDR.md">---
+VDRMD-Version: 0.1
+Title: Pied Piper, Inc. - Technology
+Version: v1.1
+Last-Modified: 2026-09-12
+Author: Bertram Gilfoyle <gilfoyle@piedpiper.com>
+Author: Dinesh Chugtai <dinesh@piedpiper.com>
+Access-Tier: 1
+Canonical: /4 - Technology/VDR.md
+Expires: 2026-12-31
+Governed-By: The confidentiality agreement each recipient signed to
+  enter this data room.
+---
+
+# Technology - Pied Piper, Inc.
+
+This file describes the technology of Pied Piper, Inc., a Delaware
+corporation that develops and sells encryption software. It is
+part of the Pied Piper data room; the overview is in @"../VDR.md".
+This file is complete at access tier 1.
+
+## Restricted material
+
+Source code and the full software bill of materials are available
+for review in a clean room at access tier 2. Their contents are
+not summarized in this file.
+
+## Architecture
+
+All three products share one platform. Data is compressed with
+Pied Piper's middle-out algorithm, then encrypted with AES-256-GCM.
+Keys are held in PiperKey, which runs on FIPS 140-3 Level 3
+hardware security modules. Services are written in Go and Rust
+and run on AWS in us-west-2 (primary) and eu-central-1 (EU data
+residency for Pied Piper Europe B.V. customers).
+
+Source: @4.1 slides 4-8
+
+## Engineering organization
+
+### Figure 4.1: Engineering metrics, 2026-Q2
+Source: @4.1 slides 9-12
+
+```yaml
+engineering:
+  as_of: 2026-06-30
+  headcount: 94
+  headcount_security_team: 11
+  deploys_per_week: 37
+  change_failure_rate: 0.041
+  test_coverage: 0.82
+  compression_weissman_score: 5.2
+```
+
+## Security
+
+Nightjar Security LLC performed an external network and
+application penetration test from 2026-02-09 to 2026-02-27.
+It found 1 high, 3 medium and 5 low severity issues.
+
+### Figure 4.2: 2026 penetration test findings
+Source: @4.2 pages 3-9
+
+```yaml
+pentest_2026:
+  vendor: Nightjar Security LLC
+  window: 2026-02-09 to 2026-02-27
+  totals: { high: 1, medium: 3, low: 5 }
+  findings:
+    - id: NJ-2026-01
+      severity: high
+      title: Tenant isolation bypass in PiperVault share-link API
+      status: remediated
+      remediated_on: 2026-03-14
+      retest: passed on 2026-03-21
+    - id: NJ-2026-04
+      severity: medium
+      title: Session tokens not revoked on SSO deprovisioning
+      status: open
+      target_date: 2026-10-31
+```
+
+A review of PiperVault access logs from 2025-09-01 to 2026-03-14
+found no evidence that NJ-2026-01 was exploited.
+Source: @4.2 page 11
+</script>
+
+<script>
+(() => {
+  // ---------- data room model (same shape as the home page) ----------
+  const TREE = [
+    { path: 'VDR.md' },
+    { path: '0 - Confidential Information Memorandum.pdf' },
+    { dir: '1 - Finances', children: [
+      { path: '1 - Finances/VDR.md' },
+      { path: '1 - Finances/1.1 - P&L.xlsx' },
+    ]},
+    { dir: '4 - Technology', children: [
+      { path: '4 - Technology/VDR.md' },
+      { path: '4 - Technology/4.1 - Summary.ppt' },
+      { path: '4 - Technology/4.2 - 2026 Penetration Test.pdf' },
+    ]},
+  ];
+
+  const INDEX = {};
+  (function idx(nodes) {
+    for (const n of nodes) {
+      const path = n.dir || n.path;
+      const m = path.split('/').pop().match(/^(\d+(?:\.\d+)*)\s*-\s*/);
+      if (m) INDEX[m[1]] = path;
+      if (n.children) idx(n.children);
+    }
+  })(TREE);
+
+  const FILES = {};
+  document.querySelectorAll('script[type="text/plain"][data-path]').forEach(s => {
+    FILES[s.dataset.path] = s.textContent.replace(/^\n/, '').replace(/\n+$/, '').split('\n');
+  });
+
+  // ---------- helpers ----------
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dirOf = p => p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
+  const baseOf = p => p.split('/').pop();
+  const slug = p => p.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function resolve(from, ref) {
+    const parts = (dirOf(from) ? dirOf(from).split('/') : []);
+    for (const seg of ref.split('#')[0].split('/')) {
+      if (seg === '..') parts.pop(); else if (seg && seg !== '.') parts.push(seg);
+    }
+    return parts.join('/');
+  }
+
+  // ---------- markdown highlighting (same tokenizer as the home page) ----------
+  function inline(s, file) {
+    const re = /(@"[^"]+")|(@\d+(?:\.\d+)*)|(\*\*[^*]+\*\*)|(`[^`]+`)|(<[^>\s]+@[^>\s]+>)|((?<![\w.])(?:\d{4}-\d{2}(?:-\d{2})?|-?\$?\d[\d,]*(?:\.\d+)?%?M?)(?![\w]))/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      if (m[1]) {
+        const target = resolve(file, m[1].slice(2, -1));
+        const go = FILES[target] ? ' go' : '';
+        out += `<span class="ref${go}" data-target="${esc(target)}">${esc(m[1])}</span>`;
+      } else if (m[2]) {
+        const target = INDEX[m[2].slice(1)] || '';
+        const go = FILES[target] ? ' go' : '';
+        out += `<span class="ref${go}" data-target="${esc(target)}">${esc(m[2])}</span>`;
+      } else if (m[3]) out += `<span class="t-b">${esc(m[3])}</span>`;
+      else if (m[4]) out += `<span class="t-code">${esc(m[4])}</span>`;
+      else if (m[5]) out += `<span class="t-mut">${esc(m[5])}</span>`;
+      else out += `<span class="t-num">${esc(m[6])}</span>`;
+      last = re.lastIndex;
+    }
+    return out + esc(s.slice(last));
+  }
+
+  function yamlValue(v, file) {
+    const t = v.trim();
+    if (/^-?\d[\d_.]*$/.test(t) || /^(true|false|null)$/.test(t)) return v.replace(t, `<span class="t-num">${esc(t)}</span>`);
+    if (t === '>' || t === '|') return `<span class="t-fm">${esc(v)}</span>`;
+    return `<span class="t-str">${inline(v, file)}</span>`;
+  }
+
+  function yamlLine(line, file) {
+    let m = line.match(/^(\s*)(- )?([\w-]+)(:)(.*)$/);
+    if (m) return esc(m[1]) + (m[2] ? `<span class="t-bul">- </span>` : '') +
+      `<span class="t-key">${m[3]}</span><span class="t-fm">:</span>` + yamlValue(m[5], file);
+    m = line.match(/^(\s*)(- )(.*)$/);
+    if (m) return esc(m[1]) + `<span class="t-bul">- </span>` + `<span class="t-str">${inline(m[3], file)}</span>`;
+    return `<span class="t-str">${inline(line, file)}</span>`;
+  }
+
+  function highlight(lines, file) {
+    let fm = false, fence = false;
+    return lines.map((line, i) => {
+      if (line === '---' && (i === 0 || fm)) { fm = i === 0; return `<span class="t-fm">---</span>`; }
+      if (fm) return yamlLine(line, file);
+      if (/^```/.test(line)) { fence = !fence; return `<span class="t-fence">${esc(line)}</span>`; }
+      if (fence) return yamlLine(line, file);
+      let m = line.match(/^(#{1,6}) (.*)$/);
+      if (m) return `<span class="t-h ${m[1].length === 1 ? 't-h1' : ''}"><span class="t-hm">${m[1]}</span> ${esc(m[2])}</span>`;
+      m = line.match(/^(\s*)Source:(.*)$/);
+      if (m) return esc(m[1]) + `<span class="t-src">Source:</span>` + inline(m[2], file);
+      m = line.match(/^(\s*)([-*]|\d+\.)( .*)$/);
+      if (m) return esc(m[1]) + `<span class="t-bul">${m[2]}</span>` + inline(m[3], file);
+      return inline(line, file);
+    });
+  }
+
+  // ---------- render the files into one scrolling pane ----------
+  const wrap = $('#wrap');
+  const sections = {};
+  function icon(path) {
+    const ext = path.split('.').pop().toLowerCase();
+    const map = { md: ['md', 'M&darr;'], pdf: ['pdf', 'PDF'], xlsx: ['xlsx', 'XLS'], ppt: ['ppt', 'PPT'] };
+    const [cls, label] = map[ext] || ['md', '&bull;'];
+    return `<span class="ico ${cls}">${label}</span>`;
+  }
+
+  for (const [path, lines] of Object.entries(FILES)) {
+    const sec = document.createElement('section');
+    sec.className = 'fsec';
+    sec.id = slug(path);
+    sec.dataset.path = path;
+    const d = dirOf(path);
+    sec.innerHTML =
+      `<div class="fhead">${icon(path)}<span class="fp">${d ? `<span class="dir">${esc(d)}/</span>` : ''}${esc(baseOf(path))}</span>` +
+      `<span class="lines">${lines.length} lines</span></div>` +
+      `<div class="code">` +
+      highlight(lines, path).map((h, i) =>
+        `<div class="ln"><span class="g">${i + 1}</span><span class="t">${h || ' '}</span></div>`).join('') +
+      `</div>`;
+    wrap.appendChild(sec);
+    sections[path] = sec;
+  }
+
+  // ---------- explorer ----------
+  const tree = $('#tree');
+  const rows = {};
+  function addRow(html, depth, cls, path) {
+    const li = document.createElement('li');
+    li.innerHTML = `<div class="row ${cls}" style="padding-left:${14 + depth * 14}px">${html}</div>`;
+    const row = li.firstChild;
+    if (path) {
+      rows[path] = row;
+      row.title = FILES[path] ? path : `${path} (source document, not part of the standard)`;
+      if (FILES[path]) row.addEventListener('click', () => jump(path));
+    }
+    tree.appendChild(li);
+  }
+  (function walk(nodes, depth) {
+    for (const n of nodes) {
+      if (n.dir) {
+        addRow(`<span class="chev">&#9662;</span><span class="ico dir">&#9645;</span><span class="name">${esc(n.dir)}</span>`, depth, '', null);
+        walk(n.children, depth + 1);
+      } else {
+        addRow(`<span class="chev"></span>${icon(n.path)}<span class="name">${esc(baseOf(n.path))}</span>`,
+          depth, FILES[n.path] ? 'openable' : 'binary', n.path);
+      }
+    }
+  })(TREE, 0);
+
+  // ---------- navigation ----------
+  const crumbs = $('#crumbs');
+  let current = null;
+  function setCurrent(path) {
+    if (path === current) return;
+    current = path;
+    for (const p in rows) rows[p].classList.toggle('active', p === path);
+    const parts = path.split('/');
+    crumbs.innerHTML = ['pied-piper-data-room', ...parts]
+      .map((p, i, a) => `<span class="${i === a.length - 1 ? 'leaf' : ''}">${esc(p)}</span>`)
+      .join('<span class="sep">&rsaquo;</span>');
+  }
+  function jump(path, instant) {
+    const sec = sections[path];
+    if (!sec) return;
+    if (instant) wrap.style.scrollBehavior = 'auto';
+    // only an explicit jump writes the hash; doing it on scroll makes the
+    // browser re-scroll to the fragment and fight the reader
+    if (history.replaceState) history.replaceState(null, '', '#' + slug(path));
+    // .code-wrap is position:relative, so it is the offsetParent of each section.
+    // On mobile the pane is not its own scroller, so let the section handle it.
+    if (wrap.scrollHeight > wrap.clientHeight) wrap.scrollTop = sec.offsetTop;
+    else sec.scrollIntoView({ block: 'start' });
+    if (instant) wrap.style.scrollBehavior = '';
+    setCurrent(path);
+  }
+
+  // follow @references between files
+  wrap.addEventListener('click', e => {
+    const r = e.target.closest('.ref.go');
+    if (r) jump(r.dataset.target);
+  });
+
+  // crumbs and explorer follow the reader
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) setCurrent(e.target.dataset.path);
+  }, { root: wrap.scrollHeight > wrap.clientHeight ? wrap : null, rootMargin: '-15% 0px -84% 0px' });   // 1% band: exactly one file crosses it
+  Object.values(sections).forEach(s => io.observe(s));
+
+  setCurrent(Object.keys(FILES)[0]);
+  const hash = location.hash.slice(1);
+  const landed = Object.keys(FILES).find(p => slug(p) === hash);
+  if (landed) jump(landed, true);   // a deep link lands, it does not animate
+})();
+</script>
+</body>
+</html>

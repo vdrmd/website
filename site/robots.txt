@@ -1,0 +1,13 @@
+# vdrmd.org
+#
+# VDR.md is a standard for writing documents that software agents can read
+# reliably. Blocking those agents here would be an odd way to argue for it.
+# Every crawler is welcome, including the AI ones.
+#
+# A summary written for language models: https://vdrmd.org/llms.txt
+
+User-agent: *
+Allow: /
+
+# Abandoned design prototypes. Not part of the standard.
+Disallow: /variants/

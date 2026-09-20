@@ -12,25 +12,29 @@
   /* VDR.md specification. Shares the system defined in index.html:
      Cobalt / Graphite / Cool Paper, Geist + Geist Mono, radius 4 / 8 / 14. */
   :root {
-    /* Shares index.html's system: Instrument (warm graphite / amber),
-       Geist + Geist Mono, sharp radii 2 / 3. Amber has two stops:
-       --signal for fills, --signal-deep for amber as text on paper. */
-    --signal: #B8791B;
-    --signal-deep: #8A5A10;
+    /* Shares index.html's lagoon scale. Anything used as text on paper
+       must be lg-5 or deeper; lg-1..lg-4 are fills only. */
+    --lg-2: #4FB3EE;
+    --lg-3: #0FA2E8;
+    --lg-5: #0B4FB5;
+    --lg-6: #0A2F63;
 
-    --paper: #E7E4DD;
-    --paper-2: #DDD9D0;
-    --ink: #131210;
-    --ink-2: #403D37;
-    --muted: #7C776E;
-    --rule: #CEC9BF;
+    --signal: var(--lg-3);
+    --signal-deep: #0B4FB5;
 
-    --ed-bg: #12110F;
-    --ed-text: #E6E1D6;
-    --sy-head: #E0A84B;
-    --sy-key: #8FBF9C;
-    --sy-num: #E8C87A;
-    --sy-dim: #645F55;
+    --paper: #E2EEF2;
+    --paper-2: #D2E4EA;
+    --ink: #05202E;
+    --ink-2: #294A58;
+    --muted: #5E7E8C;
+    --rule: #C0D6DE;
+
+    --ed-bg: #061D2E;
+    --ed-text: #D4E6F0;
+    --sy-head: #64B5FF;
+    --sy-key: #7FA8C8;
+    --sy-num: #B8D9F2;
+    --sy-dim: #3A5C72;
 
     --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -70,8 +74,12 @@
     display: grid; place-items: center; font-size: 8px; letter-spacing: .1em;
     color: var(--muted); text-transform: uppercase;
   }
-  .toc .home b { font-family: var(--sans); font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
-  .toc .home b span { color: var(--signal-deep); }
+  .toc .home b { font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: 0; }
+  .toc .home b span {
+    color: var(--signal-deep);
+    background-image: linear-gradient(104deg, var(--lg-3), var(--lg-5));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
   .toc h2 {
     font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
     color: var(--muted); font-weight: 500; margin: 0 0 10px; font-family: var(--mono);
@@ -94,8 +102,12 @@
     font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--muted); margin: 0 0 14px;
   }
-  h1 { font-size: 54px; line-height: 1.0; letter-spacing: -.042em; font-weight: 700; margin: 0 0 20px; }
-  h1 span { color: var(--signal-deep); }
+  h1 { font-family: var(--mono); font-size: 42px; line-height: 1.1; letter-spacing: 0; font-weight: 600; margin: 0 0 20px; }
+  h1 span {
+    color: var(--signal-deep);
+    background-image: linear-gradient(104deg, var(--lg-2) 2%, var(--lg-3) 40%, var(--lg-5) 96%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
   .meta {
     display: grid; grid-template-columns: max-content 1fr; gap: 5px 20px;
     font-family: var(--mono); font-size: 12px; color: var(--ink-2);
@@ -138,6 +150,7 @@
     background: var(--ed-bg); color: var(--ed-text);
     font-family: var(--mono); font-size: 12.5px; line-height: 1.65;
     padding: 18px 20px; border-radius: var(--r); overflow-x: auto;
+    background-image: linear-gradient(180deg, #0B3A5E 0%, var(--ed-bg) 70%);
     margin: 6px 0 20px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 0 0 1px rgba(11, 15, 22, .08);
   }
@@ -156,7 +169,7 @@
   .req:last-of-type { border-bottom: 1px solid var(--rule); }
   .reqs { margin: 8px 0 20px; }
   .req .id {
-    font-family: var(--mono); font-size: 11px; color: var(--signal-deep);
+    font-family: var(--mono); font-size: 11px; color: var(--lg-6);
     font-variant-numeric: tabular-nums; padding-top: 4px;
   }
   .req p { margin: 0; }
@@ -197,9 +210,44 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+
+  /* ---------- sticky site nav ---------- */
+  :root { --nav: 52px; }
+  .sitenav {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 70;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(16px, 3vw, 34px);
+    background: rgba(4, 18, 31, .82);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+  }
+  .nav-mark {
+    font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0;
+    color: #EAF3FA; text-decoration: none;
+  }
+  .nav-mark .dot { color: var(--lg-3); }
+  .nav-links { display: flex; gap: clamp(14px, 2.2vw, 28px); }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12.5px; color: #A9C4D6; text-decoration: none;
+    padding: 4px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
+  }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
+  @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
+  body { padding-top: var(--nav); }
+  .toc { height: calc(100vh - var(--nav)); top: var(--nav); }
 </style>
 </head>
 <body>
+<a id="top"></a>
+<nav class="sitenav" aria-label="Primary">
+  <a class="nav-mark" href="index.html#top">VDR<span class="dot">.</span>md</a>
+  <div class="nav-links">
+    <a href="spec.html" aria-current="page">Specification</a>
+    <a href="samples.html">Sample files</a>
+    <a href="tools.html">Tools</a>
+  </div>
+</nav>
 <div class="layout">
 
 <nav class="toc" aria-label="Contents">
