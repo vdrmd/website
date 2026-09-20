@@ -17,7 +17,8 @@ Markdown renderers hide it. The block is deliberately **not** YAML, and a YAML
 parser must not be applied to it. Only `VDRMD-Version` and `Title` are required.
 References to other files use `@"path"` or `@<index>`. Data is written as
 figures: a `### Figure <id>: <title>` heading, a `Source:` line naming the
-source document, then exactly one fenced block.
+source document, then exactly one fenced block. Terms are settled at the foot
+of a file with ordinary CommonMark link reference definitions.
 
 The specification is a Working Draft, version 0.1.0, dated 2026-09-19. It may
 change in ways that are not backward compatible. Pied Piper, Inc. is fictional
@@ -33,7 +34,7 @@ and is used for every example on this site.
 - [References](https://vdrmd.org/spec.html#s6): the two `@` reference forms, path and index, and the locators that narrow them to a page, sheet, slide or row.
 - [Sources](https://vdrmd.org/spec.html#s7): `Source:` lines, which must point at source documents rather than at other VDR.md files.
 - [Structured data](https://vdrmd.org/spec.html#s8): figures, their titles, their source lines and the single fenced YAML, JSON or CSV block each carries.
-- [Definitions](https://vdrmd.org/spec.html#s9): the section that settles what a number means, including what a metric counts and excludes.
+- [Terms](https://vdrmd.org/spec.html#s9): how a term is settled, as an ordinary CommonMark link reference definition at the foot of the file.
 - [Access tiers](https://vdrmd.org/spec.html#s10): how files follow the data room's own permissions instead of defining new ones.
 - [Integrity](https://vdrmd.org/spec.html#s11): the rule that a VDR.md file tells the data room's story in more detail, never a different one.
 - [Versioning](https://vdrmd.org/spec.html#s12): how files record change and how staleness becomes visible.

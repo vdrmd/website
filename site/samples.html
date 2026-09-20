@@ -35,7 +35,7 @@
 
     --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --nav: 52px;
+    --nav: 40px;
     --r-sm: 2px; --r: 3px; --r-lg: 5px;
   }
   * { box-sizing: border-box; }
@@ -49,22 +49,17 @@
   /* ---------- sticky site nav ---------- */
   .sitenav {
     position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 70;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 clamp(16px, 3vw, 34px);
-    background: rgba(4, 18, 31, .82);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 clamp(14px, 3vw, 30px);
+    background: rgba(4, 18, 31, .84);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
     backdrop-filter: saturate(160%) blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, .09);
   }
-  .nav-mark {
-    font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0;
-    color: #EAF3FA; text-decoration: none;
-  }
-  .nav-mark .dot { color: var(--lg-3); }
-  .nav-links { display: flex; gap: clamp(14px, 2.2vw, 28px); }
+  .nav-links { display: flex; gap: clamp(16px, 2.6vw, 36px); }
   .nav-links a {
-    font-family: var(--mono); font-size: 12.5px; color: #A9C4D6; text-decoration: none;
-    padding: 4px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
+    font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
+    padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
   .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
@@ -235,10 +230,10 @@
 <body>
 <a id="top"></a>
 <nav class="sitenav" aria-label="Primary">
-  <a class="nav-mark" href="index.html#top">VDR<span class="dot">.</span>md</a>
   <div class="nav-links">
+    <a href="index.html">Overview</a>
     <a href="spec.html">Specification</a>
-    <a href="samples.html" aria-current="page">Sample files</a>
+    <a href="samples.html" aria-current="page">Examples</a>
     <a href="tools.html">Tools</a>
   </div>
 </nav>
@@ -302,8 +297,9 @@ transit, built on its patented middle-out compression pipeline.
 
 This file is the entry point to the Pied Piper data room. It
 accompanies the confidential information memorandum and covers the
-same scope in more detail. Conventions for currency, fiscal year
-and metrics are in Definitions at the end of this file.
+same scope in more detail. All figures are in US dollars (USD). The
+fiscal year ends December 31: "FY2025" means 2025-01-01 through
+2025-12-31.
 
 ## Company at a glance
 
@@ -332,7 +328,7 @@ Source: @4.1 slides 3-6
 
 ## Contents
 
-- **0 - Confidential Information Memorandum.pdf**: the CIM this
+- **0 - Confidential Information Memorandum.pdf**: the [CIM] this
   file accompanies. @0
 - **1 - Finances**: revenue, ARR, retention, margins and the
   FY2026 forecast. @"1 - Finances/VDR.md"
@@ -346,7 +342,7 @@ Source: @4.1 slides 3-6
 Risks disclosed elsewhere in this data room are also stated here.
 
 1. Customer concentration: the 10 largest customers accounted for
-   31% of ARR as of 2026-06-30. The largest accounted for 6.8%.
+   31% of [ARR] as of 2026-06-30. The largest accounted for 6.8%.
    Source: @1.1 sheet "Top Customers"
 2. Litigation: Hooli, Inc. filed a patent infringement claim
    against Pied Piper on 2025-11-03 in the US District Court for
@@ -357,15 +353,13 @@ Risks disclosed elsewhere in this data room are also stated here.
 3. Security: the 2026 penetration test found one high-severity
    issue, remediated on 2026-03-14. See @"4 - Technology/VDR.md"
 
-## Definitions
-
-- Reporting currency: US dollars (USD). Amounts are as reported.
-- Fiscal year: ends December 31. "FY2025" means 2025-01-01 through
-  2025-12-31.
-- Headcount: full-time employees, excluding contractors, measured
-  on the last day of the month.
-- ARR, net revenue retention and adjusted EBITDA are defined in
-  @"1 - Finances/VDR.md#definitions"
+[CIM]: <0 - Confidential Information Memorandum.pdf> "Confidential
+  information memorandum"
+[headcount]: <0 - Confidential Information Memorandum.pdf> "Full-time
+  employees, excluding contractors and interns, counted on the last
+  day of the month"
+[ARR]: <1 - Finances/VDR.md> "Annual recurring revenue, as defined in
+  the Finances file"
 </script>
 <script type="text/plain" data-path="1 - Finances/VDR.md">---
 VDRMD-Version: 0.1
@@ -392,20 +386,20 @@ Harlan & Webb LLP. 2026 figures are unaudited management accounts.
 
 ## Summary
 
-- ARR was $48,612,300 on 2026-06-30, up 41% from $34,480,000
+- [ARR] was $48,612,300 on 2026-06-30, up 41% from $34,480,000
   on 2025-06-30.
 - FY2025 revenue was $39,812,400, up 44% from $27,647,500 in FY2024.
 - FY2025 gross margin was 78.4%, up from 76.1% in FY2024.
-- FY2025 adjusted EBITDA was -$2,110,057 (-5.3% of revenue).
-- Net revenue retention was 118% for the twelve months ended
+- FY2025 [adjusted EBITDA] was -$2,110,057 (-5.3% of revenue).
+- [NRR] was 118% for the twelve months ended
   2026-06-30. Gross revenue retention was 93%.
 
-Source: @"1.1 - P&L.xlsx" sheet "Annual Summary"
+Source: @1.1 sheet "Annual Summary"
 
 ## Annual results
 
 ### Figure 1.1: Annual income statement, FY2023-FY2025 (USD)
-Source: @"1.1 - P&L.xlsx" sheet "Annual Summary", rows 4-38
+Source: @1.1 sheet "Annual Summary", rows 4-38
 
 ```yaml
 income_statement:
@@ -454,31 +448,18 @@ arr_monthly:
     arr: 43910250
 ```
 
-## Definitions
-
-**ARR (annual recurring revenue)**
-- Counts: contracted subscription fees for PiperVault, Middle-Out
-  SDK and PiperKey, annualized.
-- Excludes: professional services, implementation fees, usage
-  overages, and contracts signed but not yet live.
-- Measured: monthly, on the last calendar day of the month.
-- Source: @"1.1 - P&L.xlsx" sheet "ARR Bridge"
-
-**Net revenue retention (NRR)**
-- Counts: ARR today from customers who were customers 12 months
-  ago, divided by those customers' ARR 12 months ago.
-- Excludes: ARR from customers acquired in the last 12 months.
-- Measured: trailing twelve months, at each quarter end.
-- Source: @"1.1 - P&L.xlsx" sheet "Cohorts"
-
-**Adjusted EBITDA**
-- Counts: net income before interest, taxes, depreciation and
-  amortization, plus the add-backs below.
-- Add-backs in FY2025: stock-based compensation ($3,412,000),
-  Hooli, Inc. litigation legal fees ($1,186,400) and one-time
-  office relocation costs ($298,000).
-- Excludes: no other adjustments.
-- Source: @"1.1 - P&L.xlsx" sheet "EBITDA Bridge"
+[ARR]: <1.1 - P&L.xlsx> "Annual recurring revenue: contracted
+  subscription fees for PiperVault, Middle-Out SDK and PiperKey,
+  annualized, measured on the last day of each month"
+[NRR]: <1.1 - P&L.xlsx> "Net revenue retention: ARR today from
+  customers who were customers 12 months ago, divided by those
+  customers' ARR 12 months ago"
+[adjusted EBITDA]: <1.1 - P&L.xlsx> "Net income before interest,
+  taxes, depreciation and amortization, plus stock-based
+  compensation, Hooli litigation legal fees and one-time relocation
+  costs"
+[headcount]: <../VDR.md> "Full-time employees, excluding contractors
+  and interns"
 </script>
 <script type="text/plain" data-path="4 - Technology/VDR.md">---
 VDRMD-Version: 0.1
@@ -565,6 +546,10 @@ pentest_2026:
 A review of PiperVault access logs from 2025-09-01 to 2026-03-14
 found no evidence that NJ-2026-01 was exploited.
 Source: @4.2 page 11
+
+[change failure rate]: <4.1 - Summary.ppt> "Production deploys that
+  required a rollback or a hotfix within 24 hours, measured quarterly"
+[HSM]: <4.1 - Summary.ppt> "Hardware security module"
 </script>
 
 <script>
@@ -664,6 +649,8 @@ Source: @4.2 page 11
       if (m) return `<span class="t-h ${m[1].length === 1 ? 't-h1' : ''}"><span class="t-hm">${m[1]}</span> ${esc(m[2])}</span>`;
       m = line.match(/^(\s*)Source:(.*)$/);
       if (m) return esc(m[1]) + `<span class="t-src">Source:</span>` + inline(m[2], file);
+      m = line.match(/^(\[[^\]]+\]:)(\s+\S+)(.*)$/);
+      if (m) return `<span class="ref">${esc(m[1])}</span><span class="t-key">${esc(m[2])}</span><span class="t-str">${esc(m[3])}</span>`;
       m = line.match(/^(\s*)([-*]|\d+\.)( .*)$/);
       if (m) return esc(m[1]) + `<span class="t-bul">${m[2]}</span>` + inline(m[3], file);
       return inline(line, file);

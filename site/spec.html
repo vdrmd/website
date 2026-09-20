@@ -69,11 +69,6 @@
     display: inline-flex; align-items: center; gap: 12px;
     text-decoration: none; color: var(--ink); margin-bottom: 32px;
   }
-  .logo-placeholder {
-    width: 40px; height: 40px; border: 1px dashed var(--rule); border-radius: var(--r);
-    display: grid; place-items: center; font-size: 8px; letter-spacing: .1em;
-    color: var(--muted); text-transform: uppercase;
-  }
   .toc .home b { font-family: var(--mono); font-size: 16px; font-weight: 600; letter-spacing: 0; }
   .toc .home b span {
     color: var(--signal-deep);
@@ -98,11 +93,7 @@
 
   /* ---------- document ---------- */
   .doc { padding: 56px 0 120px; max-width: 760px; min-width: 0; }
-  .eyebrow {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--muted); margin: 0 0 14px;
-  }
-  h1 { font-family: var(--mono); font-size: 42px; line-height: 1.1; letter-spacing: 0; font-weight: 600; margin: 0 0 20px; }
+  h1 { font-family: var(--sans); font-size: 42px; line-height: 1.1; letter-spacing: -.028em; font-weight: 700; margin: 0 0 20px; }
   h1 span {
     color: var(--signal-deep);
     background-image: linear-gradient(104deg, var(--lg-2) 2%, var(--lg-3) 40%, var(--lg-5) 96%);
@@ -159,6 +150,7 @@
   pre .k { color: var(--sy-key); }
   pre .h { color: var(--sy-head); font-weight: 600; }
   pre .r { color: var(--sy-head); }
+  pre .bul { color: var(--sy-key); }
   pre .x { color: var(--sy-num); }
 
   /* requirements */
@@ -193,7 +185,6 @@
   td { color: var(--ink-2); }
   td:first-child { white-space: nowrap; }
 
-  .back { margin-top: 64px; font-family: var(--mono); font-size: 12.5px; }
 
   @media (max-width: 960px) {
     .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 16px; }
@@ -212,25 +203,20 @@
   }
 
   /* ---------- sticky site nav ---------- */
-  :root { --nav: 52px; }
+  :root { --nav: 40px; }
   .sitenav {
     position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 70;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 clamp(16px, 3vw, 34px);
-    background: rgba(4, 18, 31, .82);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 clamp(14px, 3vw, 30px);
+    background: rgba(4, 18, 31, .84);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
     backdrop-filter: saturate(160%) blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, .09);
   }
-  .nav-mark {
-    font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0;
-    color: #EAF3FA; text-decoration: none;
-  }
-  .nav-mark .dot { color: var(--lg-3); }
-  .nav-links { display: flex; gap: clamp(14px, 2.2vw, 28px); }
+  .nav-links { display: flex; gap: clamp(16px, 2.6vw, 36px); }
   .nav-links a {
-    font-family: var(--mono); font-size: 12.5px; color: #A9C4D6; text-decoration: none;
-    padding: 4px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
+    font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
+    padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
   .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
@@ -241,23 +227,22 @@
 <body>
 <a id="top"></a>
 <nav class="sitenav" aria-label="Primary">
-  <a class="nav-mark" href="index.html#top">VDR<span class="dot">.</span>md</a>
   <div class="nav-links">
+    <a href="index.html">Overview</a>
     <a href="spec.html" aria-current="page">Specification</a>
-    <a href="samples.html">Sample files</a>
+    <a href="samples.html">Examples</a>
     <a href="tools.html">Tools</a>
   </div>
 </nav>
 <div class="layout">
 
 <nav class="toc" aria-label="Contents">
-  <a class="home" href="index.html"><span class="logo-placeholder">logo</span><b>VDR<span>.md</span></b></a>
+  <a class="home" href="index.html"><b>VDR<span>.md</span></b></a>
   <h2>Contents</h2>
   <ol id="toc"></ol>
 </nav>
 
 <article class="doc">
-  <p class="eyebrow"><a href="index.html">← vdrmd.org</a> · Specification</p>
   <h1>VDR<span>.md</span> Specification</h1>
   <p>An open standard for agent-readable data rooms and confidential information memoranda.</p>
 
@@ -421,7 +406,7 @@
     <h3 id="s4.1"><span class="n">4.1</span>All files</h3>
     <div class="reqs">
       <div class="req"><span class="id">R4.1</span><p>Each file <span class="kw">MUST</span> contain exactly one level-1 heading, placed immediately after the header block.</p></div>
-      <div class="req"><span class="id">R4.2</span><p>The text between the level-1 heading and the first level-2 heading (the context) <span class="kw">MUST</span> name the company by its full legal name and state what it does in one sentence.</p></div>
+      <div class="req"><span class="id">R4.2</span><p>The text between the level-1 heading and the first level-2 heading (the context) <span class="kw">MUST</span> name the company by its full legal name and state what it does in one sentence. If the file contains monetary or fiscal-period figures, the context <span class="kw">MUST</span> also state the reporting currency and what a fiscal year label means.</p></div>
       <div class="req"><span class="id">R4.3</span><p>Headings <span class="kw">MUST NOT</span> skip levels (for example, a level-4 heading directly under a level-2 heading).</p></div>
       <div class="req"><span class="id">R4.4</span><p>Each file <span class="kw">MUST</span> be understandable without the others. Context <span class="kw">SHOULD</span> be repeated rather than referred to.</p></div>
     </div>
@@ -430,8 +415,7 @@
     <div class="reqs">
       <div class="req"><span class="id">R4.5</span><p>The level-1 heading of the root file <span class="kw">MUST</span> be the full legal name of the company.</p></div>
       <div class="req"><span class="id">R4.6</span><p>The root file <span class="kw">MUST</span> contain a <code>## Contents</code> section: a map of the data room. It <span class="kw">MUST</span> list every nested file available at its access tier, each with a one-sentence summary and a reference, and <span class="kw">SHOULD</span> list the principal source documents. Areas of the room with no nested file <span class="kw">SHOULD</span> still be listed.</p></div>
-      <div class="req"><span class="id">R4.7</span><p>The root file <span class="kw">MUST</span> contain a <code>## Definitions</code> section, which <span class="kw">MUST</span> state the conventions required by <a href="#s9">section 9</a>.</p></div>
-      <div class="req"><span class="id">R4.8</span><p>The root file <span class="kw">SHOULD</span> contain the sections listed below, where they apply to the company, using these names.</p></div>
+      <div class="req"><span class="id">R4.7</span><p>The root file <span class="kw">SHOULD</span> contain the sections listed below, where they apply to the company, using these names.</p></div>
     </div>
     <div class="table-wrap"><table>
       <tr><th>Section</th><th>Covers</th></tr>
@@ -452,7 +436,7 @@
     </div>
 
     <h3 id="s4.4"><span class="n">4.4</span>Reserved section names</h3>
-    <p>These level-2 headings have defined meanings. When present they <span class="kw">MUST</span> be used for that purpose only: <code>Contents</code>, <code>Definitions</code>, <code>Restricted material</code>, <code>Changelog</code>, and the recommended names in <a href="#s4.2">section 4.2</a>.</p>
+    <p>These level-2 headings have defined meanings. When present they <span class="kw">MUST</span> be used for that purpose only: <code>Contents</code>, <code>Restricted material</code>, <code>Changelog</code>, and the recommended names in <a href="#s4.2">section 4.2</a>.</p>
   </section>
 
   <section id="s5" data-toc="Writing rules" data-n="5">
@@ -471,6 +455,7 @@
   <section id="s6" data-toc="References" data-n="6">
     <h2><span class="n">6</span>References</h2>
     <p>A reference points from a VDR.md file to another file in the data room. There are two forms, both starting with <code>@</code>: a path reference and an index reference.</p>
+    <div class="note"><b>Note</b>Defined terms are not referenced this way. A term is written as a Markdown link label, such as <code>[ARR]</code>, and resolved through the term index at the foot of the file. See <a href="#s9.1">section 9.1</a>.</div>
     <div class="reqs">
       <div class="req"><span class="id">R6.1</span><p>A path reference <span class="kw">MUST</span> take the form <code>@"path"</code>. An index reference <span class="kw">MUST</span> take the form <code>@&lt;index&gt;</code>, where <code>&lt;index&gt;</code> is the data room index number of a folder or document, such as <code>@4.2</code> or <code>@1.0</code>. The grammar is in <a href="#appA">Appendix A</a>.</p></div>
       <div class="req"><span class="id">R6.2</span><p>Paths <span class="kw">MUST</span> use <code>/</code> as the separator. A path beginning with <code>/</code> is resolved from the room root. Any other path is resolved from the folder containing the referencing file, and <span class="kw">MAY</span> use <code>..</code> to move up one folder.</p></div>
@@ -512,7 +497,7 @@ The overview is in <span class="r">@"../VDR.md#contents"</span>.</code></pre>
       <div class="req"><span class="id">R8.5</span><p>A <code>csv</code> block <span class="kw">MUST</span> follow RFC 4180 [<a href="#refs">RFC4180</a>], <span class="kw">MUST</span> have a header row, and <span class="kw">SHOULD</span> be used only where the data is genuinely tabular.</p></div>
       <div class="req"><span class="id">R8.6</span><p>The title or the data <span class="kw">MUST</span> state the unit or currency and the period covered.</p></div>
       <div class="req"><span class="id">R8.7</span><p>Keys and column names <span class="kw">SHOULD</span> be <code>snake_case</code>. Numbers <span class="kw">SHOULD</span> be written as plain numerals without thousands separators or currency symbols. Ratios <span class="kw">SHOULD</span> be decimals (<code>0.784</code>), not percentages.</p></div>
-      <div class="req"><span class="id">R8.8</span><p>Figures in the same file <span class="kw">SHOULD</span> use the same key for the same concept. Where a key corresponds to a term in a Definitions section, it <span class="kw">SHOULD</span> use that term.</p></div>
+      <div class="req"><span class="id">R8.8</span><p>Figures in the same file <span class="kw">SHOULD</span> use the same key for the same concept, and that key <span class="kw">SHOULD</span> be the term the metric is defined under (<a href="#s9">section 9</a>).</p></div>
       <div class="req"><span class="id">R8.9</span><p>Prose <span class="kw">MAY</span> cite a figure by its id alone ("see Figure 1.2"). Because ids are unique, such a citation is unambiguous.</p></div>
     </div>
 <pre><code><span class="h">### Figure 1.2: Monthly ARR, January-June 2026 (USD)</span>
@@ -527,29 +512,31 @@ Source: <span class="r">@1.1</span> sheet "ARR Bridge"
 ```</code></pre>
   </section>
 
-  <section id="s9" data-toc="Definitions" data-n="9">
-    <h2><span class="n">9</span>Definitions</h2>
-    <p>The Definitions section carries the conventions and metric definitions that the rest of the file relies on. It is where a reader settles what a number means.</p>
+  <section id="s9" data-toc="Terms" data-n="9">
+    <h2><span class="n">9</span>Terms</h2>
+    <p>ARR, net revenue retention and adjusted EBITDA mean slightly different things at different companies, and every data room has its own vocabulary. A term is settled at the foot of the file, as an ordinary CommonMark link reference definition. There is no new syntax and no section to remember: the definitions sit at the end, render as nothing, and every Markdown tool already understands them.</p>
     <div class="reqs">
-      <div class="req"><span class="id">R9.1</span><p>The root file <span class="kw">MUST</span> contain a <code>## Definitions</code> section (R4.7). Other files <span class="kw">MAY</span> contain one. Where present it <span class="kw">MUST</span> be the last section of the file, before any <code>## Changelog</code>.</p></div>
-      <div class="req"><span class="id">R9.2</span><p>The Definitions section of the root file <span class="kw">MUST</span> state, as a list: the reporting currency, the fiscal year end and what a fiscal year label means, and <span class="kw">SHOULD</span> state units and rounding conventions.</p></div>
-      <div class="req"><span class="id">R9.3</span><p>A file whose figures use a different currency, fiscal year or convention from the root file <span class="kw">MUST</span> restate that convention in its own Definitions section.</p></div>
-      <div class="req"><span class="id">R9.4</span><p>Each metric definition <span class="kw">MUST</span> begin with a paragraph containing only the term in bold, followed by a list with these labeled items: <code>Counts:</code>, <code>Excludes:</code>, <code>Measured:</code> and <code>Source:</code>. Additional labeled items (for example <code>Add-backs in FY2025:</code>) <span class="kw">MAY</span> follow.</p></div>
-      <div class="req"><span class="id">R9.5</span><p>A metric that is non-standard or company-specific <span class="kw">MUST</span> be defined in the file where it first appears with a figure, or in a file that file references. This includes, at minimum, any use of ARR, net revenue retention, gross revenue retention, adjusted EBITDA, bookings and churn.</p></div>
-      <div class="req"><span class="id">R9.6</span><p>Adjusted metrics <span class="kw">MUST</span> list every adjustment with its amount for each period presented.</p></div>
-      <div class="req"><span class="id">R9.7</span><p>A term <span class="kw">MUST NOT</span> be defined differently in two files of the same data room.</p></div>
+      <div class="req"><span class="id">R9.1</span><p>A term whose meaning is not plain from ordinary usage <span class="kw">SHOULD</span> be defined. This includes, at minimum, any use of ARR, net revenue retention, gross revenue retention, adjusted EBITDA, bookings and churn.</p></div>
+      <div class="req"><span class="id">R9.2</span><p>A definition <span class="kw">MUST</span> be a link reference definition of the form <code>[term]: destination "definition"</code>, placed at the foot of the file. The label <span class="kw">MUST</span> be the term as it is written in prose.</p></div>
+      <div class="req"><span class="id">R9.3</span><p>The title <span class="kw">MUST</span> state the definition: what the term counts and, where it matters, what it leaves out and when it is measured. A title <span class="kw">MAY</span> run over several lines, but <span class="kw">MUST NOT</span> contain a blank line.</p></div>
+      <div class="req"><span class="id">R9.4</span><p>The destination <span class="kw">MUST</span> be where the term comes from: the source document it is calculated in, or the VDR.md file that covers it. A destination containing spaces <span class="kw">MUST</span> be wrapped in angle brackets, as CommonMark requires.</p></div>
+      <div class="req"><span class="id">R9.5</span><p>Prose <span class="kw">MAY</span> write a term in the shortcut form <code>[ARR]</code>, which links it to its source and shows the definition on hover. Doing so <span class="kw">MUST NOT</span> be required for a term to be defined, and a term <span class="kw">MAY</span> be defined without appearing in the prose of that file.</p></div>
+      <div class="req"><span class="id">R9.6</span><p>A term <span class="kw">MUST NOT</span> be defined differently in two files of the same data room. A file that relies on a term settled elsewhere <span class="kw">SHOULD</span> point its destination at that file.</p></div>
+      <div class="req"><span class="id">R9.7</span><p>A definition <span class="kw">MUST NOT</span> point to a file above the access tier of the file containing it (R10.4).</p></div>
+      <div class="req"><span class="id">R9.8</span><p>Adjusted metrics <span class="kw">MUST</span> state every adjustment in the definition.</p></div>
     </div>
-<pre><code><span class="h">## Definitions</span>
+<pre><code><span class="c">... at the foot of the file:</span>
 
-- Reporting currency: US dollars (USD).
-- Fiscal year: ends December 31. "FY2025" means 2025-01-01 to 2025-12-31.
-- Rounding: figures are stated as reported, without rounding.
-
-**ARR (annual recurring revenue)**
-- Counts: contracted subscription fees, annualized.
-- Excludes: professional services, implementation fees and overages.
-- Measured: monthly, on the last calendar day of the month.
-- Source: <span class="r">@1.1</span> sheet "ARR Bridge"</code></pre>
+<span class="r">[ARR]</span>: &lt;1.1 - P&amp;L.xlsx&gt; "Annual recurring revenue: contracted
+  subscription fees for PiperVault, Middle-Out SDK and PiperKey,
+  annualized, measured on the last day of each month"
+<span class="r">[adjusted EBITDA]</span>: &lt;1.1 - P&amp;L.xlsx&gt; "Net income before interest,
+  taxes, depreciation and amortization, plus stock-based
+  compensation, Hooli litigation legal fees and one-time relocation
+  costs"
+<span class="r">[headcount]</span>: &lt;../VDR.md&gt; "Full-time employees, excluding contractors
+  and interns"</code></pre>
+    <div class="note"><b>Note</b>Labels are matched case-insensitively with whitespace collapsed, so <code>[adjusted EBITDA]</code> resolves from a label written <code>[adjusted ebitda]</code>. A line beginning <code>[term]:</code> is a definition wherever it appears, so prose <span class="kw">MUST NOT</span> begin a line with a term in brackets followed by a colon.</div>
   </section>
 
   <section id="s10" data-toc="Access tiers" data-n="10">
@@ -666,10 +653,8 @@ encryption software for enterprise data at rest and in transit.
 - **1 - Finances**: revenue, ARR, retention and margins.
   <span class="r">@"1 - Finances/VDR.md"</span>
 
-<span class="h">## Definitions</span>
-
-- Reporting currency: US dollars (USD).
-- Fiscal year: ends December 31. "FY2025" means 2025-01-01 to 2025-12-31.</code></pre>
+<span class="r">[ARR]</span>: &lt;1 - Finances/1.1 - P&amp;L.xlsx&gt; "Annual recurring revenue:
+  contracted subscription fees, annualized"</code></pre>
   </section>
 
   <section id="appC" data-toc="Lint rules" data-n="C">
@@ -685,7 +670,8 @@ encryption software for enterprise data at rest and in transit.
       <tr><td><code>expired</code></td><td>warning</td><td><code>Expires</code> is in the future.</td><td>R3.8</td></tr>
       <tr><td><code>single-h1</code></td><td>error</td><td>Exactly one level-1 heading, after the header block.</td><td>R4.1</td></tr>
       <tr><td><code>heading-levels</code></td><td>error</td><td>No skipped heading levels.</td><td>R4.3</td></tr>
-      <tr><td><code>root-sections</code></td><td>error</td><td>Root file has Contents and Definitions.</td><td>R4.6-4.7</td></tr>
+      <tr><td><code>root-sections</code></td><td>error</td><td>Root file has a Contents section.</td><td>R4.6</td></tr>
+      <tr><td><code>context</code></td><td>error</td><td>Context names the company and, where figures appear, states currency and fiscal year.</td><td>R4.2</td></tr>
       <tr><td><code>nested-listed</code></td><td>error</td><td>Every nested file at tier ≤ root tier is listed in Contents.</td><td>R4.6</td></tr>
       <tr><td><code>relative-dates</code></td><td>warning</td><td>No relative time expressions.</td><td>R5.1</td></tr>
       <tr><td><code>refs-resolve</code></td><td>error</td><td>Every path and index reference resolves inside the room root; every anchor matches a heading.</td><td>R6.3-6.5, R6.7</td></tr>
@@ -694,9 +680,11 @@ encryption software for enterprise data at rest and in transit.
       <tr><td><code>sources-present</code></td><td>warning</td><td>Sections and figures carrying claims have a source line.</td><td>R7.2</td></tr>
       <tr><td><code>figure-format</code></td><td>error</td><td>Figure heading, source line and one parseable yaml/json/csv block.</td><td>R8.1, 8.3-8.5</td></tr>
       <tr><td><code>figure-ids</code></td><td>error</td><td>Figure ids unique across the room.</td><td>R8.2</td></tr>
-      <tr><td><code>definition-conventions</code></td><td>error</td><td>Root Definitions states currency and fiscal year.</td><td>R9.2</td></tr>
-      <tr><td><code>definition-format</code></td><td>error</td><td>Metric definitions have Counts, Excludes, Measured and Source.</td><td>R9.4</td></tr>
-      <tr><td><code>definition-conflict</code></td><td>error</td><td>No term defined twice with different text.</td><td>R9.7</td></tr>
+      <tr><td><code>term-format</code></td><td>error</td><td>Each definition is a link reference definition with a title, placed at the foot of the file.</td><td>R9.2-9.3</td></tr>
+      <tr><td><code>term-resolve</code></td><td>error</td><td>Every definition destination resolves to a file in the data room.</td><td>R9.4</td></tr>
+      <tr><td><code>term-defined</code></td><td>error</td><td>Every shortcut link used in prose has a definition.</td><td>R9.2</td></tr>
+      <tr><td><code>term-expected</code></td><td>warning</td><td>Metrics that need settling (ARR, NRR, adjusted EBITDA, bookings, churn) are defined.</td><td>R9.1</td></tr>
+      <tr><td><code>term-conflict</code></td><td>error</td><td>No term defined differently in two files.</td><td>R9.6</td></tr>
       <tr><td><code>tier-refs</code></td><td>error</td><td>No reference to a file above the referencing file's tier (requires a tier map).</td><td>R10.4</td></tr>
       <tr><td><code>instructions-placement</code></td><td>error</td><td>No instructions in the body; <code>Instructions</code> field present only in the header block.</td><td>R11.1-11.2</td></tr>
       <tr><td><code>instructions-scope</code></td><td>warning</td><td>Heuristic: <code>Instructions</code> field addresses only how to consume the material.</td><td>R11.3</td></tr>
@@ -722,7 +710,6 @@ encryption software for enterprise data at rest and in transit.
     </ul>
   </section>
 
-  <p class="back"><a href="index.html">← Back to vdrmd.org</a></p>
 </article>
 </div>
 
@@ -731,7 +718,7 @@ encryption software for enterprise data at rest and in transit.
   const sections = [...document.querySelectorAll('section[data-toc]')];
   const toc = document.getElementById('toc');
   toc.innerHTML = sections.map(s =>
-    `<li><a href="#${s.id}"><span class="n">${s.dataset.n || '·'}</span>${s.dataset.toc}</a></li>`).join('');
+    `<li><a href="#${s.id}"><span class="n">${s.dataset.n || ''}</span>${s.dataset.toc}</a></li>`).join('');
   document.querySelectorAll('section h2, section h3[id]').forEach(h => {
     const id = h.id || h.parentElement.id;
     const a = document.createElement('a');

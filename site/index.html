@@ -39,6 +39,7 @@
 
     /* shallows: the reading surface */
     --paper: #E2EEF2;
+    --paper-blue: #DAEAF7;  /* the lede panel: a light blue break, not a dark one */
     --panel: #F2F9FA;
     --paper-2: #D2E4EA;
     --ink: #05202E;
@@ -215,7 +216,15 @@
   .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
   .btn.primary:hover { background: var(--signal-deep); border-color: var(--signal-deep); color: var(--panel); }
 
-  .members { display: grid; gap: 12px; margin: 20px 0 24px; }
+  /* --muted is a label colour but fails AA at this size on paper, so the
+     labels take --ink-2 and let size, case and tracking carry the hierarchy. */
+  .step p.member-group {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
+    margin: 28px 0 11px;
+  }
+  .step p.member-group:first-of-type { margin-top: 20px; }
+  .members { display: grid; gap: 12px; margin: 0 0 4px; }
   .member {
     display: flex; align-items: center; justify-content: center;
     height: 88px; padding: 0 24px;
@@ -234,6 +243,16 @@
     font-family: var(--sans); font-size: 15.5px; line-height: 1.15;
     letter-spacing: -.01em; font-weight: 500; color: var(--ink);
   }
+  .member-people {
+    list-style: none; margin: 0 0 22px; padding: 0;
+    display: grid; gap: 5px;
+  }
+  .member-people li {
+    display: flex; flex-wrap: wrap; gap: 3px 8px;
+    font-family: var(--sans); font-size: 13px; line-height: 1.4;
+    color: var(--muted);
+  }
+  .member-people .who { color: var(--ink); font-weight: 500; }
   footer.fine {
     font-size: 12.5px; color: var(--muted); line-height: 1.55;
     border-top: 1px solid var(--rule); padding-top: 18px; margin-top: 30px;
@@ -456,12 +475,21 @@
   .stage {
     position: fixed; inset: 0 0 auto auto; z-index: 1;
     width: var(--pane); height: 100vh;
-    padding: var(--stage-top) 20px 20px 0;
+    padding: var(--stage-top) 20px var(--stage-bot) 0;
     transition: width .9s cubic-bezier(.2,.7,.2,1), padding .9s cubic-bezier(.2,.7,.2,1);
   }
-  /* Edge to edge, the paper gap around the editor would glow through the lede
-     glass as a soft band. Filling it kills the halo the blur was picking up. */
-  .stage.full { width: 100vw; padding: var(--stage-top) 20px 20px; background: var(--ed-chrome); }
+  /* Filling the padding keeps the full-bleed stage dark edge to edge, so the
+     hero has no light frame around the editor. */
+  .stage.full { width: 100vw; padding: var(--stage-top) 20px var(--stage-bot); background: var(--ed-chrome); }
+
+  /* In the opening only, the pane drops its file navigation and the document
+     column sits in the right half, clear of the brand copy laid over it. */
+  .stage.hero-view .explorer {
+    width: 0; opacity: 0; overflow: hidden; border-right: 0;
+  }
+  .stage.hero-view .ed-body { padding-left: min(52vw, calc(var(--gut) + 540px)); }
+  .explorer { transition: width .9s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
+  .ed-body { transition: padding-left .9s cubic-bezier(.2,.7,.2,1); }
 
   .narrative { position: relative; z-index: 2; padding: 0 0 0 var(--gut); max-width: none; }
   .step { width: min(52ch, var(--rail)); min-height: 82vh; }
@@ -529,11 +557,13 @@
     display: grid; align-items: end; pointer-events: none;
     padding-top: 0;
   }
-  /* scrim so the brand stays legible over live code */
+  /* The plate no longer sits over the document, so this is a settling of the
+     pane into the page, not a scrim: enough to seat the brand, not enough to
+     put the file it is sitting next to out of reach. */
   .breakout.hero::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 88vh;
     background: linear-gradient(to bottom,
-      rgba(3,18,31,0) 0%, rgba(3,18,31,.42) 20%, rgba(3,18,31,.80) 44%, rgba(3,18,31,.965) 72%, rgba(3,18,31,1) 100%);
+      rgba(3,18,31,0) 0%, rgba(3,18,31,.10) 26%, rgba(3,18,31,.26) 52%, rgba(3,18,31,.42) 78%, rgba(3,18,31,.50) 100%);
     pointer-events: none;
   }
   .hero-plate {
@@ -569,39 +599,36 @@
   .hero-plate .spec-link { color: var(--ed-text); border-bottom-color: var(--lg-3); }
   .hero-plate .spec-link:hover { color: var(--lg-2); }
 
-  /* ---------- THE LEDE: glass laid over the machine view ----------
-     The stage does not retreat here. This is one translucent sheet across the
-     whole screen with the document blurred behind it, not a panel with soft
-     edges. The wash is even, so the editor reads through under the text too;
-     the type is --ink rather than --ink-2 to buy back the contrast that costs. */
-  .lede-step { position: relative; min-height: 100vh; display: grid; align-content: center; }
-  .lede-step::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: rgba(226, 238, 242, .74);
-    -webkit-backdrop-filter: blur(9px) saturate(122%);
-    backdrop-filter: blur(9px) saturate(122%);
-  }
-  /* no blur support: go opaque rather than leave the text sitting on live code */
-  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
-    .lede-step::before { background: var(--paper); }
-  }
-  .lede-plate { position: relative; max-width: 1340px; color: var(--ink); }
-  .lede-step h2 {
+  /* ---------- THE OPENERS: two full-screen panels over the held stage -------
+     The stage stays full width underneath and these cover it. Both are opaque
+     and both are light; the only thing telling them apart is the surface
+     colour, near white for the answer and a light blue for the argument. */
+  .opener { position: relative; display: grid; align-content: center; }
+  .opener-plate { position: relative; max-width: 1340px; }
+  .opener h2 {
     font-size: clamp(34px, 4.4vw, 64px); line-height: 1.04;
     letter-spacing: -.034em; max-width: 18ch;
     margin: 0 0 clamp(26px, 3.6vh, 46px);
   }
+  /* first panel: the one-line answer. Near white, one wide column, big type. */
+  .whatis-step { min-height: 76vh; background: var(--panel); scroll-margin-top: var(--nav); }
+  .whatis-step p {
+    font-size: clamp(18px, 1.55vw, 25px); line-height: 1.45;
+    max-width: 44ch; margin: 0; color: var(--ink-2);
+  }
+
+  /* second panel: the argument. A light blue wash is the break between the
+     two, so neither needs a rule and neither has to go dark. */
+  .lede-step { min-height: 100vh; background: var(--paper-blue); }
   .lede-cols {
     columns: 2; column-gap: clamp(40px, 4.4vw, 88px);
     font-size: clamp(16px, 1.1vw, 18px);
   }
-  .lede-cols p { margin: 0 0 15px; color: inherit; max-width: none; break-inside: avoid; }
-  .lede-step .aside { color: inherit; max-width: 68ch; margin-top: clamp(26px, 3.4vh, 44px); }
+  .lede-cols p { margin: 0 0 15px; color: var(--ink-2); max-width: none; break-inside: avoid; }
   @media (max-width: 1080px) {
     .lede-cols { columns: 1; font-size: 16px; }
     .lede-cols p { max-width: 62ch; }
   }
-  .lede-step { scroll-margin-top: calc(var(--nav) + 26px); }
 
   /* ---------- hero at brand scale ---------- */
   h1 {
@@ -632,6 +659,7 @@
   /* ---------- mobile: the pane rejoins the flow ---------- */
   @media (max-width: 900px) {
     .stage { position: sticky; top: var(--nav); width: 100%; height: 48vh; padding: 10px; }
+    .stage.hero-view .ed-body { padding-left: 0; }
     .stage.full { padding: 10px; }
     .stage.full { width: 100%; padding: 10px; }
     .narrative { padding: 0 16px; }
@@ -742,25 +770,20 @@
   .mr { color: #0B4FB5; text-decoration: underline; text-underline-offset: 2px; font-style: normal; }
 
   /* ---------- sticky site nav ---------- */
-  :root { --nav: 52px; --stage-top: calc(var(--nav) + 14px); }
+  :root { --nav: 40px; --stage-top: calc(var(--nav) + 14px); --stage-bot: 20px; }
   .sitenav {
     position: fixed; top: 0; left: 0; right: 0; height: var(--nav); z-index: 70;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 clamp(16px, 3vw, 34px);
-    background: rgba(4, 18, 31, .82);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 clamp(14px, 3vw, 30px);
+    background: rgba(4, 18, 31, .84);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
     backdrop-filter: saturate(160%) blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, .09);
   }
-  .nav-mark {
-    font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0;
-    color: #EAF3FA; text-decoration: none;
-  }
-  .nav-mark .dot { color: var(--lg-3); }
-  .nav-links { display: flex; gap: clamp(14px, 2.2vw, 28px); }
+  .nav-links { display: flex; gap: clamp(16px, 2.6vw, 36px); }
   .nav-links a {
-    font-family: var(--mono); font-size: 12.5px; color: #A9C4D6; text-decoration: none;
-    padding: 4px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
+    font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
+    padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
   .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--lg-3); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
@@ -769,14 +792,14 @@
 <body>
 <a id="top"></a>
 <nav class="sitenav" aria-label="Primary">
-  <a class="nav-mark" href="index.html#top">VDR<span class="dot">.</span>md</a>
   <div class="nav-links">
+    <a href="#top" aria-current="page">Overview</a>
     <a href="spec.html">Specification</a>
-    <a href="samples.html">Sample files</a>
+    <a href="samples.html">Examples</a>
     <a href="tools.html">Tools</a>
   </div>
 </nav>
-  <div class="stage full" id="stage" aria-label="Example data room for Pied Piper, Inc.">
+  <div class="stage full hero-view" id="stage" aria-label="Example data room for Pied Piper, Inc.">
     <div class="editor">
       <div class="titlebar">
         <div class="dots"><i></i><i></i><i></i></div>
@@ -811,7 +834,7 @@
     <section class="breakout hero" data-step="hero">
       <div class="hero-plate">
         <h1>VDR<span class="ext">.md</span></h1>
-        <p class="dek">An open standard for <span class="nb">agent-readable</span> data rooms and CIMs.</p>
+        <p class="dek">An open standard file format for <span class="nb">agent-readable</span> data rooms and CIMs.</p>
         <p class="aside">Agents are already in the data room. VDR.md is how you put your best foot forward for an AI audience.</p>
         <div class="cta hero-cta">
           <a class="btn primary" href="#start">Learn more <span aria-hidden="true">&darr;</span></a>
@@ -821,17 +844,23 @@
     </section>
 
     <!-- the lede rejoins the rail once the pane retreats -->
-    <section class="breakout lede-step" id="start" data-step="lede">
-      <div class="lede-plate">
+    <section class="breakout opener whatis-step" id="start" data-step="whatis">
+      <div class="opener-plate">
+        <h2>What is VDR.md?</h2>
+        <p>VDR.md is simply a markdown formatted file (or optionally multiple files) to include in your virtual data room. It sits alongside all of your usual content: CIM, financials, product demos, etc. However, unlike those traditional documents, the VDR.md file is intended for a different audience: AI agents.</p>
+      </div>
+    </section>
+
+    <section class="breakout opener lede-step" data-step="lede">
+      <div class="opener-plate">
         <h2>Why do we need this?</h2>
         <div class="lede-cols">
-          <p>AI is already part of the deal process. Bankers draft with it. Buyers' associates summarize with it. Diligence teams run agents across data rooms to find what matters faster.</p>
-          <p>But a data room is hundreds of PDFs, spreadsheets and scans, and the CIM is a persuasive document designed for print: logos, charts, and phrases trimmed to fit on a slide.</p>
-          <p>Agents handle this material unevenly. Charts get dropped. OCR misreads a figure or invents words that aren't on the page. Context is lost between files, and a lot of tokens are spent getting there.</p>
-          <p>The answer isn't to keep agents out of the room. It's to give them a better input.</p>
-          <p>That path is well worn. <code>robots.txt</code> gave crawlers one place to learn the rules. <code>security.txt</code> gave researchers one place to send a report. <code>llms.txt</code> and <code>AGENTS.md</code> do the same for language models and coding agents: one file, in a known location, written for the machine that reads it. VDR.md applies the pattern to the room where a company is sold.</p>
+          <p>Bankers already draft with AI. On the buy side, associates summarize with it, and diligence teams point agents at the data room to find what matters faster.</p>
+          <p>What those agents get is hundreds of PDFs, spreadsheets and scans, plus a CIM written to persuade a reader in print, where logos and charts carry the numbers and the sentences are cut to fit a slide.</p>
+          <p>They read it unevenly. They drop charts, misread a figure through OCR or invent words that were never on the page, lose the thread between one file and the next, and spend a lot of tokens doing it.</p>
+          <p>The fix is to put something in the room that is written for them.</p>
+          <p>Other conventions already work this way. <code>robots.txt</code> tells crawlers the rules of a site. <code>security.txt</code> tells researchers where to send a report. <code>llms.txt</code> and <code>AGENTS.md</code> give language models and coding agents one file, in a known location, written for the machine reading it. VDR.md does the same for the room where a company is sold.</p>
         </div>
-        <p class="aside">Behind this page is the fictional data room of Pied Piper, Inc., enriched with VDR.md files. You will be guided through them as you read.</p>
       </div>
     </section>
     <!-- ===== BREAKOUT: the crossing. Dark stage, two light documents. ===== -->
@@ -975,12 +1004,13 @@
       <p>Ordinary Markdown tables are allowed anywhere and read well for something short and flat. Anything worth referencing later, and anything wide or nested, belongs in a fenced block instead: a table flattens structure, loses types, and carries no figure id to point at.</p>
     </section>
 
-    <section class="step" data-step="definitions">
+    <section class="step" data-step="terms">
       <p class="eyebrow">08</p>
-      <h2>Say exactly what the numbers mean.</h2>
-      <p>Every root file ends with Definitions. It states the conventions first (reporting currency, fiscal year, rounding) and then the metrics, because ARR, net revenue retention and adjusted EBITDA mean slightly different things at different companies.</p>
-      <p>Each definition states what's counted, what's excluded, when it's measured and where the number comes from. EBITDA add-backs are listed once, with amounts, where people and agents can both find them.</p>
-    </section>
+      <h2>Terms are settled in the footer.</h2>
+      <p>ARR, net revenue retention and adjusted EBITDA mean slightly different things at different companies, and every room has its own vocabulary. VDR.md settles them with ordinary CommonMark link definitions at the foot of the file.</p>
+      <p>They render as nothing, so they cost the human reader no space. The destination is where the number comes from, and the title is the definition, which a renderer shows on hover wherever prose writes <code>[ARR]</code>.</p>
+      <p>No new syntax and no section to remember. Define anything a reader might otherwise guess at, and point at the file that settles it.</p>
+          </section>
 
 
     <section class="step" data-step="tiers">
@@ -1027,6 +1057,7 @@
     <section class="step" data-step="consortium">
       <h2>Members</h2>
       <p>VDR.md was started by Crosslake, which spends its days in data rooms helping investors understand the technology behind the businesses they buy. It's developed in the open with these members.</p>
+      <p class="member-group">Organizations</p>
       <div class="members">
         <a class="member" href="https://crosslaketech.com" target="_blank" rel="noopener" aria-label="Crosslake">
           <img src="assets/crosslake-logo.png" alt="Crosslake">
@@ -1041,7 +1072,12 @@
           </span>
         </a>
       </div>
-      <p>Want your firm on this list? <a href="#">Join the consortium</a>.</p>
+      <p class="member-group">Individuals</p>
+      <ul class="member-people">
+        <li><span class="who">Nate Good</span><span class="org">Crosslake Technologies</span></li>
+        <li><span class="who">EJ Bensing</span><span class="org">Falfurrias Capital Partners</span></li>
+      </ul>
+      <p>Have a thought to share? Want to support the cause? <a href="#">Request to join the consortium</a>.</p>
       <footer class="fine">
         VDR.md is an open standard. Pied Piper, Inc. and everything in its data room are fictional.
       </footer>
@@ -1079,8 +1115,9 @@ transit, built on its patented middle-out compression pipeline.
 
 This file is the entry point to the Pied Piper data room. It
 accompanies the confidential information memorandum and covers the
-same scope in more detail. Conventions for currency, fiscal year
-and metrics are in Definitions at the end of this file.
+same scope in more detail. All figures are in US dollars (USD). The
+fiscal year ends December 31: "FY2025" means 2025-01-01 through
+2025-12-31.
 
 ## Company at a glance
 
@@ -1109,7 +1146,7 @@ Source: @4.1 slides 3-6
 
 ## Contents
 
-- **0 - Confidential Information Memorandum.pdf**: the CIM this
+- **0 - Confidential Information Memorandum.pdf**: the [CIM] this
   file accompanies. @0
 - **1 - Finances**: revenue, ARR, retention, margins and the
   FY2026 forecast. @"1 - Finances/VDR.md"
@@ -1123,7 +1160,7 @@ Source: @4.1 slides 3-6
 Risks disclosed elsewhere in this data room are also stated here.
 
 1. Customer concentration: the 10 largest customers accounted for
-   31% of ARR as of 2026-06-30. The largest accounted for 6.8%.
+   31% of [ARR] as of 2026-06-30. The largest accounted for 6.8%.
    Source: @1.1 sheet "Top Customers"
 2. Litigation: Hooli, Inc. filed a patent infringement claim
    against Pied Piper on 2025-11-03 in the US District Court for
@@ -1134,15 +1171,13 @@ Risks disclosed elsewhere in this data room are also stated here.
 3. Security: the 2026 penetration test found one high-severity
    issue, remediated on 2026-03-14. See @"4 - Technology/VDR.md"
 
-## Definitions
-
-- Reporting currency: US dollars (USD). Amounts are as reported.
-- Fiscal year: ends December 31. "FY2025" means 2025-01-01 through
-  2025-12-31.
-- Headcount: full-time employees, excluding contractors, measured
-  on the last day of the month.
-- ARR, net revenue retention and adjusted EBITDA are defined in
-  @"1 - Finances/VDR.md#definitions"
+[CIM]: <0 - Confidential Information Memorandum.pdf> "Confidential
+  information memorandum"
+[headcount]: <0 - Confidential Information Memorandum.pdf> "Full-time
+  employees, excluding contractors and interns, counted on the last
+  day of the month"
+[ARR]: <1 - Finances/VDR.md> "Annual recurring revenue, as defined in
+  the Finances file"
 </script>
 
 <script type="text/plain" data-path="1 - Finances/VDR.md">---
@@ -1170,20 +1205,20 @@ Harlan & Webb LLP. 2026 figures are unaudited management accounts.
 
 ## Summary
 
-- ARR was $48,612,300 on 2026-06-30, up 41% from $34,480,000
+- [ARR] was $48,612,300 on 2026-06-30, up 41% from $34,480,000
   on 2025-06-30.
 - FY2025 revenue was $39,812,400, up 44% from $27,647,500 in FY2024.
 - FY2025 gross margin was 78.4%, up from 76.1% in FY2024.
-- FY2025 adjusted EBITDA was -$2,110,057 (-5.3% of revenue).
-- Net revenue retention was 118% for the twelve months ended
+- FY2025 [adjusted EBITDA] was -$2,110,057 (-5.3% of revenue).
+- [NRR] was 118% for the twelve months ended
   2026-06-30. Gross revenue retention was 93%.
 
-Source: @"1.1 - P&L.xlsx" sheet "Annual Summary"
+Source: @1.1 sheet "Annual Summary"
 
 ## Annual results
 
 ### Figure 1.1: Annual income statement, FY2023-FY2025 (USD)
-Source: @"1.1 - P&L.xlsx" sheet "Annual Summary", rows 4-38
+Source: @1.1 sheet "Annual Summary", rows 4-38
 
 ```yaml
 income_statement:
@@ -1232,31 +1267,18 @@ arr_monthly:
     arr: 43910250
 ```
 
-## Definitions
-
-**ARR (annual recurring revenue)**
-- Counts: contracted subscription fees for PiperVault, Middle-Out
-  SDK and PiperKey, annualized.
-- Excludes: professional services, implementation fees, usage
-  overages, and contracts signed but not yet live.
-- Measured: monthly, on the last calendar day of the month.
-- Source: @"1.1 - P&L.xlsx" sheet "ARR Bridge"
-
-**Net revenue retention (NRR)**
-- Counts: ARR today from customers who were customers 12 months
-  ago, divided by those customers' ARR 12 months ago.
-- Excludes: ARR from customers acquired in the last 12 months.
-- Measured: trailing twelve months, at each quarter end.
-- Source: @"1.1 - P&L.xlsx" sheet "Cohorts"
-
-**Adjusted EBITDA**
-- Counts: net income before interest, taxes, depreciation and
-  amortization, plus the add-backs below.
-- Add-backs in FY2025: stock-based compensation ($3,412,000),
-  Hooli, Inc. litigation legal fees ($1,186,400) and one-time
-  office relocation costs ($298,000).
-- Excludes: no other adjustments.
-- Source: @"1.1 - P&L.xlsx" sheet "EBITDA Bridge"
+[ARR]: <1.1 - P&L.xlsx> "Annual recurring revenue: contracted
+  subscription fees for PiperVault, Middle-Out SDK and PiperKey,
+  annualized, measured on the last day of each month"
+[NRR]: <1.1 - P&L.xlsx> "Net revenue retention: ARR today from
+  customers who were customers 12 months ago, divided by those
+  customers' ARR 12 months ago"
+[adjusted EBITDA]: <1.1 - P&L.xlsx> "Net income before interest,
+  taxes, depreciation and amortization, plus stock-based
+  compensation, Hooli litigation legal fees and one-time relocation
+  costs"
+[headcount]: <../VDR.md> "Full-time employees, excluding contractors
+  and interns"
 </script>
 
 <script type="text/plain" data-path="4 - Technology/VDR.md">---
@@ -1344,6 +1366,10 @@ pentest_2026:
 A review of PiperVault access logs from 2025-09-01 to 2026-03-14
 found no evidence that NJ-2026-01 was exploited.
 Source: @4.2 page 11
+
+[change failure rate]: <4.1 - Summary.ppt> "Production deploys that
+  required a rollback or a hotfix within 24 hours, measured quarterly"
+[HSM]: <4.1 - Summary.ppt> "Hardware security module"
 </script>
 
 <script>
@@ -1384,12 +1410,13 @@ Source: @4.2 page 11
   // focus: list of [startText, endText] ranges (endText null = end of file,
   // '```' = closing fence) or { all: text } to light up every matching line.
   const STEPS = {
+    whatis:      { file: 'VDR.md' },
     lede:        { file: 'VDR.md' },
     hero:        { file: 'VDR.md' },
     compile:     { file: 'VDR.md', focus: [['## Company at a glance', 'ARR']] },
     walkthrough: { file: 'VDR.md' },
     open:        { file: 'VDR.md' },
-    intro:       { file: 'VDR.md', focus: [['# Pied Piper, Inc.', 'Definitions at the end of this file.']] },
+    intro:       { file: 'VDR.md', focus: [['# Pied Piper, Inc.', '2025-12-31.']] },
     meta:        { file: 'VDR.md', focus: [['---', '---']] },
     dense:       { file: 'VDR.md', focus: [['## Company at a glance', 'ARR: $48.6M']] },
     disclosure:  { file: 'VDR.md', focus: [['## Contents', 'tier 2.']],
@@ -1397,7 +1424,7 @@ Source: @4.2 page 11
     sources:     { file: 'VDR.md', focus: [{ re: /@"|@\d/ }] },
     nesting:     { file: '1 - Finances/VDR.md', focus: [['# Finances', 'unaudited management accounts.']] },
     data:        { file: '1 - Finances/VDR.md', focus: [['### Figure 1.2', '```']] },
-    definitions: { file: '1 - Finances/VDR.md', focus: [['## Definitions', null]] },
+    terms:       { file: '1 - Finances/VDR.md', focus: [['[ARR]:', null]] },
     tiers:       { file: '4 - Technology/VDR.md', focus: [
                     ['Access-Tier: 1'],
                     ['This file is complete at access tier 1.'],
@@ -1472,6 +1499,8 @@ Source: @4.2 page 11
       if (m) return `<span class="t-h ${m[1].length === 1 ? 't-h1' : ''}"><span class="t-hm">${m[1]}</span> ${esc(m[2])}</span>`;
       m = line.match(/^(\s*)Source:(.*)$/);
       if (m) return esc(m[1]) + `<span class="t-src">Source:</span>` + inline(m[2], file);
+      m = line.match(/^(\[[^\]]+\]:)(\s+\S+)(.*)$/);
+      if (m) return `<span class="ref">${esc(m[1])}</span><span class="t-key">${esc(m[2])}</span><span class="t-str">${esc(m[3])}</span>`;
       m = line.match(/^(\s*)([-*]|\d+\.)( .*)$/);
       if (m) return esc(m[1]) + `<span class="t-bul">${m[2]}</span>` + inline(m[3], file);
       return inline(line, file);
@@ -1625,7 +1654,7 @@ Source: @4.2 page 11
       const lines = FILES[p], text = lines.join('\n');
       const r = (text.match(/@"[^"]+"|@\d+(?:\.\d+)*/g) || []).length;
       const f = lines.filter(l => l.startsWith('### Figure')).length;
-      const d = lines.slice(lines.indexOf('## Definitions') + 1 || lines.length).filter(l => l.startsWith('**')).length;
+      const d = lines.filter(l => /^\[[^\]]+\]:/.test(l)).length;
       const tier = (text.match(/^Access-Tier: (\d+)/mi) || [])[1];
       refs += r; figs += f; defs += d;
       const bits = [`tier ${tier}`, `${r} refs`, f && `${f} figures`, d && `${d} definitions`].filter(Boolean).join(' · ');
@@ -1639,7 +1668,7 @@ Source: @4.2 page 11
       `<span class="ok">✓</span> header block complete in ${mds.length}/${mds.length} files`,
       `<span class="ok">✓</span> ${refs}/${refs} references resolve`,
       `<span class="ok">✓</span> ${figs}/${figs} figures titled and sourced`,
-      `<span class="ok">✓</span> ${defs} definitions well formed`,
+      `<span class="ok">✓</span> ${defs} terms defined`,
       `<span class="ok">✓</span> no instructions to agents found`,
     ];
   }
@@ -1670,7 +1699,7 @@ Source: @4.2 page 11
 
   // ---------- scroll sync (IntersectionObserver, no scroll listener) ----------
   const steps = [...document.querySelectorAll('.step, .breakout')];
-  const HOLDS_FULL = new Set(['hero', 'lede', 'compile']);
+  const HOLDS_FULL = new Set(['hero', 'whatis', 'lede', 'compile']);
   const stage = document.getElementById('stage');
   let current = null;
 
@@ -1689,6 +1718,8 @@ Source: @4.2 page 11
     // that is laid over it, and the crossing. It docks to the right only once
     // the walkthrough begins, behind that panel, so the move is never seen.
     stage.classList.toggle('full', HOLDS_FULL.has(id));
+    // the opening alone hides the tree and holds the document to the right
+    stage.classList.toggle('hero-view', id === 'hero');
   }
 
   function setCurrent(el) {
