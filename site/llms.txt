@@ -49,7 +49,7 @@ Piper, Inc. is fictional and is used for every example on this site.
 
 ## Tools
 
-- [Tools](https://vdrmd.org/tools.html): command line tools, run through npx. The linter, `npx vdrmd:lint path/to/VDR.md`, checks a file against the specification and separates what is invalid from what is merely unwise.
+- [Tools](https://vdrmd.org/tools.html): command line tools, run through npx. The linter, `npx @vdrmd/lint path/to/VDR.md`, checks a file against the specification and separates what is invalid from what is merely unwise.
 
 ## Optional
 

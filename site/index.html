@@ -49,6 +49,7 @@
     --gold: #D9A320;
     --gold-lit: #F0C860;
     --gold-deep: #6F5200;      /* text on paper, 6.2:1 */
+    --on-gold: #2A1D00;        /* a label on a gold fill: white on gold is 2.3:1 */
 
     /* shallows: the reading surface */
     --paper: #E2EEF2;
@@ -153,6 +154,8 @@
     margin-left: calc(var(--num-gutter) * -1);  /* hangs into the page padding, costs no measure */
   }
   .step > h2 { grid-column: 2; grid-row: 1; }
+  /* the numeral hangs off the headline's own baseline, not the top of its line box */
+  .step > .eyebrow, .step > h2 { align-self: baseline; }
   /* the hero carries no numeral, so it reclaims the gutter */
   .js .step:not(.is-active) { opacity: .28; }
   .step:last-of-type { min-height: 100dvh; }
@@ -450,7 +453,7 @@
     .explorer { width: 204px; }
     .narrative { padding: 0 28px 0 52px; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     body { font-size: 16px; }
     .layout { grid-template-columns: minmax(0, 1fr); }
     .stage {
@@ -614,36 +617,37 @@
   }
 
   /* ---------- THE TURNS: two panels that mark a change of subject ------
-     One before the walkthrough, one after it. The ramp is the same depth
-     scale the chapter numerals carry: it descends into the walkthrough and
-     climbs back out of it. */
+     One before the walkthrough, one after it. Both go dark, like the crossing
+     above them, so a change of subject reads before a word of it is. The ramp
+     descends into the walkthrough and climbs back out of it. */
   .turn {
-    background: var(--paper);
-    border-top: 1px solid var(--rule);
+    background: linear-gradient(180deg, #071D31 0%, #05141F 100%);
     min-height: 88vh; display: grid; align-content: center;
   }
   .turn-plate { max-width: 1180px; }
-  .turn .big { max-width: 18ch; }
-  .turn .lede { max-width: 48ch; margin-bottom: 0; }
-  /* the depth ramp the chapter numerals carry, run out in a single line */
+  .turn .big { max-width: 18ch; color: #EAF3FA; }
+  .turn .lede { max-width: 48ch; margin-bottom: 0; color: #9FBACB; }
+  /* the depth ramp the chapter numerals carry, run out in a single line.
+     On the dark stage the ramp runs through the shallow end of the scale:
+     lg-5 and lg-6 disappear into this background. */
   .turn-ramp {
     height: 3px; width: min(440px, 76%);
     margin-top: clamp(26px, 4vh, 44px);
-    background: linear-gradient(90deg, var(--lg-3) 0%, var(--lg-5) 58%, var(--lg-6) 100%);
+    background: linear-gradient(90deg, var(--lg-1) 0%, var(--lg-2) 58%, var(--lg-4) 100%);
   }
   /* a quiet way out for anyone who does not want the tour */
   .turn-alt {
     display: inline-block; margin-top: clamp(4px, 1vh, 10px);
     font-family: var(--mono); font-size: 12.5px;
-    color: var(--ink-2); text-decoration: none;
-    padding-bottom: 3px; border-bottom: 1px solid var(--rule);
+    color: #9FBACB; text-decoration: none;
+    padding-bottom: 3px; border-bottom: 1px solid rgba(255, 255, 255, .18);
     transition: color .18s, border-color .18s;
   }
-  .turn-alt:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  .turn-alt:hover { color: #EAF3FA; border-bottom-color: var(--gold); }
 
   /* coming back up out of the walkthrough, the ramp runs the other way */
   .turn.up .turn-ramp {
-    background: linear-gradient(90deg, var(--lg-6) 0%, var(--lg-5) 42%, var(--lg-3) 100%);
+    background: linear-gradient(90deg, var(--lg-4) 0%, var(--lg-2) 42%, var(--lg-1) 100%);
   }
 
   /* ---------- OPENING: the machine view is the first thing you see ---------- */
@@ -671,19 +675,24 @@
     align-items: center; gap: clamp(14px, 1.6vw, 24px);
     margin-top: clamp(20px, 3.4vh, 34px);
   }
+  .hero-cta .btn.primary {
+    background: var(--gold); border-color: var(--gold); color: var(--on-gold);
+  }
+  .hero-cta .btn.primary:hover {
+    background: var(--gold-lit); border-color: var(--gold-lit); color: var(--on-gold);
+  }
   .hero-plate .spec-link {
     display: inline-block; margin-top: 0;
     font-size: 13px; padding-bottom: 5px; border-bottom-width: 2px;
   }
-  /* One ramp across the whole word: the name stays white, the extension takes
-     the flare and deepens through it. No blue in here at all, so the word reads
-     against the cool pane behind it rather than sitting in it. */
+  /* One ramp across the whole word, running down the lagoon scale: the name
+     holds at the shallow end and the extension descends through it. */
   .hero-plate h1 {
     color: var(--ed-text);   /* stands in where background-clip: text is unsupported */
     margin-bottom: 18px;
     width: fit-content;      /* the ramp has to measure the word, not the column */
     background-image: linear-gradient(97deg in oklab,
-      #FFFFFF 0%, #FFFFFF 42%, var(--accent-lit) 64%, var(--accent) 100%);
+      var(--lg-1) 0%, var(--lg-1) 42%, var(--lg-3) 64%, var(--lg-5) 100%);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -694,10 +703,10 @@
   /* keeps a hyphenated compound from splitting across lines */
   .nb { white-space: nowrap; }
   .hero-plate .aside {
-    color: var(--ed-dim); border-left-color: var(--accent); max-width: 46ch;
+    color: var(--ed-dim); border-left-color: var(--lg-2); max-width: 46ch;
   }
-  .hero-plate .spec-link { color: var(--ed-text); border-bottom-color: var(--accent); }
-  .hero-plate .spec-link:hover { color: var(--accent-lit); }
+  .hero-plate .spec-link { color: var(--ed-text); border-bottom-color: var(--lg-2); }
+  .hero-plate .spec-link:hover { color: var(--lg-1); }
 
   /* ---------- THE OPENERS: two full-screen panels over the held stage -------
      The stage stays full width underneath and these cover it. Both are opaque
@@ -812,7 +821,7 @@
     .puff { display: none; }
   }
   /* narrow: the rail rejoins the flow above the copy and the trick plays there */
-  @media (max-width: 1040px) {
+  @media (max-width: 1080px) {
     .opener-plate { max-width: 62ch; }
     .finder-rail {
       position: static; width: auto; padding: 0 0 clamp(28px, 5vh, 44px);
@@ -849,7 +858,7 @@
   }
 
   /* ---------- mobile: the pane rejoins the flow ---------- */
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     .stage { position: sticky; top: var(--nav); width: 100%; height: 48vh; padding: 10px; }
     .stage.hero-view .ed-body { padding-left: 0; }
     .stage.full { padding: 10px; }
@@ -857,7 +866,6 @@
     .narrative { padding: 0 16px; }
     .step { width: 100%; min-height: auto; }
     .breakout { width: 100%; margin-left: 0; padding: 56px 16px; }
-    .finder-rail { padding-left: 16px; }
     .xfer { grid-template-columns: 1fr; gap: 28px; }
   }
 
@@ -869,15 +877,13 @@
       radial-gradient(64vw 58vh at 2% 64%, color-mix(in oklab, var(--lg-3) 17%, transparent), transparent 64%);
   }
 
-  /* the numeral descends through the scale, shallow to deep */
-  /* A continuous light-to-dark ramp always crosses a band where neither dark nor
-     pale text clears 4.5:1, so the numeral does not sit ON the depth colour.
-     The numeral stays ink on paper; the rule beneath it carries the descent. */
+  /* The chapter numeral: gold, unruled, sitting on the headline's baseline.
+     --gold itself is 1.9:1 on paper, so the numeral takes --gold-deep, the
+     on-paper end of the same colour. */
   .step > .eyebrow {
-    background: none; color: var(--ink);
+    background: none; color: var(--gold-deep);
     height: auto; display: block; text-align: left;
-    padding: 0 0 6px; border-radius: 0;
-    border-bottom: 3px solid color-mix(in oklab, var(--lg-3), var(--lg-6) calc(var(--d, 0) * 100%));
+    margin-top: 0; padding: 0; border-radius: 0;
   }
 
 
@@ -1017,8 +1023,79 @@
     margin: 22px 0 0; max-width: 52ch;
     border-left: 2px solid var(--accent); padding-left: 15px;
   }
-  @media (max-width: 1040px) {
+  @media (max-width: 1080px) {
     .qs-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+
+  /* ============================================================
+     NARROW: one column, one thing at a time.
+     The pane stops being a synchronised sidecar here. It cannot stick on a
+     phone without the copy scrolling straight over it, and a pointer opening
+     a file says nothing on a touch screen, so the pane becomes the hero's
+     picture, the open plays as a still, and the rest is plain flow.
+     ============================================================ */
+  @media (max-width: 1080px) {
+    .stage, .stage.full, .stage.hero-view {
+      position: static; width: 100%; height: 54vh;
+      padding: 10px 12px 0; background: var(--ed-chrome); z-index: auto;
+    }
+    /* nothing sits behind the hero now, so it carries its own ground and
+       continues the dark block the pane starts */
+    .breakout.hero {
+      min-height: auto; align-items: start;
+      background: var(--ed-chrome); padding: 20px 16px 46px;
+    }
+    .breakout.hero::before { display: none; }
+    .hero-plate { padding-bottom: 0; max-width: none; }
+
+    /* the open needs a mouse, and there is not one */
+    .boot-open, body.booting .boot-open { display: none !important; }
+    body.booting .stage { opacity: 1; }
+    body.booting .breakout.hero > * { opacity: 1; transform: none; }
+
+    /* copy that points at a column which is no longer beside anything */
+    .hide-sm { display: none; }
+
+    /* display type sized for a 1440 column has to come down */
+    .big, .opener h2, .quickstart .big { font-size: clamp(27px, 7.6vw, 34px); }
+    .turn .big { max-width: none; }
+    .lede, .compile .lede, .quickstart .lede { font-size: 16.5px; max-width: none; }
+    .whatis-step p { font-size: 17px; }
+    .opener h2 { max-width: none; }
+
+    /* a sample file has to fit the screen it is read on, so it wraps here
+       rather than running off the side of it */
+    .mach { font-size: 11px; padding: 15px 14px; }
+    .mach.on-paper { font-size: 11px; padding: 16px 15px; }
+    .ml { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .qs-doc { width: 100%; }
+
+    /* The folder arrives after the two panels rather than before them, so it
+       lands as the answer to "why do we need this" instead of a picture the
+       reader has not been given a reason for yet. It carries the lede's
+       surface so the two read as one stretch. */
+    .openers { display: flex; flex-direction: column; }
+    .finder-rail {
+      order: 3; background: var(--paper-blue); padding: 0 16px 48px;
+    }
+    .finder { width: 100%; }
+    .finder-grid { gap: 18px 4px; padding: 20px 10px 24px; }
+    /* and it is already holding the file: there is no trick left to play to
+       someone who has scrolled past the slot it would have appeared in */
+    .fi-new, .openers.revealed .fi-new { opacity: 1; animation: none; }
+    .fi-new .puff { display: none; }
+    .fi-new .fi-ic, .openers.revealed .fi-new .fi-ic {
+      animation: fi-glow 3.4s ease-in-out infinite;
+    }
+
+    /* the sample file follows the instructions for writing it */
+    .qs-copy { order: 1; }
+    .qs-doc { order: 2; }
+
+    /* sections were pacing a scroll-linked story; on a phone they are pages */
+    .breakout { padding: 44px 16px; }
+    .whatis-step, .lede-step, .compile, .turn, .quickstart { min-height: auto; }
+    .step, .step:last-of-type { min-height: auto; padding: 30px 0; }
   }
 
   /* ---------- sticky site nav ---------- */
@@ -1037,8 +1114,22 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--accent); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--gold); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
+  .only-sm { display: none; }
+  /* five links have to clear a phone, so the longest label shortens and the
+     nav stays on one line rather than wrapping or clipping */
+  @media (max-width: 1080px) {
+    .nav-links { gap: clamp(12px, 3.4vw, 26px); }
+    .nav-links a { font-size: 11.5px; }
+    .hide-sm { display: none; }
+    .only-sm { display: inline; }
+  }
+  /* five links have to clear a phone, and the nav stays on one line */
+  @media (max-width: 1080px) {
+    .nav-links { gap: clamp(11px, 3vw, 24px); }
+    .nav-links a { font-size: 11px; }
+  }
 </style>
 </head>
 <body class="booting">
@@ -1046,9 +1137,10 @@
 <nav class="sitenav" aria-label="Primary">
   <div class="nav-links">
     <a href="#top" aria-current="page">Overview</a>
-    <a href="spec.html">Specification</a>
+    <a href="spec.html"><span class="hide-sm">Specification</span><span class="only-sm">Spec</span></a>
     <a href="samples.html">Examples</a>
     <a href="tools.html">Tools</a>
+    <a href="#members">Members</a>
   </div>
 </nav>
   <!-- first-load only: the file that becomes the editor. Decorative, so it is
@@ -1089,7 +1181,7 @@
         </div>
       </div>
       <div class="statusbar">
-        <div class="grp"><span>⎇ main</span><span id="st-lint" class="hide-sm">✓ vdrmd:lint: 0 problems</span></div>
+        <div class="grp"><span>⎇ main</span><span id="st-lint" class="hide-sm">✓ @vdrmd/lint: 0 problems</span></div>
         <div class="grp"><span id="st-pos">Ln 1, Col 1</span><span class="hide-sm">Spaces: 2</span><span class="hide-sm">UTF-8</span><span>Markdown</span></div>
       </div>
     </div>
@@ -1295,10 +1387,10 @@
 
         <div class="qs-copy">
           <h2 class="big">Quick start</h2>
-          <p class="lede">The file on the left is the whole thing. Two header lines, the company name, a paragraph saying what the business does, and a short list pointing at documents your room already holds. There is nothing to install, nothing to compile and no account to make. It is a text file.</p>
+          <p class="lede">The file<span class="hide-sm"> on the left</span><span class="only-sm"> below</span> is the whole thing. Two header lines, the company name, a paragraph saying what the business does, and a short list pointing at documents your room already holds. There is nothing to install, nothing to compile and no account to make. It is a text file.</p>
           <ol class="qs-steps">
             <li><strong>Open a plain text editor.</strong> Notepad on Windows, TextEdit on a Mac. Not Word and not Google Docs: those save hidden formatting that breaks the file. In TextEdit, choose Format, then Make Plain Text.</li>
-            <li><strong>Type what you see on the left,</strong> putting in your own company, your own description of the business, and the documents that are actually in your room.</li>
+            <li><strong>Type what you see<span class="hide-sm"> on the left</span>,</strong> putting in your own company, your own description of the business, and the documents that are actually in your room.</li>
             <li><strong>Save it as <code>VDR.md</code></strong>, spelled exactly that way. In Notepad, change &ldquo;Save as type&rdquo; to &ldquo;All Files&rdquo; first, or Windows will save it as <code>VDR.md.txt</code> and it will not count. On a Mac, if TextEdit offers to add <code>.txt</code>, choose &ldquo;Use .md&rdquo;.</li>
             <li><strong>Put it in the top folder of the data room,</strong> alongside the CIM, and upload it the way you upload everything else.</li>
           </ol>
@@ -1310,7 +1402,7 @@
     <section class="breakout turn" data-step="walkthrough">
       <div class="turn-plate">
         <h2 class="big">Walkthrough of the standard</h2>
-        <p class="lede">Ten short sections, each one read against the same sample data room. The file on the right follows along.</p>
+        <p class="lede">Ten short sections, each one read against the same sample data room.<span class="hide-sm"> The file on the right follows along.</span></p>
         <a class="turn-alt" href="spec.html">Or jump to the full spec &rarr;</a>
         <div class="turn-ramp" aria-hidden="true"></div>
       </div>
@@ -1412,8 +1504,8 @@
     <section class="step" data-step="standard">
       <h2>Conformance is checked, not claimed.</h2>
       <p>Every rule in the specification is numbered, so a linter can cite the one you broke. It resolves each reference, confirms that every figure carries a title, a source line and exactly one fenced block, and separates what is invalid from what is merely unwise.</p>
-      <p>Run it over the room before you send it: <code>npx vdrmd:lint path/to/VDR.md</code></p>
-      <p class="aside">The terminal on the right is running it against this sample room. <a href="tools.html">See the linter and the rest of the tools &rarr;</a></p>
+      <p>Run it over the room before you send it: <code>npx @vdrmd/lint path/to/VDR.md</code></p>
+      <p class="aside">The linter<span class="hide-sm"> in the terminal on the right</span> is running against this sample room. <a href="tools.html">See the linter and the rest of the tools &rarr;</a></p>
     </section>
 
     <section class="step" data-step="next">
@@ -1426,7 +1518,7 @@
       </div>
     </section>
 
-    <section class="step" data-step="consortium">
+    <section class="step" id="members" data-step="consortium">
       <h2>Members</h2>
       <p>VDR.md was started by Crosslake, which spends its days in data rooms helping investors understand the technology behind the businesses they buy. It's developed in the open with these members.</p>
       <p class="member-group">Organizations</p>
@@ -1446,14 +1538,14 @@
         </a>
         -->
       </div>
+      <!-- individuals section hidden for now (EJ Bensing held back until confirmed):
       <p class="member-group">Individuals</p>
       <ul class="member-people">
         <li><span class="who">Nate Good</span><span class="org">Crosslake Technologies</span></li>
-        <!-- held back until confirmed:
         <li><span class="who">EJ Bensing</span><span class="org">Falfurrias Capital Partners</span></li>
-        -->
       </ul>
-      <p>Have a thought to share? Want to support the cause? <a href="#">Request to join the consortium</a>.</p>
+      -->
+      <p>Have a thought to share? Want to support the cause? <a href="mailto:join@vdrmd.org">Request to join the consortium</a>.</p>
       <footer class="fine">
         VDR.md is an open standard. Pied Piper, Inc. and everything in its data room are fictional.
       </footer>
@@ -2055,7 +2147,7 @@ Source: @4.2 page 11
     t.classList.toggle('open', open);
     clearTimeout(termTimer);
     if (!open) return;
-    const cmd = 'npx vdrmd:lint .';
+    const cmd = 'npx @vdrmd/lint .';
     const report = lintReport();
     let c = 0, l = 0;
     const prompt = '<span class="p">piedpiper-dataroom %</span> ';
@@ -2113,7 +2205,7 @@ Source: @4.2 page 11
   }
 
   // a zero-height trigger band at 45% viewport height picks the active section
-  const band = innerWidth <= 900 ? '-30% 0px -69% 0px' : '-45% 0px -54% 0px';
+  const band = innerWidth <= 1080 ? '-30% 0px -69% 0px' : '-45% 0px -54% 0px';
   const sync = new IntersectionObserver(entries => {
     for (const e of entries) if (e.isIntersecting) setCurrent(e.target);
   }, { rootMargin: band, threshold: 0 });
@@ -2129,13 +2221,6 @@ Source: @4.2 page 11
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
   steps.forEach(el => reveal.observe(el));
 
-
-  // the numerals descend through the lagoon scale as the page goes deeper
-  const chips = [...document.querySelectorAll('.step > .eyebrow')];
-  chips.forEach((el, i) => {
-    const t = chips.length > 1 ? i / (chips.length - 1) : 0;
-    el.parentElement.style.setProperty('--d', t.toFixed(3));
-  });
 
   setCurrent(steps[0]);
 
@@ -2165,7 +2250,9 @@ Source: @4.2 page 11
     setTimeout(() => { if (window.scrollY > 40) settle(); }, 150);
     openTimer = setTimeout(settle, OPEN_MS);
   }));
-  if (document.fonts && document.fonts.status !== 'loaded') {
+  if (innerWidth <= 1080) {
+    settle();   // no pointer to open anything with, and no room to do it in
+  } else if (document.fonts && document.fonts.status !== 'loaded') {
     Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 500))]).then(play);
   } else {
     play();

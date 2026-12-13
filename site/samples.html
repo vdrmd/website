@@ -72,8 +72,17 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--accent); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--gold); }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
+  .only-sm { display: none; }
+  /* five links have to clear a phone, so the longest label shortens and the
+     nav stays on one line rather than wrapping or clipping */
+  @media (max-width: 1080px) {
+    .nav-links { gap: clamp(12px, 3.4vw, 26px); }
+    .nav-links a { font-size: 11.5px; }
+    .hide-sm { display: none; }
+    .only-sm { display: inline; }
+  }
 
   /* ---------- editor shell ---------- */
   .shell {
@@ -243,9 +252,10 @@
 <nav class="sitenav" aria-label="Primary">
   <div class="nav-links">
     <a href="index.html">Overview</a>
-    <a href="spec.html">Specification</a>
+    <a href="spec.html"><span class="hide-sm">Specification</span><span class="only-sm">Spec</span></a>
     <a href="samples.html" aria-current="page">Examples</a>
     <a href="tools.html">Tools</a>
+    <a href="index.html#members">Members</a>
   </div>
 </nav>
 

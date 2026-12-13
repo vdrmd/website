@@ -41,8 +41,17 @@
     font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
-  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: #CE2361; }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: #D9A320; }
   @media (prefers-reduced-transparency: reduce) { .sitenav { background: #04121F; backdrop-filter: none; } }
+  .only-sm { display: none; }
+  /* five links have to clear a phone, so the longest label shortens and the
+     nav stays on one line rather than wrapping or clipping */
+  @media (max-width: 1080px) {
+    .nav-links { gap: clamp(12px, 3.4vw, 26px); }
+    .nav-links a { font-size: 11.5px; }
+    .hide-sm { display: none; }
+    .only-sm { display: inline; }
+  }
 
   .term {
     background: linear-gradient(180deg, #0B3A5E 0%, #061D2E 60%); color: #D4E6F0;
@@ -66,6 +75,10 @@
 
   .tool { border-top: 1px solid var(--rule); padding-top: 26px; margin-bottom: 44px; }
   .tool h2 { font-size: 26px; font-weight: 600; letter-spacing: -.026em; margin: 0 0 6px; }
+  .badge { display: inline-block; vertical-align: middle; margin-left: 10px;
+    font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em;
+    text-transform: uppercase; color: #8A6410; background: #F6E7BF;
+    border: 1px solid #E3C977; border-radius: var(--r-sm); padding: 2px 7px; position: relative; top: -3px; }
   .tool .sub { color: var(--ink-2); margin: 0 0 20px; max-width: 58ch; }
 
   .cmd {
@@ -95,25 +108,26 @@
 <nav class="sitenav" aria-label="Primary">
   <div class="nav-links">
     <a href="index.html">Overview</a>
-    <a href="spec.html">Specification</a>
+    <a href="spec.html"><span class="hide-sm">Specification</span><span class="only-sm">Spec</span></a>
     <a href="samples.html">Examples</a>
     <a href="tools.html" aria-current="page">Tools</a>
+    <a href="index.html#members">Members</a>
   </div>
 </nav>
 
 <div class="wrap">
   <h1>Tools</h1>
   <p class="lede">Command line tools for writing and checking VDR.md files.</p>
-  <p class="note">One ships at launch. Others will follow as the draft settles. Everything runs through <code>npx</code>, so there is nothing to install.</p>
+  <p class="note">These tools are in beta, with general availability coming soon. Expect rough edges and output that changes between releases until then. Everything runs through <code>npx</code>, so there is nothing to install.</p>
 
   <section class="tool">
-    <h2>Linter</h2>
+    <h2>Linter <span class="badge">Beta</span></h2>
     <p class="sub">Checks a file against the specification and reports where it departs from it, separating what is invalid from what is merely unwise.</p>
 
-    <div class="cmd"><span class="dollar">$</span><code>npx vdrmd:lint <span class="arg">path/to/VDR.md</span></code></div>
+    <div class="cmd"><span class="dollar">$</span><code>npx @vdrmd/lint <span class="arg">path/to/VDR.md</span></code></div>
 
     <h3>Example output</h3>
-    <div class="term"><span class="p">$</span> npx vdrmd:lint <span class="p">"1 - Finances/VDR.md"</span>
+    <div class="term"><span class="p">$</span> npx @vdrmd/lint <span class="p">"1 - Finances/VDR.md"</span>
 
 <span class="fi">1 - Finances/VDR.md</span>
   <span class="ok">ok</span>   header block   Spec and Title present, 9 fields parsed
@@ -129,7 +143,7 @@
       <li><span class="rule">R3.1-3.7</span><span>The header block parses as header fields rather than YAML, carries Spec and Title, and repeats only the fields allowed to repeat.</span></li>
       <li><span class="rule">R6.1-6.5</span><span>Every <code>@</code> reference resolves to a file or folder that exists in the room, with exact path comparison.</span></li>
       <li><span class="rule">R7.1-7.4</span><span>Source lines are well formed and point at source documents rather than at other VDR.md files.</span></li>
-      <li><span class="rule">R8.1-8.7</span><span>Figures carry a unique id, a source line directly beneath the heading, and exactly one fenced block that parses as its declared format.</span></li>
+      <li><span class="rule">R8.1-8.6</span><span>Figures carry a unique id, a source line directly beneath the heading, and exactly one fenced block that parses as its declared format.</span></li>
       <li><span class="rule">R3.8</span><span>The file is not past its <code>Expires</code> date.</span></li>
     </ul>
 
