@@ -267,6 +267,14 @@
     color: var(--muted);
   }
   .member-people .who { color: var(--ink); font-weight: 500; }
+  .founder {
+    border: 1px solid var(--rule); border-radius: var(--r); background: var(--panel);
+    padding: 18px 22px; margin: 0 0 22px;
+  }
+  .step .founder p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+  .step .founder p.who { font-size: 15.5px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .founder .org { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-2); margin-left: 8px; }
   footer.fine {
     font-size: 12.5px; color: var(--muted); line-height: 1.55;
     border-top: 1px solid var(--rule); padding-top: 18px; margin-top: 30px;
@@ -1520,13 +1528,18 @@
 
     <section class="step" id="members" data-step="consortium">
       <h2>Members</h2>
-      <p>VDR.md was started by Crosslake, which spends its days in data rooms helping investors understand the technology behind the businesses they buy. It's developed in the open with these members.</p>
+      <p>VDR.md is developed in the open by people who have spent far too long inside data rooms.</p>
+      <p class="member-group">Founding member</p>
+      <div class="founder">
+        <p class="who">Nate Good <span class="org">CTO, Crosslake</span></p>
+        <p>Three exits on the sell side and a handful of acquisitions on the buy side. Advisor on hundreds of M&amp;A transactions, painfully parsing many tens of thousands of VDR documents along the way.</p>
+      </div>
+      <!-- organizations hidden for now (Crosslake and Falfurrias held back until confirmed):
       <p class="member-group">Organizations</p>
       <div class="members">
         <a class="member" href="https://crosslaketech.com" target="_blank" rel="noopener" aria-label="Crosslake">
           <img src="assets/crosslake-logo.png" alt="Crosslake">
         </a>
-        <!-- held back until confirmed:
         <a class="member" href="https://falfurrias.com" target="_blank" rel="noopener" aria-label="Falfurrias Capital Partners">
           <span class="fcp">
             <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1536,8 +1549,8 @@
             <span>Falfurrias<br>Capital Partners</span>
           </span>
         </a>
-        -->
       </div>
+      -->
       <!-- individuals section hidden for now (EJ Bensing held back until confirmed):
       <p class="member-group">Individuals</p>
       <ul class="member-people">
