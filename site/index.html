@@ -505,89 +505,114 @@
      hero has no light frame around the editor. */
   .stage.full { width: 100vw; padding: var(--stage-top) 20px var(--stage-bot); background: var(--ed-chrome); }
 
-  /* In the opening only, the pane drops its file navigation and the document
-     column sits in the right half, clear of the brand copy laid over it. */
-  .stage.hero-view .explorer {
-    width: 0; opacity: 0; overflow: hidden; border-right: 0;
-  }
-  .stage.hero-view .ed-body { padding-left: min(52vw, calc(var(--gut) + 540px)); }
+  /* The opening shows the CIM card, not the editor: the pane keeps its dark
+     ground and the editor waits, unseen, until the walkthrough needs it. */
+  .stage .editor { transition: opacity .5s ease, visibility .5s; }
+  .stage.hero-view .editor { opacity: 0; visibility: hidden; }
 
-  /* ---------- THE OPEN: a file, a pointer, and the editor it becomes -------
-     First load only. Non-technical readers were reading the pane as a product,
-     so the page now starts from the thing itself: one file icon, double-clicked
-     open. One timeline drives every part, so the click and the open cannot
-     drift apart. It never replays; scrolling back up just finds it open. */
+  /* ---------- THE OPEN: first load only ----------
+     The brand copy and the CIM card rise in once the webfont has landed. */
   body.booting { background: var(--ed-chrome); }
-  body.booting .stage { opacity: 0; }
   body.booting .breakout.hero > * { opacity: 0; transform: translateY(16px); }
-
-  .boot-open { display: none; }
-  body.booting .boot-open {
-    display: block; position: fixed; inset: 0; z-index: 6; pointer-events: none;
+  body.opening .hero-plate { animation: bo-rise .9s cubic-bezier(.16,1,.3,1) both; }
+  body.opening .hero-card  { animation: bo-rise 1.1s .12s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes bo-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
   }
-  /* the file sits where the document column will land, so the editor opens
-     out of the icon rather than next to it */
-  .boot-stage {
-    position: absolute; left: 50%; right: 0; top: 0; bottom: 0;
-    display: grid; place-items: center;
-  }
-  .boot-file { position: relative; display: grid; justify-items: center; gap: 14px; opacity: 0; }
-  .boot-file svg.ic { width: 150px; height: 150px; display: block;
-    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .5)); }
-  .boot-file .name {
-    font-family: var(--mono); font-size: 15px; color: var(--ed-text);
-    padding: 3px 10px; border-radius: 4px;
-  }
-  .boot-cursor {
-    position: absolute; left: 54%; top: 46%; width: 30px; height: 30px;
-    opacity: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .45));
-  }
-
-  body.opening .stage {
-    transform-origin: 75% 48%;
-    animation: bo-stage 2.8s linear both;
-  }
-  body.opening .boot-file  { animation: bo-file 2.8s linear both; }
-  body.opening .boot-cursor { animation: bo-cursor 2.8s linear both; }
-  body.opening .hero-plate { animation: bo-plate 2.8s linear both; }
-
-  @keyframes bo-stage {
-    0%, 55%  { opacity: 0; transform: scale(.115); }
-    56%      { opacity: 0; transform: scale(.115); animation-timing-function: cubic-bezier(.2,.8,.25,1); }
-    63%      { opacity: 1; }
-    82%, 100%{ opacity: 1; transform: scale(1); }
-  }
-  @keyframes bo-file {
-    0%       { opacity: 0; transform: translateY(14px) scale(.96); }
-    4%       { opacity: 0; transform: translateY(14px) scale(.96); animation-timing-function: cubic-bezier(.16,1,.3,1); }
-    23%, 44% { opacity: 1; transform: translateY(0) scale(1); }
-    46.5%    { transform: translateY(0) scale(.955); }
-    49%      { transform: translateY(0) scale(1); }
-    51.5%    { transform: translateY(0) scale(.955); }
-    54%      { opacity: 1; transform: translateY(0) scale(1); }
-    56%      { opacity: 1; animation-timing-function: cubic-bezier(.3,0,.7,1); }
-    66%, 100%{ opacity: 0; transform: translateY(0) scale(1.45); }
-  }
-  @keyframes bo-cursor {
-    0%, 18%  { opacity: 0; transform: translate(104px, 158px) scale(1); }
-    21%      { opacity: 1; transform: translate(104px, 158px) scale(1); animation-timing-function: cubic-bezier(.35,.9,.25,1); }
-    44%      { opacity: 1; transform: translate(0, 0) scale(1); }
-    46.5%    { transform: translate(0, 0) scale(.86); }
-    49%      { transform: translate(0, 0) scale(1); }
-    51.5%    { transform: translate(0, 0) scale(.86); }
-    54%, 62% { opacity: 1; transform: translate(0, 0) scale(1); }
-    76%, 100%{ opacity: 0; transform: translate(9px, 22px) scale(1); }
-  }
-  @keyframes bo-plate {
-    0%       { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(.16,1,.3,1); }
-    18%,100% { opacity: 1; transform: none; }
-  }
-  /* the whole thing is decoration: without motion the page is simply open */
   @media (prefers-reduced-motion: reduce) {
-    .boot-open, body.booting .boot-open { display: none !important; }
-    body.booting .stage { opacity: 1 !important; }
     body.booting .breakout.hero > * { opacity: 1 !important; transform: none !important; }
   }
+
+  /* ---------- HERO CARD: a CIM page with its VDR.md on the back ----------
+     Sized off the viewport so the page and its toggle always fit beside the
+     brand copy; everything on the page is set in cqw so it scales as one. */
+  .hero-card {
+    position: absolute; left: 50%; right: calc(var(--gut) * .6); top: var(--nav); bottom: 0;
+    display: grid; place-content: center; justify-items: center; gap: 26px;
+    pointer-events: auto;
+    --cw: min(660px, 44vw, calc((100vh - var(--nav) - 190px) * 1.778));
+  }
+  .flip-float { width: var(--cw); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flip-float { animation: flip-float 7s ease-in-out infinite; }
+  }
+  @keyframes flip-float { 50% { transform: translateY(-8px); } }
+  .flip-scene { perspective: 1800px; }
+  .flip-card {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    transform-style: preserve-3d; transform: rotateX(6deg) rotateY(-18deg);
+    transition: transform 1.5s cubic-bezier(.3,.1,.12,1);
+    cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .flip-card:active { cursor: grabbing; }
+  .face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .face.back { transform: rotateY(180deg); }
+  .doc-tab {
+    position: absolute; left: 0; bottom: 100%; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12.5px; color: var(--ed-text); white-space: nowrap;
+  }
+  .doc-tab svg { width: 22px; height: 22px; flex: none; }
+  .page {
+    position: absolute; inset: 0; overflow: hidden; container-type: inline-size;
+    border-radius: 3px; background: #FBFDFE; color: #14232B;
+    box-shadow: 0 2px 0 rgba(255,255,255,.5) inset, 0 40px 70px -24px rgba(0,0,0,.7), 0 12px 24px -12px rgba(0,0,0,.5);
+  }
+
+  /* front: a deck slide, built to persuade, numbers inside pictures */
+  .cim { display: grid; grid-template-columns: 37% 1fr; }
+  .cim-band {
+    background: linear-gradient(160deg, #0A2F63 0%, #0B4FB5 130%); color: #F2F8FC;
+    padding: 3.6cqw 3.6cqw 3.2cqw; display: flex; flex-direction: column; position: relative;
+  }
+  .cim-kicker { font-family: var(--mono); font-size: 1.15cqw; letter-spacing: .16em; text-transform: uppercase; color: #9FC0DD; margin: 0 0 1.4cqw; max-width: none; }
+  .cim-band h3 { margin: 0; font-size: 3.15cqw; font-weight: 600; letter-spacing: -.03em; line-height: 1.08; color: #fff; max-width: none; }
+  .cim-band h3::after { content: ""; display: block; width: 7cqw; height: .45cqw; background: var(--gold); margin-top: 2.2cqw; }
+  .cim-points { list-style: none; margin: 2.4cqw 0 0; padding: 0; display: grid; gap: 1.3cqw; }
+  .cim-points li { position: relative; padding-left: 2cqw; font-size: 1.45cqw; line-height: 1.38; color: #DCEAF5; margin: 0; }
+  .cim-points li::before { content: ""; position: absolute; left: 0; top: .62cqw; width: .8cqw; height: .8cqw; background: var(--gold); border-radius: 50%; }
+  .cim-brand { margin-top: auto; font-family: var(--mono); font-size: 1.15cqw; letter-spacing: .16em; color: #9FC0DD; }
+  .cim-body { padding: 3.6cqw 3.8cqw 0; position: relative; }
+  .cim-conf { position: absolute; top: 2cqw; right: 3.8cqw; font-family: var(--mono); font-size: 1.05cqw; letter-spacing: .16em; color: #A9BCC3; }
+  .cim-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; margin: 1.2cqw 0 3cqw; }
+  .cim-kpis div { border-top: .3cqw solid #0B4FB5; padding-top: 1.1cqw; }
+  .cim-kpis b { display: block; font-size: 3.3cqw; font-weight: 600; letter-spacing: -.04em; line-height: 1; color: #0A2F63; }
+  .cim-kpis span { display: block; margin-top: .7cqw; font-size: 1.2cqw; color: #6C8590; line-height: 1.3; }
+  .cim-chart-t { font-size: 1.5cqw; font-weight: 600; color: #14232B; margin: 0 0 .8cqw; max-width: none; }
+  .cim-chart { width: 100%; height: auto; display: block; }
+  .cim-chart .bar { fill: #CFE0EE; }
+  .cim-chart .bar.now { fill: #0B4FB5; }
+  .cim-chart .v { font: 600 9px var(--sans); fill: #14232B; text-anchor: middle; }
+  .cim-chart .y { font: 500 7.5px var(--mono); fill: #7C939D; text-anchor: middle; letter-spacing: .06em; }
+  .cim-foot {
+    position: absolute; left: 3.8cqw; right: 3.8cqw; bottom: 2cqw;
+    display: flex; justify-content: space-between; border-top: 1px solid #E1EAEE; padding-top: 1cqw;
+    font-family: var(--mono); font-size: 1cqw; letter-spacing: .12em; text-transform: uppercase; color: #9AAFB6;
+  }
+
+  /* back: the same facts as plain text, two columns to fit the page */
+  .page.md { background: #F5FAFC; display: grid; grid-template-columns: 1.08fr 1fr; gap: 3cqw; padding: 3.4cqw 3.6cqw; }
+  .md pre {
+    margin: 0; white-space: pre;
+    font-family: var(--mono); font-size: 1.62cqw; line-height: 1.45; color: #26363C;
+  }
+
+  .flip-toggle {
+    display: inline-flex; padding: 3px; gap: 3px; border-radius: 999px;
+    background: rgba(154, 216, 242, .08); border: 1px solid rgba(154, 216, 242, .18);
+  }
+  .flip-toggle button {
+    font: 500 12.5px var(--sans); color: var(--ed-dim); background: transparent;
+    border: 0; border-radius: 999px; padding: 7px 15px; cursor: pointer;
+    transition: background .25s, color .25s;
+  }
+  .flip-toggle button:hover { color: var(--ed-text); }
+  .flip-toggle button[aria-pressed="true"] { background: var(--ed-text); color: var(--ed-chrome); }
+  .flip-toggle button:focus-visible { outline: 2px solid var(--lg-2); outline-offset: 2px; }
   .explorer { transition: width .9s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
   .ed-body { transition: padding-left .9s cubic-bezier(.2,.7,.2,1); }
 
@@ -868,7 +893,6 @@
   /* ---------- mobile: the pane rejoins the flow ---------- */
   @media (max-width: 1080px) {
     .stage { position: sticky; top: var(--nav); width: 100%; height: 48vh; padding: 10px; }
-    .stage.hero-view .ed-body { padding-left: 0; }
     .stage.full { padding: 10px; }
     .stage.full { width: 100%; padding: 10px; }
     .narrative { padding: 0 16px; }
@@ -1039,26 +1063,22 @@
      NARROW: one column, one thing at a time.
      The pane stops being a synchronised sidecar here. It cannot stick on a
      phone without the copy scrolling straight over it, and a pointer opening
-     a file says nothing on a touch screen, so the pane becomes the hero's
-     picture, the open plays as a still, and the rest is plain flow.
+     a file says nothing on a touch screen, so the pane is dropped, the CIM
+     card is the hero's picture, and the rest is plain flow.
      ============================================================ */
   @media (max-width: 1080px) {
-    .stage, .stage.full, .stage.hero-view {
-      position: static; width: 100%; height: 54vh;
-      padding: 10px 12px 0; background: var(--ed-chrome); z-index: auto;
-    }
-    /* nothing sits behind the hero now, so it carries its own ground and
-       continues the dark block the pane starts */
+    .stage, .stage.full, .stage.hero-view { display: none; }
+    /* nothing sits behind the hero now, so it carries its own ground */
     .breakout.hero {
       min-height: auto; align-items: start;
-      background: var(--ed-chrome); padding: 20px 16px 46px;
+      background: var(--ed-chrome); padding: calc(var(--nav) + 28px) 16px 46px;
     }
+    /* the brand comes first; the card folds in below it, clear of the
+       file name that sits above the page */
+    .hero-card { position: static; order: 2; margin-top: 64px; --cw: min(86vw, 560px); }
     .breakout.hero::before { display: none; }
     .hero-plate { padding-bottom: 0; max-width: none; }
 
-    /* the open needs a mouse, and there is not one */
-    .boot-open, body.booting .boot-open { display: none !important; }
-    body.booting .stage { opacity: 1; }
     body.booting .breakout.hero > * { opacity: 1; transform: none; }
 
     /* copy that points at a column which is no longer beside anything */
@@ -1151,21 +1171,6 @@
     <a href="#members">Members</a>
   </div>
 </nav>
-  <!-- first-load only: the file that becomes the editor. Decorative, so it is
-       hidden from assistive tech and removed once the open has played. -->
-  <div class="boot-open" id="boot-open" aria-hidden="true">
-    <div class="boot-stage">
-      <div class="boot-file">
-        <svg class="ic" viewBox="0 0 64 64"><use href="#ic-md"/></svg>
-        <span class="name">VDR.md</span>
-        <svg class="boot-cursor" viewBox="0 0 24 24">
-          <path d="M4 2 L4 18.6 L8.3 14.6 L11 20.6 L13.8 19.3 L11.1 13.4 L16.7 13.1 Z"
-                fill="#FFFFFF" stroke="#0A1A26" stroke-width="1.1" stroke-linejoin="round"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-
   <div class="stage full hero-view" id="stage" aria-label="Example data room for Pied Piper, Inc.">
     <div class="editor">
       <div class="titlebar">
@@ -1199,6 +1204,88 @@
 
     <!-- ===== OPENING: the machine view fills the screen, brand on top of it ===== -->
     <section class="breakout hero" data-step="hero">
+      <div class="hero-card" role="group" aria-label="A page from a fictional CIM for Project Nano, with the same facts written as a VDR.md file on its back">
+        <div class="flip-float">
+          <div class="flip-scene">
+            <div class="flip-card" id="flip-card">
+              <div class="face front">
+                <div class="doc-tab"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-pdf"/></svg>Project Nano - CIM.pdf</div>
+                <div class="page cim">
+                  <div class="cim-band">
+                    <p class="cim-kicker">Investment highlights</p>
+                    <h3>The category leader in cold-chain compliance</h3>
+                    <ul class="cim-points">
+                      <li>Mission-critical for food and pharmaceutical distributors</li>
+                      <li>Best-in-class retention and a long runway for expansion</li>
+                      <li>Five years of compounding, capital-efficient growth</li>
+                    </ul>
+                    <span class="cim-brand">PROJECT NANO</span>
+                  </div>
+                  <div class="cim-body">
+                    <span class="cim-conf">STRICTLY CONFIDENTIAL</span>
+                    <div class="cim-kpis">
+                      <div><b>$32M</b><span>ARR</span></div>
+                      <div><b>127%</b><span>Net revenue retention</span></div>
+                      <div><b>81%</b><span>Gross margin</span></div>
+                      <div><b>240+</b><span>Customers</span></div>
+                    </div>
+                    <p class="cim-chart-t">ARR, USD</p>
+                    <svg class="cim-chart" viewBox="0 0 300 120" role="img" aria-label="ARR by year, rising from 11.2 million dollars in 2022 to 32.4 million in the twelve months to September 2026">
+                      <rect class="bar" x="18" y="68.3" width="36" height="27.7" rx="2"/>
+                      <rect class="bar" x="76" y="57" width="36" height="39" rx="2"/>
+                      <rect class="bar" x="134" y="44.1" width="36" height="51.9" rx="2"/>
+                      <rect class="bar" x="192" y="29.6" width="36" height="66.4" rx="2"/>
+                      <rect class="bar now" x="250" y="16" width="36" height="80" rx="2"/>
+                      <text class="v" x="36" y="63">$11.2M</text><text class="v" x="94" y="51.7">$15.8M</text><text class="v" x="152" y="38.8">$21.0M</text><text class="v" x="210" y="24.3">$26.9M</text><text class="v" x="268" y="10.7">$32.4M</text>
+                      <text class="y" x="36" y="111">FY22</text><text class="y" x="94" y="111">FY23</text><text class="y" x="152" y="111">FY24</text><text class="y" x="210" y="111">FY25</text><text class="y" x="268" y="111">LTM</text>
+                    </svg>
+                    <div class="cim-foot"><span>Confidential Information Memorandum · December 2026</span><span>3</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="face back" aria-hidden="true">
+                <div class="doc-tab"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-md"/></svg>project-nano.md</div>
+                <div class="page md"><pre><span class="mc">---</span>
+<span class="mk">Spec:</span> https://vdrmd.org/v/2026-09-draft
+<span class="mk">Title:</span> Nano Coldworks, Inc. - Overview
+<span class="mc">---</span>
+
+<span class="mh"># Nano Coldworks, Inc.</span>
+
+Nano Coldworks, Inc. ("Project Nano")
+sells cold-chain monitoring software to
+food and pharmaceutical distributors.
+Figures are in US dollars. The fiscal
+year ends December 31.
+
+<span class="mh">## Company at a glance</span>
+
+- ARR: $32.4M at <span class="mn">2026-09-30</span>
+- Net revenue retention: 127%,
+  12 months to <span class="mn">2026-09-30</span>
+- Gross margin: 81%, FY2025, audited
+- Customers: 243 at <span class="mn">2026-09-30</span></pre><pre><span class="ms">Source: <span class="mr">@1.1</span> "ARR Bridge.xlsx",
+  sheet "Summary"</span>
+
+<span class="mh">### Figure 1.1: ARR, USD millions</span>
+<span class="ms">Source: <span class="mr">@1.1</span> "ARR Bridge.xlsx",
+  sheet "ARR"</span>
+<span class="mc">```yaml</span>
+<span class="mk">fy2022:</span> <span class="mn">11.2</span>
+<span class="mk">fy2023:</span> <span class="mn">15.8</span>
+<span class="mk">fy2024:</span> <span class="mn">21.0</span>
+<span class="mk">fy2025:</span> <span class="mn">26.9</span>
+<span class="mk">ltm_2026_09:</span> <span class="mn">32.4</span>
+<span class="mc">```</span></pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-toggle" role="group" aria-label="Which side to show">
+          <button type="button" aria-pressed="true">For a person</button>
+          <button type="button" aria-pressed="false">For an agent</button>
+        </div>
+      </div>
       <div class="hero-plate">
         <h1>VDR.md</h1>
         <p class="dek">An open standard file format for <span class="nb">agent-readable</span> data rooms and CIMs.</p>
@@ -1560,7 +1647,7 @@
       -->
       <p>Have a thought to share? Want to support the cause? <a href="mailto:join@vdrmd.org">Request to join the consortium</a>.</p>
       <footer class="fine">
-        VDR.md is an open standard. Pied Piper, Inc. and everything in its data room are fictional.
+        VDR.md is an open standard. Pied Piper, Inc., Project Nano and everything in their documents are fictional.
       </footer>
     </section>
   </main>
@@ -2237,10 +2324,70 @@ Source: @4.2 page 11
 
   setCurrent(steps[0]);
 
+  // ---------- hero card: click, drag or the toggle turns it over ----------
+  const card = document.getElementById('flip-card');
+  const faces = card.querySelectorAll('.face');
+  const flipBtns = [...document.querySelectorAll('.flip-toggle button')];
+  const TILT = -18, RX = 6, DRAG = .5;
+  let turns = 0, pinned = false, autoTimer = null, dragX = null, dragFrom = 0, moved = false;
+  const side = () => ((turns % 2) + 2) % 2;
+  const pose = deg => `rotateX(${RX}deg) rotateY(${deg}deg)`;
+  function turnTo(t) {
+    turns = t;
+    card.style.transition = reduceMotion ? 'none' : '';
+    card.style.transform = pose(t * 180 + TILT);
+    faces.forEach((f, i) => f.setAttribute('aria-hidden', String(i !== side())));
+    flipBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === side())));
+  }
+  // first load: the card starts swung away and turns into its pose as it rises
+  if (!reduceMotion) {
+    card.style.transition = 'none';
+    card.style.transform = 'rotateX(20deg) rotateY(-62deg)';
+  }
+  // Left alone, the card keeps turning over every few seconds. Choosing a side
+  // with the buttons pins it there; clicking or dragging the card only resets
+  // the countdown.
+  const AUTO_MS = 5000;
+  function autoTurn(delay = AUTO_MS) {
+    clearTimeout(autoTimer);
+    if (pinned || reduceMotion) return;
+    autoTimer = setTimeout(() => { turnTo(turns + 1); autoTurn(); }, delay);
+  }
+  // toward the back turns one way, toward the front the other, so it goes back and forth
+  const flip = () => { turnTo(turns + (side() ? -1 : 1)); autoTurn(); };
+  flipBtns.forEach((b, i) => b.addEventListener('click', () => {
+    pinned = true;
+    clearTimeout(autoTimer);
+    if (side() !== i) flip();
+  }));
+  card.addEventListener('pointerdown', e => {
+    clearTimeout(autoTimer);
+    dragX = e.clientX; dragFrom = turns * 180 + TILT; moved = false;
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener('pointermove', e => {
+    if (dragX === null) return;
+    const dx = e.clientX - dragX;
+    if (!moved && Math.abs(dx) < 5) return;
+    moved = true;
+    card.style.transition = 'none';
+    card.style.transform = pose(dragFrom + dx * DRAG);
+  });
+  const release = e => {
+    if (dragX === null) return;
+    const dx = e.clientX - dragX;
+    dragX = null;
+    if (!moved) return flip();
+    turnTo(Math.round((dragFrom + dx * DRAG - TILT) / 180));
+    autoTurn();
+  };
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+
   // The open waits for the webfont so the reflow lands before it rather than in
   // the middle of it, capped so a font that never arrives cannot strand the
   // page on its first frame. It plays once and is never rearmed.
-  const OPEN_MS = 2800;
+  const OPEN_MS = 1200;
   let openTimer = null;
   // Idempotent: whether the open ran to the end or never started, this is the
   // state it leaves behind. The hero is marked seen by hand because the plate's
@@ -2250,8 +2397,7 @@ Source: @4.2 page 11
     clearTimeout(openTimer);
     steps[0].classList.add('seen');
     document.body.classList.remove('booting', 'opening');
-    const bo = document.getElementById('boot-open');
-    bo && bo.remove();
+    if (!pinned) { turnTo(turns); autoTurn(1600); }
   };
   const play = () => requestAnimationFrame(() => requestAnimationFrame(() => {
     // A refresh restores the scroll position. The open introduces the page, so
@@ -2259,6 +2405,7 @@ Source: @4.2 page 11
     // is fixed: it would play over whatever they were reading.
     if (window.scrollY > 40) return settle();
     document.body.classList.add('opening');
+    turnTo(0);
     // restoration can also land a frame or two late, so check once more
     setTimeout(() => { if (window.scrollY > 40) settle(); }, 150);
     openTimer = setTimeout(settle, OPEN_MS);
