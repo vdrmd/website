@@ -1395,7 +1395,7 @@
 
         <div class="qs-copy">
           <h2 class="big">Quick start</h2>
-          <p class="lede">The file<span class="hide-sm"> on the left</span><span class="only-sm"> below</span> is the whole thing. Two header lines, the company name, a paragraph saying what the business does, and a short list pointing at documents your room already holds. There is nothing to install, nothing to compile and no account to make. It is a text file.</p>
+          <p class="lede">The file<span class="hide-sm"> on the left</span><span class="only-sm"> below</span> is the whole thing. Two header lines, the company name, a paragraph saying what the business does, and a short list pointing at documents your room already holds. It is a text file, so there is nothing to install or compile and no account to make.</p>
           <ol class="qs-steps">
             <li><strong>Open a plain text editor.</strong> Notepad on Windows, TextEdit on a Mac. Not Word and not Google Docs: those save hidden formatting that breaks the file. In TextEdit, choose Format, then Make Plain Text.</li>
             <li><strong>Type what you see<span class="hide-sm"> on the left</span>,</strong> putting in your own company, your own description of the business, and the documents that are actually in your room.</li>
@@ -1420,7 +1420,7 @@
     <section class="step" data-step="intro">
       <p class="eyebrow">01</p>
       <h2>A plain-text companion to the data room.</h2>
-      <p>At its core, VDR.md is simply a text document in markdown formatting that includes much of the content you might otherwise stuff into a pretty deck. It sits alongside the standard data room material, and it doesn't replace it.</p>
+      <p>VDR.md is a markdown text document that holds much of the content you might otherwise stuff into a pretty deck. It sits alongside the standard data room material, and it doesn't replace it.</p>
       <p>The root VDR.md file is the companion to the CIM: same scope, more detail. It names the company, says what it does, and carries two required sections: <strong>Contents</strong>, a map of the room, and <strong>Definitions</strong>, where the conventions live.</p>
       <p>Remember, this is for AI, not a human reader, so pack in all of the important detailed content that was left on the cutting room floor because it didn't fit into the PowerPoint slide.</p>
     </section>
@@ -1510,7 +1510,7 @@
 
 
     <section class="step" data-step="standard">
-      <h2>Conformance is checked, not claimed.</h2>
+      <h2>A linter checks every file.</h2>
       <p>Every rule in the specification is numbered, so a linter can cite the one you broke. It resolves each reference, confirms that every figure carries a title, a source line and exactly one fenced block, and separates what is invalid from what is merely unwise.</p>
       <p>Run it over the room before you send it: <code>npx @vdrmd/lint path/to/VDR.md</code></p>
       <p class="aside">The linter<span class="hide-sm"> in the terminal on the right</span> is running against this sample room. <a href="tools.html">See the linter and the rest of the tools &rarr;</a></p>

@@ -8,12 +8,11 @@
 A data room holds hundreds of PDFs, spreadsheets and scans, organized for human
 readers. Agents parse those formats unevenly: charts are dropped, OCR misreads
 figures or invents words that are not on the page, and context is lost between
-files. VDR.md does not try to keep agents out of the room. It gives them a
-better input.
+files. VDR.md gives them a better input.
 
 Every VDR.md file opens with a header block: `Field-Name: value` fields in the
 style of email and HTTP headers (RFC 5322, RFC 9110), fenced by `---` so that
-Markdown renderers hide it. The block is deliberately **not** YAML, and a YAML
+Markdown renderers hide it. The block is deliberately not YAML, and a YAML
 parser must not be applied to it. Only `Spec` and `Title` are required. `Spec`
 carries the URI of the specification version the file follows, which an agent
 meeting the format for the first time can fetch to learn how to read the file.
