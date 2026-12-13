@@ -30,7 +30,7 @@ Piper, Inc. is fictional and is used for every example on this site.
 - [VDR.md Specification](https://vdrmd.org/spec.html): the complete normative text. Requirements are numbered (R3.1, R8.4 and so on) so a linter can cite them.
 - [Files and placement](https://vdrmd.org/spec.html#s2): where the root file and per-folder files sit, and how they relate to the CIM.
 - [Header block](https://vdrmd.org/spec.html#s3): the header field syntax, the required and recommended fields, and why it is not YAML.
-- [Document structure](https://vdrmd.org/spec.html#s4): the level-2 headings with defined meanings, including Contents, Definitions and Restricted material.
+- [Document structure](https://vdrmd.org/spec.html#s4): the level-2 headings with defined meanings, including Contents, Restricted material and Changelog.
 - [Writing rules](https://vdrmd.org/spec.html#s5): how prose is written so that it survives being read out of order.
 - [References](https://vdrmd.org/spec.html#s6): the two `@` reference forms, path and index, and the locators that narrow them to a page, sheet, slide or row.
 - [Sources](https://vdrmd.org/spec.html#s7): `Source:` lines, which must point at source documents rather than at other VDR.md files.
@@ -38,9 +38,9 @@ Piper, Inc. is fictional and is used for every example on this site.
 - [Terms](https://vdrmd.org/spec.html#s9): how a term is settled, as an ordinary CommonMark link reference definition at the foot of the file.
 - [Access tiers](https://vdrmd.org/spec.html#s10): how files follow the data room's own permissions instead of defining new ones.
 - [Integrity](https://vdrmd.org/spec.html#s11): the rule that a VDR.md file tells the data room's story in more detail, never a different one.
-- [Versioning](https://vdrmd.org/spec.html#s12): how files record change and how staleness becomes visible.
+- [Versioning](https://vdrmd.org/spec.html#s12): the version URI each file declares, and the optional changelog.
 - [Conformance](https://vdrmd.org/spec.html#s13): what makes a data room conforming, and what a linter must report.
-- [Security considerations](https://vdrmd.org/spec.html#s14): prompt injection and the confinement of instructions to one heading.
+- [Security considerations](https://vdrmd.org/spec.html#s14): prompt injection and the confinement of instructions to one header field.
 
 ## Samples
 
