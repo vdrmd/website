@@ -171,7 +171,8 @@
     margin-bottom: 44px; max-width: 42ch;
   }
   .spec-link {
-    font-family: var(--mono); font-size: 12.5px; text-decoration: none;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; text-decoration: none;
     color: var(--ink); padding-bottom: 3px;
     border-bottom: 1px solid var(--accent);
     transition: color .2s;
@@ -179,7 +180,7 @@
   .spec-link:hover { color: var(--accent-deep); }
 
   .eyebrow {
-    font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
     font-variant-numeric: tabular-nums;
     background: var(--accent); color: var(--on-accent);
     height: 24px; display: grid; place-items: center;
@@ -225,8 +226,8 @@
   .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-    font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em;
-    text-decoration: none;
+    font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .09em;
+    text-transform: uppercase; text-decoration: none;
     padding: 12px 18px; border-radius: var(--r);
     border: 1px solid var(--rule); color: var(--ink); background: var(--panel);
     transition: border-color .18s, background .18s, transform .18s, color .18s;
@@ -239,8 +240,8 @@
   /* --muted is a label colour but fails AA at this size on paper, so the
      labels take --ink-2 and let size, case and tracking carry the hierarchy. */
   .step p.member-group {
-    font-family: var(--mono); font-size: 10.5px; font-weight: 500;
-    letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2);
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
     margin: 28px 0 11px;
   }
   .step p.member-group:first-of-type { margin-top: 20px; }
@@ -282,7 +283,7 @@
   .step .founder p.who a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule);
     text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .step .founder p.who a:hover { text-decoration-color: var(--accent); }
-  .founder .org { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .08em;
+  .founder .org { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .1em;
     text-transform: uppercase; color: var(--ink-2); margin-left: 8px; }
   footer.fine {
     font-size: 12.5px; color: var(--muted); line-height: 1.55;
@@ -537,10 +538,11 @@
      Sized off the viewport so the page and its toggle always fit beside the
      brand copy; everything on the page is set in cqw so it scales as one. */
   .hero-card {
-    position: absolute; left: 50%; right: calc(var(--gut) * .6); top: var(--nav); bottom: 0;
+    position: absolute; left: 50%; right: var(--hero-in-r); top: var(--nav); bottom: 0;
     display: grid; place-content: center; justify-items: center; gap: 26px;
     pointer-events: auto;
-    --cw: min(660px, 44vw, calc((100vh - var(--nav) - 190px) * 1.778));
+    /* the page takes the half it has, not a fixed size, so it grows with the screen */
+    --cw: min(calc((50vw - var(--hero-in-r)) * .94), calc((100vh - var(--nav) - 190px) * 1.778));
   }
   .flip-float { width: var(--cw); }
   @media (prefers-reduced-motion: no-preference) {
@@ -563,7 +565,8 @@
   .doc-tab {
     position: absolute; left: 0; bottom: 100%; margin-bottom: 10px;
     display: flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 12.5px; color: var(--ed-text); white-space: nowrap;
+    font-family: var(--mono); font-size: clamp(12.5px, calc(var(--cw) * .017), 15px);
+    color: var(--ed-text); white-space: nowrap;
   }
   .doc-tab svg { width: 22px; height: 22px; flex: none; }
   .page {
@@ -648,13 +651,13 @@
   .xfer { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: clamp(32px,5vw,88px); align-items: start; max-width: 1340px; }
   .xfer-side { margin: 0; }
   .xfer-side figcaption {
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
+    font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .14em;
     text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
   }
   /* the label says who it is for, the line under it says which file that is */
   .xfer-file {
     display: block; margin-top: 7px;
-    font-size: 12.5px; letter-spacing: 0; text-transform: none;
+    font-family: var(--mono); font-weight: 400; font-size: 12.5px; letter-spacing: 0; text-transform: none;
     color: var(--ink); overflow-wrap: anywhere;
   }
 
@@ -680,8 +683,8 @@
   /* a quiet way out for anyone who does not want the tour */
   .turn-alt {
     display: inline-block; margin-top: clamp(4px, 1vh, 10px);
-    font-family: var(--mono); font-size: 12.5px;
-    color: #9FBACB; text-decoration: none;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: #9FBACB; text-decoration: none;
     padding-bottom: 3px; border-bottom: 1px solid rgba(255, 255, 255, .18);
     transition: color .18s, border-color .18s;
   }
@@ -693,10 +696,16 @@
   }
 
   /* ---------- OPENING: the machine view is the first thing you see ---------- */
+  /* On a big screen the composition stops widening at --hero-max and sits in
+     the middle, so the copy and the card stay a pair instead of drifting to
+     opposite corners. */
   .breakout.hero {
+    --hero-max: 1840px;
+    --hero-in: max(var(--gut), calc((100vw - var(--hero-max)) / 2));
+    --hero-in-r: max(calc(var(--gut) * .6), calc((100vw - var(--hero-max)) / 2));
     min-height: 100vh; background: transparent; position: relative;
-    display: grid; align-items: end; pointer-events: none;
-    padding-top: 0;
+    display: grid; align-items: center; pointer-events: none;
+    padding: var(--nav) var(--hero-in) 0;
   }
   /* The plate no longer sits over the document, so this is a settling of the
      pane into the page, not a scrim: enough to seat the brand, not enough to
@@ -709,7 +718,7 @@
   }
   .hero-plate {
     position: relative; pointer-events: auto;
-    max-width: 52ch; padding-bottom: clamp(52px, 9vh, 104px);
+    max-width: 52ch;
   }
   /* Two CTAs, sitting in the strongest part of the scrim. "Learn more" is the
      filled one and comes first: the spec is for people who already want it. */
@@ -725,7 +734,7 @@
   }
   .hero-plate .spec-link {
     display: inline-block; margin-top: 0;
-    font-size: 13px; padding-bottom: 5px; border-bottom-width: 2px;
+    font-size: 12px; padding-bottom: 5px; border-bottom-width: 2px;
   }
   /* One ramp across the whole word, running down the lagoon scale: the name
      holds at the shallow end and the extension descends through it. */
@@ -749,6 +758,14 @@
   }
   .hero-plate .spec-link { color: var(--ed-text); border-bottom-color: var(--lg-2); }
   .hero-plate .spec-link:hover { color: var(--lg-1); }
+  /* past a laptop the copy keeps growing with the card instead of stopping at
+     laptop size and leaving a gulf between the two */
+  @media (min-width: 1800px) {
+    .hero-plate { max-width: 60ch; }
+    .hero-plate h1 { font-size: min(7.6vw, 172px); }
+    .hero-plate .dek { font-size: clamp(28px, 1.45vw, 36px); }
+    .hero-plate .aside { font-size: clamp(14.5px, .78vw, 18px); }
+  }
 
   /* ---------- THE OPENERS: two full-screen panels over the held stage -------
      The stage stays full width underneath and these cover it. Both are opaque
@@ -963,8 +980,8 @@
     padding-bottom: 9px; border-bottom: 1px solid #E4EDEB; margin-bottom: 12px;
   }
   .slide-mark { width: 13px; height: 13px; background: var(--lg-6); border-radius: 2px; flex: none; }
-  .slide-brand { font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; color: #33484E; }
-  .slide-conf { margin-left: auto; font-family: var(--mono); font-size: 8.5px; letter-spacing: .13em; color: #9AAFB3; }
+  .slide-brand { font-family: var(--sans); font-weight: 600; font-size: 9.5px; letter-spacing: .13em; color: #33484E; }
+  .slide-conf { margin-left: auto; font-family: var(--sans); font-weight: 500; font-size: 8.5px; letter-spacing: .13em; color: #9AAFB3; }
   .slide-title { font-size: 19px; font-weight: 600; letter-spacing: -.024em; margin: 0 0 14px; color: #101A1E; max-width: none; }
 
   .slide-body { display: grid; grid-template-columns: minmax(0,1fr) 118px; gap: 18px; margin-bottom: 13px; }
@@ -973,8 +990,8 @@
   .lline { fill: none; stroke: var(--lg-4); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .ldot { fill: var(--lg-4); stroke: #fff; stroke-width: 2; }
   .lax { stroke: #DCE7E6; stroke-width: 1; }
-  .lx { font-family: var(--mono); font-size: 7.5px; fill: #93A9AD; text-anchor: middle; }
-  .lv { font-family: var(--mono); font-size: 9.5px; fill: #101A1E; text-anchor: middle; font-weight: 600; }
+  .lx { font-family: var(--sans); font-size: 7.5px; fill: #93A9AD; text-anchor: middle; }
+  .lv { font-family: var(--sans); font-size: 9.5px; fill: #101A1E; text-anchor: middle; font-weight: 600; }
   .slide-cap { font-size: 9.5px; color: #93A9AD; margin: 4px 0 0; max-width: none; }
 
   .slide-aside { display: grid; gap: 12px; align-content: start; }
@@ -1033,7 +1050,7 @@
   .qs-steps li strong { color: var(--ink); font-weight: 600; }
   .qs-steps li::before {
     content: counter(qs); position: absolute; left: 0; top: 2px;
-    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    font-family: var(--sans); font-size: 13px; font-weight: 700;
     font-variant-numeric: tabular-nums; color: var(--accent-deep);
   }
   /* the card measures the file, not the column: this one is deliberately
@@ -1148,7 +1165,8 @@
   }
   .nav-links { display: flex; gap: clamp(16px, 2.6vw, 36px); }
   .nav-links a {
-    font-family: var(--mono); font-size: 12px; color: #A9C4D6; text-decoration: none;
+    font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: #A9C4D6; text-decoration: none;
     padding: 2px 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
   }
   .nav-links a:hover, .nav-links a[aria-current="page"] { color: #EAF3FA; border-bottom-color: var(--gold); }
@@ -1158,14 +1176,14 @@
      nav stays on one line rather than wrapping or clipping */
   @media (max-width: 1080px) {
     .nav-links { gap: clamp(12px, 3.4vw, 26px); }
-    .nav-links a { font-size: 11.5px; }
+    .nav-links a { font-size: 10.5px; letter-spacing: .1em; }
     .hide-sm { display: none; }
     .only-sm { display: inline; }
   }
   /* five links have to clear a phone, and the nav stays on one line */
   @media (max-width: 1080px) {
     .nav-links { gap: clamp(11px, 3vw, 24px); }
-    .nav-links a { font-size: 11px; }
+    .nav-links a { font-size: 10px; letter-spacing: .08em; }
   }
 </style>
 </head>
@@ -1624,17 +1642,19 @@ December 31.
     <section class="step" id="members" data-step="consortium">
       <h2>Members</h2>
       <p>VDR.md is developed in the open by people who have spent far too long inside data rooms.</p>
+      <!-- founding member card hidden for now:
       <p class="member-group">Founding member</p>
       <div class="founder">
         <p class="who"><a href="https://www.linkedin.com/in/nathangood/" target="_blank" rel="noopener">Nate Good</a> <span class="org">CTO, Crosslake</span></p>
         <p>Five-time CTO, through three exits on the sell side and a handful of acquisitions on the buy side. Advisor on well over 100 M&amp;A transactions across a career, painfully parsing many tens of thousands of VDR documents along the way.</p>
       </div>
-      <!-- organizations hidden for now (Crosslake and Falfurrias held back until confirmed):
+      -->
       <p class="member-group">Organizations</p>
       <div class="members">
         <a class="member" href="https://crosslaketech.com" target="_blank" rel="noopener" aria-label="Crosslake">
           <img src="assets/crosslake-logo.png" alt="Crosslake">
         </a>
+        <!-- Falfurrias hidden for now (held back until confirmed):
         <a class="member" href="https://falfurrias.com" target="_blank" rel="noopener" aria-label="Falfurrias Capital Partners">
           <span class="fcp">
             <svg viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1644,8 +1664,8 @@ December 31.
             <span>Falfurrias<br>Capital Partners</span>
           </span>
         </a>
+        -->
       </div>
-      -->
       <!-- individuals section hidden for now (EJ Bensing held back until confirmed):
       <p class="member-group">Individuals</p>
       <ul class="member-people">
