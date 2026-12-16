@@ -7,7 +7,6 @@ The rules of the VDR.md specification, version `https://vdrmd.org/v/2026-09-draf
 - [ ] Exactly one root file, `VDR.md`, in the room root (R2.1). At most one `VDR.md` per folder per locale (R2.2). The name is exactly `VDR.md` (R2.3).
 - [ ] UTF-8, no byte order mark, LF line endings (R2.4). CommonMark; GFM tables allowed (R2.5).
 - [ ] A nested file describes the folder it sits in (R2.6). A file over 100 KB is split into nested files (R2.7).
-- [ ] An optional `CIM.md` companion follows every root-file rule and is referenced from the root file; it never replaces the root file (R2.11, R2.12).
 - [ ] Translations are `VDR.<locale>.md` beside the original, declare their own `Content-Language`, and cover the same scope. The original governs (R2.14, R2.15).
 
 ## Header block

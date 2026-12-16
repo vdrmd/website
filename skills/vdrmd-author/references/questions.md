@@ -22,7 +22,6 @@ What to ask the seller, by area. These are prompts for you, not a script: skip w
 - Whether the seller wants restricted material acknowledged in lower-tier files.
 - `Author`, `Contact`, `Governed-By`, `Expires`, starting `Version`.
 - Language of the files; whether translations are wanted.
-- Whether a `CIM.md` companion is wanted in addition to the root file.
 
 ## Company at a glance
 
